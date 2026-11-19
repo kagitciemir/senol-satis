@@ -533,6 +533,12 @@ details.rc-sec>.opt-accessories,details.rc-sec>.cool-box{margin:0;border:0;borde
 .oz-ad{gap:6px!important}
 .oz-ub{font-size:12px;color:#134d80;margin-top:8px;padding-top:6px;border-top:1px solid #e3e9f0}
 .oz-ub:first-of-type{border-top:0}
+.adm-isk{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-top:6px;font-size:12px;color:#4a5b6e}
+.adm-isk label{display:flex;flex-direction:column;gap:2px}
+.adm-isk input{width:72px;height:30px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px}
+.pill-m{background:#fff4e5!important;color:#9a5b00!important}
+body.is-musteri [data-go="takvim"],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
+body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-musteri [data-tkf="isk"],body.is-musteri [data-tkf="fiyat"],body.is-musteri #dlSogDisc{pointer-events:none;background:#f1f5f9!important;color:#4a5b6e}
 .oz-musteri{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .oz-sutun,.oz-g{display:grid;grid-template-columns:50px 50px minmax(0,1fr) 86px;gap:5px;align-items:center}
 .oz-sutun{font-size:11px;font-weight:600;color:#64748b;padding:2px 0 4px;border-bottom:1px solid #eef2f6}
@@ -889,6 +895,8 @@ body.auth-locked #authOverlay{display:flex}
   <div id="authForm">
     <div class="auth-tabs"><button type="button" id="tabLogin" class="on">Giriş</button><button type="button" id="tabSignup">Kayıt ol</button></div>
     <div class="fld" id="fldName" style="display:none"><label>Ad Soyad</label><input type="text" id="authName" autocomplete="name"></div>
+    <div class="fld fld-kayit" style="display:none"><label>Firma</label><input type="text" id="authFirma" autocomplete="organization"></div>
+    <div class="fld fld-kayit" style="display:none"><label>Telefon</label><input type="tel" id="authTel" autocomplete="tel" inputmode="tel"></div>
     <div class="fld"><label>E-posta</label><input type="email" id="authEmail" autocomplete="email" inputmode="email"></div>
     <div class="fld"><label>Şifre</label><input type="password" id="authPass" autocomplete="current-password"></div>
     <div class="fld" id="fldPass2" style="display:none"><label>Şifre tekrar</label><input type="password" id="authPass2" autocomplete="new-password"></div>
@@ -2882,7 +2890,7 @@ function renderDolapSog(p){
   const need = lc ? Math.round(kap.wpm * lc.L/100) : 0;
   const u = need ? tkSplitPick(need, zone) : null;
   // iskonto: bu kutuya özel, hatırlanır; ilk açılışta teklif sepetinin soğutma iskontosu
-  let isk = TK_ISK.sogutma; try{ const k = localStorage.getItem('disc:dlSogDisc'); if (k!==null) isk = k; }catch(e){}
+  let isk = TK_ISK.sogutma; try{ const k = localStorage.getItem('disc:dlSogDisc'); if (k!==null && !window.SN_MUSTERI) isk = k; }catch(e){}
   const fs = tkIskF(isk);
   let res = '';
   if (u){
@@ -2897,7 +2905,7 @@ function renderDolapSog(p){
   el.innerHTML = `<section class="cat-sec dl-sog"><h3 class="blk-h">Remote dolap için soğutma grubu</h3>
     <div class="cat-toolbar">
       <label class="sel"><span>Model</span><select id="dlSogModel">${rows.map((x,k)=>`<option value="${k}"${k===st.k?' selected':''}>${escHtml(x.name)}</option>`).join('')}</select></label>
-      <label class="disc-box"><span>İskonto %</span><input type="text" id="dlSogDisc" inputmode="decimal" placeholder="—" value="${escHtml(isk)}"></label>
+      <label class="disc-box"><span>İskonto %</span><input type="text" id="dlSogDisc" inputmode="decimal" placeholder="—" value="${escHtml(isk)}"${window.SN_MUSTERI?' readonly':''}></label>
       <label class="sel"><span>Kompresör</span><select id="dlSogMarka">${tkMarkaSecenek(zone)}</select></label>
       <label class="sel"><span>Ünite</span><select id="dlSogIklim">${tkIklimSecenek(zone)}</select></label>
       <label class="sel"><span>Boy</span><select id="dlSogBoy">${lens.map(x=>`<option value="${x.L}"${x.L===st.c?' selected':''}>${fmtNum(x.L,1)} cm</option>`).join('')}</select></label>
@@ -3421,8 +3429,8 @@ function renderTeklif(){
       <div class="tk-nums">
         <label><span>Miktar</span><input data-tkf="miktar" inputmode="decimal" value="${escHtml(String(l.miktar))}"></label>
         <label><span>Birim</span><select data-tkf="birim">${['AD','TK','M','M²','SET'].map(b=>`<option${b===l.birim?' selected':''}>${b}</option>`).join('')}</select></label>
-        ${l.liste!=null ? `<label><span>İsk. %</span><input data-tkf="isk" inputmode="decimal" value="${l.manuel?'':escHtml(String(l.isk||''))}" placeholder="${l.manuel?'elle':'—'}" title="Liste ${fmt(l.liste)}"></label>` : '<span></span>'}
-        <label><span>Birim fiyat €</span><input data-tkf="fiyat" inputmode="decimal" value="${escHtml(String(l.fiyat))}"></label>
+        ${l.liste!=null ? `<label><span>İsk. %</span><input data-tkf="isk"${window.SN_MUSTERI?' readonly tabindex="-1"':''} inputmode="decimal" value="${l.manuel?'':escHtml(String(l.isk||''))}" placeholder="${l.manuel?'elle':'—'}" title="Liste ${fmt(l.liste)}"></label>` : '<span></span>'}
+        <label><span>Birim fiyat €</span><input data-tkf="fiyat"${window.SN_MUSTERI?' readonly tabindex="-1"':''} inputmode="decimal" value="${escHtml(String(l.fiyat))}"></label>
         <div class="tk-sum"><span>Tutar</span><b data-tksum>${fmt((+l.miktar||0)*(+l.fiyat||0))}</b></div>
         ${l.liste ? `<div class="tk-list">${l.auto?'Listeden: ':'Liste fiyatı: '}${fmt(l.liste)}${l.listeNot?' · '+escHtml(l.listeNot):''}</div>` : (l.auto && !l.fiyat ? '<div class="tk-list tk-warn">Fiyat bulunamadı</div>' : '')}
       </div>
@@ -4101,8 +4109,8 @@ function dlOzetCiz(){
   const satir = ({tur, id, key, l, sil, miktarAttr, altMi, adHtml})=>`<div class="oz-r${altMi?' alt':''}" data-oz-s="${tur}" data-id="${escHtml(id||'')}" data-key="${escHtml(key||'')}">
     <div class="oz-ad"><input class="oz-pos" data-oz-f="pos" value="${escHtml(posM.get(l)||'')}" aria-label="Pos numarası" title="Pos numarasını değiştir; silersen otomatik olur">${adHtml || `<textarea class="oz-adin" data-oz-f="ad" rows="${Math.ceil(String(l.ad).length/28)||1}" aria-label="Kalem adı">${escHtml(l.ad)}</textarea>`}${sil?`<button type="button" ${sil} aria-label="Çıkar">✕</button>`:''}</div>
     <div class="oz-g"><input data-oz-f="miktar" ${miktarAttr||''} inputmode="decimal" value="${escHtml(String(l.miktar))}" aria-label="Adet">
-      ${l.liste!=null?`<input data-oz-f="isk" inputmode="decimal" value="${l.manuel?'':escHtml(String(l.isk??''))}" placeholder="${l.manuel?'elle':'—'}" aria-label="İskonto yüzde">`:'<input disabled placeholder="—" aria-label="İskonto yok">'}
-      <input data-oz-f="fiyat" inputmode="decimal" value="${escHtml(String(l.fiyat))}" aria-label="Birim fiyat"${l.liste?` title="Liste ${fmt(l.liste)}"`:''}>
+      ${l.liste!=null?`<input data-oz-f="isk"${window.SN_MUSTERI?' readonly tabindex="-1"':''} inputmode="decimal" value="${l.manuel?'':escHtml(String(l.isk??''))}" placeholder="${l.manuel?'elle':'—'}" aria-label="İskonto yüzde">`:'<input disabled placeholder="—" aria-label="İskonto yok">'}
+      <input data-oz-f="fiyat"${window.SN_MUSTERI?' readonly tabindex="-1"':''} inputmode="decimal" value="${escHtml(String(l.fiyat))}" aria-label="Birim fiyat"${l.liste?` title="Liste ${fmt(l.liste)}"`:''}>
       <em>${fmt((+l.miktar||0)*(+l.fiyat||0))}</em></div></div>`;
   const kullanilan = new Set();
   const sonPid = {}; ks.forEach(k=>{ sonPid[k.mods[0].pid] = k.id; });
@@ -4209,6 +4217,7 @@ function currentView(){
   // alt adres: routeParam()
   if (!v || !document.querySelector(`.view[data-view="${v}"]`)) return 'home';
   if (v==='yonetici' && !document.body.classList.contains('is-admin')) return 'home';
+  if (document.body.classList.contains('is-musteri') && ['takvim','gorevler','oneriler'].includes(v)) return 'home';
   return v;
 }
 function routeParam(){ return decodeURIComponent((location.hash.match(/^#\/[\w-]+\/(.+)$/)||[])[1]||''); }
@@ -4312,6 +4321,7 @@ function setAuthMode(mode){
   $a('tabLogin').classList.toggle('on', mode==='login');
   $a('tabSignup').classList.toggle('on', mode==='signup');
   $a('fldName').style.display = mode==='signup' ? 'block' : 'none';
+  document.querySelectorAll('.fld-kayit').forEach(x=>{ x.style.display = mode==='signup' ? 'block' : 'none'; });
   $a('authGo').textContent = mode==='signup' ? 'Kayıt ol' : 'Giriş yap';
   $a('authPass').autocomplete = mode==='signup' ? 'new-password' : 'current-password';
   $a('fldPass2').style.display = mode==='signup' ? 'block' : 'none';
@@ -4354,18 +4364,30 @@ async function uygulamayiAc(prof){
   document.body.classList.remove('auth-locked');
   $a('whoName').textContent = prof.full_name || prof.email;
   $a('whoAv').textContent = initials(prof.full_name || prof.email);
-  $a('whoRole').textContent = prof.role==='admin' ? 'Yönetici' : 'Satış';
+  $a('whoRole').textContent = prof.role==='admin' ? 'Yönetici' : prof.role==='musteri' ? (prof.firma || 'Müşteri') : 'Satış';
+  const musteri = prof.role==='musteri';
+  document.body.classList.toggle('is-musteri', musteri);
   $a('homeHello').textContent = 'Hoş geldin, ' + ((prof.full_name||'').split(' ')[0] || prof.email);
   authMsg('');
   acilis('fiyat');
   if (!appStarted){ appStarted = true; await startApp(); }
-  startPresence();
+  if (musteri) musteriKilit(prof); else { startPresence(); grvYukle().catch(()=>{}); }
   aktifBildir();
-  grvYukle().catch(()=>{});
   if (prof.role==='admin'){ document.body.classList.add('is-admin'); $a('homeAdminSec').hidden = false; $a('adminSection').style.display='block'; loadAdmin(); }
   showView();
   acilis('uygulama'); acilisRapor();
-  setTimeout(takvimUyarisi, 800);
+  if (!musteri) setTimeout(takvimUyarisi, 800);
+}
+// Müşteri: iskontosu yöneticinin verdiği değerde sabit; fiyat ve iskonto kutuları değişmez.
+function musteriKilit(prof){
+  const mi = prof.musteri_isk || {}, d = String(mi.dolap||''), sg = String(mi.sogutma||''), oda = String(mi.oda||'');
+  window.SN_MUSTERI = {dolap:d, sogutma:sg, oda};
+  TK_ISK = {dolap:d, sogutma:sg, oda};
+  [['dlDisc',d],['sgDisc',sg],['projDiscount',oda],['projDoorDiscount',oda],['projCoolDiscount',sg]].forEach(([id,v])=>{ const el = $a(id); if (el){ el.value = v; el.readOnly = true; el.placeholder = 'liste'; } });
+  document.querySelectorAll('[data-tkisk]').forEach(el=>{ el.value = TK_ISK[el.dataset.tkisk]||''; el.readOnly = true; });
+  // sepetteki kalemler müşterinin iskontosuyla yeniden fiyatlanır
+  (TK.satirlar||[]).forEach(l=>{ if (l.liste!=null){ const c = tkCat(l.tip); if (c){ l.isk = TK_ISK[c]; l.manuel = false; l.fiyat = tkRound(l.liste*tkIskF(l.isk)); } } });
+  TK.elle = {}; tkSave();
 }
 // Son aktif: uygulama ekranda açıkken en fazla 5 dakikada bir sunucuya yazılır. Hata olursa sessizce geçer.
 const AKTIF_ARALIK = 5*60*1000;
@@ -4378,7 +4400,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'e58dbbd9b2b1149b';
+const APP_SURUM = 'a3b1320a39b4f187';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -4430,7 +4452,7 @@ async function arkaKontrol(user, eskiDamga){
     const [prof, damga] = await Promise.all([loadProfile(user), fiyatDamga()]);
     if (!prof || !prof.approved){ localStorage.removeItem(PROF_CK); localStorage.removeItem(FIYAT_CK); location.reload(); return; }
     jset(PROF_CK, prof);
-    if (prof.role !== CUR.role){ location.reload(); return; }
+    if (prof.role !== CUR.role || JSON.stringify(prof.musteri_isk||{}) !== JSON.stringify(CUR.musteri_isk||{})){ location.reload(); return; }
     if (damga !== eskiDamga){ await fiyatIndir(damga); yenileUyarisi(); }
   }catch(e){ /* bağlantı yoksa cihazdaki kopyayla devam */ }
 }
@@ -4500,7 +4522,7 @@ async function doAuth(){
   Object.keys(ACILIS).forEach(k=>delete ACILIS[k]); ACILIS.elle = true; acilisSon = performance.now(); // ölçüm butona basınca başlar
   try{
     let r;
-    if (authMode==='signup') r = await SB.auth.signUp({email, password:pass, options:{data:{full_name:name}}});
+    if (authMode==='signup') r = await SB.auth.signUp({email, password:pass, options:{data:{full_name:name, firma:$a('authFirma').value.trim(), telefon:$a('authTel').value.trim()}}});
     else r = await SB.auth.signInWithPassword({email, password:pass});
     if (r.error) throw r.error;
     if (!r.data.session){ // e-posta onayı açıksa
@@ -4653,9 +4675,9 @@ renderGorevler = async function(){
   const el = $a('grvListe'), admin = CUR.role==='admin';
   $a('grvYeni').hidden = !admin;
   if (admin){
-    const p = await SB.from('profiles').select('id,full_name,email,approved').eq('approved', true);
+    const p = await SB.from('profiles').select('id,full_name,email,approved,role').eq('approved', true);
     const k = $a('grvKime'), sec = k.value;
-    k.innerHTML = '<option value="">Kişi seçin…</option>' + (p.data||[]).map(u=>`<option value="${u.id}"${u.id===sec?' selected':''}>${escH(u.full_name||u.email)}</option>`).join('');
+    k.innerHTML = '<option value="">Kişi seçin…</option>' + (p.data||[]).filter(u=>u.role!=='musteri').map(u=>`<option value="${u.id}"${u.id===sec?' selected':''}>${escH(u.full_name||u.email)}</option>`).join('');
   }
   if (!(await grvYukle())){ el.innerHTML = '<div class="empty-hist">Görevler şu an yüklenemedi.</div>'; return; }
   const bugun = trBugun(), sira = [...grvKayit.filter(x=>x.durum!=='yapildi'), ...grvKayit.filter(x=>x.durum==='yapildi')];
@@ -4733,11 +4755,14 @@ async function loadAdmin(){
 function renderAdmin(){
   const pend = admProfiles.filter(p=>!p.approved), act = admProfiles.filter(p=>p.approved);
   admSonBekleyen = pend.length; onayRozet(pend.length);
-  $a('admPending').innerHTML = pend.length ? pend.map(p=>`<div class="adm-row"><div><div class="nm">${escH(p.full_name||'—')}</div><div class="mt">${escH(p.email)}</div></div><button class="icon-btn" data-approve="${p.id}">Onayla</button></div>`).join('') : '<div class="empty-hist">Bekleyen yok.</div>';
+  const kimlik = p => [p.firma, p.telefon].filter(Boolean).map(escH).join(' · ');
+  $a('admPending').innerHTML = pend.length ? pend.map(p=>`<div class="adm-row"><div><div class="nm">${escH(p.full_name||'—')}</div><div class="mt">${escH(p.email)}${kimlik(p)?' · '+kimlik(p):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="icon-btn" data-approve="${p.id}">Çalışan olarak onayla</button><button class="icon-btn" data-approve-m="${p.id}">Müşteri olarak onayla</button></div></div>`).join('') : '<div class="empty-hist">Bekleyen yok.</div>';
   const akt = id => admAktif[id] ? +new Date(admAktif[id]) : 0;
   $a('admUsers').innerHTML = [...act].sort((a,b)=>akt(b.id)-akt(a.id)).map(p=>{
     const n = admProjects.filter(x=>x.user_id===p.id).length;
-    return `<div class="adm-row"><div><div class="nm">${escH(p.full_name||'—')} ${p.role==='admin'?'<span class="pill">Yönetici</span>':''}</div><div class="mt">${escH(p.email)} · ${n} proje</div><div class="mt">${sonAktifMetni(admAktif[p.id])}</div></div>${p.role==='admin'?'':`<button class="icon-btn" data-revoke="${p.id}">Erişimi kaldır</button>`}</div>`;
+    const mi = p.musteri_isk || {};
+    const iskHtml = p.role==='musteri' ? `<div class="adm-isk" data-isk-id="${p.id}"><span>İskonto %</span><label>Dolap<input data-isk="dolap" value="${escH(mi.dolap||'')}" placeholder="liste" inputmode="decimal"></label><label>Soğutma<input data-isk="sogutma" value="${escH(mi.sogutma||'')}" placeholder="liste" inputmode="decimal"></label><label>Soğuk oda<input data-isk="oda" value="${escH(mi.oda||'')}" placeholder="liste" inputmode="decimal"></label><button class="icon-btn" type="button" data-isk-kaydet="${p.id}">Kaydet</button></div>` : '';
+    return `<div class="adm-row"><div><div class="nm">${escH(p.full_name||'—')} ${p.role==='admin'?'<span class="pill">Yönetici</span>':p.role==='musteri'?'<span class="pill pill-m">Müşteri</span>':''}</div><div class="mt">${escH(p.email)}${kimlik(p)?' · '+kimlik(p):''} · ${n} proje</div>${iskHtml}<div class="mt">${sonAktifMetni(admAktif[p.id])}</div></div>${p.role==='admin'?'':`<button class="icon-btn" data-revoke="${p.id}">Erişimi kaldır</button>`}</div>`;
   }).join('');
   const sel = $a('admFilter'), cur = sel.value;
   sel.innerHTML = '<option value="">Tüm kullanıcılar</option>' + act.map(p=>`<option value="${p.id}" ${p.id===cur?'selected':''}>${escH(p.full_name||p.email)}</option>`).join('');
@@ -4749,8 +4774,8 @@ function renderAdmProjects(){
   const nm = id => { const p=admProfiles.find(q=>q.id===id); return p ? (p.full_name||p.email) : '—'; };
   $a('admProjects').innerHTML = list.length ? list.map(x=>`<div class="adm-row"><div><div class="nm">${escH(x.name)}${x.version>1?' (v'+x.version+')':''}</div><div class="mt">${escH(nm(x.user_id))} · ${x.room_count||0} oda · ${new Date(x.created_at).toLocaleString('tr-TR')}</div></div><div style="display:flex;gap:10px;align-items:center"><b>${fmt(x.total)}</b><button class="icon-btn" data-adm-open="${x.id}">Aç</button></div></div>`).join('') : '<div class="empty-hist">Kayıtlı proje yok.</div>';
 }
-async function admSetApproved(id, val){
-  const r = await SB.from('profiles').update({approved:val}).eq('id', id);
+async function admSetApproved(id, val, rol){
+  const r = await SB.from('profiles').update(rol ? {approved:val, role:rol} : {approved:val}).eq('id', id);
   if (r.error){ showToast('Kaydedilemedi: '+r.error.message, true); return; }
   await loadAdmin();
 }
@@ -4767,7 +4792,11 @@ $a('onlineChip').onclick = e=>{ e.stopPropagation(); $a('onlinePop').classList.t
 document.addEventListener('click', ()=>$a('onlinePop').classList.remove('open'));
 $a('admFilter').onchange = renderAdmProjects;
 $a('adminSection').addEventListener('click', e=>{
-  const a = e.target.closest('[data-approve]'); if (a){ admSetApproved(a.dataset.approve, true); return; }
+  const a = e.target.closest('[data-approve]'); if (a){ admSetApproved(a.dataset.approve, true, 'user'); return; }
+  const am = e.target.closest('[data-approve-m]'); if (am){ admSetApproved(am.dataset.approveM, true, 'musteri'); return; }
+  const ik = e.target.closest('[data-isk-kaydet]');
+  if (ik){ const box = ik.closest('[data-isk-id]'), v = {}; box.querySelectorAll('[data-isk]').forEach(x=>{ if (x.value.trim()) v[x.dataset.isk] = x.value.trim(); });
+    SB.from('profiles').update({musteri_isk:v}).eq('id', ik.dataset.iskKaydet).then(r=>{ if (r.error) showToast('Kaydedilemedi: '+r.error.message, true); else { showToast('Müşteri iskontosu kaydedildi.'); loadAdmin(); } }); return; }
   const v = e.target.closest('[data-revoke]'); if (v){ if (confirm('Bu kullanıcının erişimi kaldırılsın mı?')) admSetApproved(v.dataset.revoke, false); return; }
   const o = e.target.closest('[data-adm-open]');
   if (o){ const x = admProjects.find(q=>q.id===o.dataset.admOpen); if (x){ loadProjectIntoForm(x.data); go('soguk-oda'); } }
