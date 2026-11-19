@@ -775,7 +775,9 @@ details.rc-sec>.opt-accessories,details.rc-sec>.cool-box{margin:0;border:0;borde
 .tk-prev-bar .sp{flex:1}
 .tk-prev-body{flex:1;overflow:auto;padding:24px 16px}
 .tk-paper{background:#fff;max-width:794px;min-height:1000px;margin:0 auto;padding:40px 44px;box-shadow:0 10px 40px rgba(0,0,0,.25);border-radius:4px}
-@media (max-width:640px){.tk-paper{padding:20px 16px;min-height:0}.tk-prev-body{padding:12px 8px}}
+@media (max-width:640px){.tk-prev-body{padding:10px 6px}.tk-prev-bar b{display:none}.tk-prev-bar{padding:8px 10px;gap:6px}.tk-prev-bar button{padding:0 12px;height:40px;font-size:14px}}
+.tk-paper{width:794px;max-width:none;box-sizing:border-box}
+.tk-pdf-kap{position:fixed;left:-10000px;top:0;width:740px;background:#fff;z-index:-1}
 body.tk-prev-open{overflow:hidden}
 @media (max-width:760px){
   .tk-grid{grid-template-columns:1fr 1fr}
@@ -813,7 +815,6 @@ body.tk-prev-open{overflow:hidden}
 .pf-lines ul.cok{columns:2;column-gap:22px}
 .pf-lines li{break-inside:avoid;margin-bottom:2px}
 .pf-lines th:nth-child(1),.pf-lines td:nth-child(1){width:40px;white-space:nowrap;font-weight:600}
-@media (max-width:560px){.pf-k{flex-direction:column}.pf-img{flex:none;width:100%;height:150px}.pf-lines ul.cok{columns:1}}
 
 .tk-modopt{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;color:#4a5b6e}
 .tk-modopt label{display:flex;align-items:center;gap:6px;color:#132a43;font-weight:500}
@@ -1214,7 +1215,8 @@ body.auth-locked #authOverlay{display:flex}
       <button class="btn-ghost" type="button" id="tkKaydet">Teklifi kaydet</button>
       <button class="btn-ghost" type="button" id="tkCopy">Metni kopyala</button>
       <button class="btn-ghost" type="button" id="tkPreview">Önizle</button>
-      <button class="btn-primary" type="button" id="tkPrint">Yazdır / PDF</button>
+      <button class="btn-ghost" type="button" id="tkPrint">Yazdır</button>
+      <button class="btn-primary" type="button" id="tkPdf">PDF kaydet</button>
       <button class="lnk tk-clear" type="button" id="tkClear">Sepeti temizle</button>
     </div>
   </section>
@@ -1223,7 +1225,8 @@ body.auth-locked #authOverlay{display:flex}
 <div id="tkPrev" class="tk-prev" hidden role="dialog" aria-modal="true" aria-label="Teklif önizleme">
   <div class="tk-prev-bar">
     <b>Teklif önizleme</b><span class="sp"></span>
-    <button class="btn-primary" type="button" id="tkPrevPrint">Yazdır / PDF</button>
+    <button class="btn-primary" type="button" id="tkPrevPdf">PDF kaydet</button>
+    <button class="btn-ghost" type="button" id="tkPrevPrint">Yazdır</button>
     <button class="btn-ghost" type="button" id="tkPrevClose">Kapat</button>
   </div>
   <div class="tk-prev-body"><div class="tk-paper" id="tkPaper"></div></div>
@@ -3602,6 +3605,7 @@ function tkPosHesap(list){
 }
 function tkMarkaSecenek(zone){ const a = sogAyar(zone), mz = a.mod==='merkezi'; return `<option value="">${mz?'En uygun':'Embraco'}</option>${COOL_BRANDS.filter(b=>mz||b!=='EMBRACO').map(b=>`<option value="${b}"${a.marka===b?' selected':''}>${COOL_BRAND_LABEL[b]}</option>`).join('')}`; }
 function tkIklimSecenek(zone){ const t = sogAyar(zone).iklim==='tropikal'; return `<option value="normal"${t?'':' selected'}>Normal</option><option value="tropikal"${t?' selected':''}>Tropikal</option>`; }
+function tkPdfVerisi(){ if (!tkMods().length) return TK; const yedek = JSON.parse(JSON.stringify(TK)); tkModAktar(true); const v = JSON.parse(JSON.stringify(TK)); TK = yedek; tkSave(); return v; }
 function dlOzetVurgu(){ const el = document.getElementById('dlOzet'); if (!el) return; el.classList.remove('oz-eklendi'); void el.offsetWidth; el.classList.add('oz-eklendi'); setTimeout(()=>el.classList.remove('oz-eklendi'), 700); }
 function tkYeniId(){ return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function tkModAdd(mod, adet){
@@ -3945,11 +3949,60 @@ function tkPrintHtml(){
     <p class="pf-note">${Y.alt}</p>
   </div>`;
 }
+// Önizleme A4 genişliğinde çizilir; telefonda sayfaya sığacak kadar küçültülür (PDF ile aynı görünür)
+let TK_PDF_VERI = null;
+function tkPrevOlcek(){ const p = document.getElementById('tkPaper'), b = document.querySelector('.tk-prev-body'); if (!p || !b || document.getElementById('tkPrev').hidden) return; p.style.zoom = Math.min(1, (b.clientWidth - 12) / 794); }
+window.addEventListener('resize', tkPrevOlcek);
 function tkPreviewOpen(){
   if (!TK.satirlar.length){ showToast('Önce sepete kalem ekleyin.', true); return; }
+  TK_PDF_VERI = null;
   document.getElementById('tkPaper').innerHTML = tkPrintHtml();
   document.getElementById('tkPrev').hidden = false; document.body.classList.add('tk-prev-open');
-  document.querySelector('.tk-prev-body').scrollTop = 0;
+  document.querySelector('.tk-prev-body').scrollTop = 0; tkPrevOlcek();
+}
+// PDF: dosya adı "Müşteri - 09.11.2026 - Teklif.pdf". Telefonda paylaşım menüsü açılır (WhatsApp, Mail, Dosyalar), bilgisayarda iner.
+function tkPdfAd(veri){
+  const g = new Date(), tarih = [g.getDate(), g.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+g.getFullYear();
+  const kim = String(veri.musteri||veri.proje||'').trim();
+  return [kim, tarih, 'Teklif'].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf';
+}
+function tkPdfAraci(){ return window.html2pdf ? Promise.resolve() : new Promise((y,n)=>{ const sc = document.createElement('script'); sc.src = 'vendor/html2pdf.bundle.min.js'; sc.onload = y; sc.onerror = ()=>n(new Error('PDF aracı yüklenemedi, internetinizi kontrol edin.')); document.head.appendChild(sc); }); }
+function tkPdfIndir(blob, ad){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 10000); }
+let TK_PDF_MESGUL = false;
+async function tkPdfKaydet(veri){
+  veri = veri || TK;
+  if (!veri.satirlar || !veri.satirlar.length){ showToast('Önce teklife kalem ekleyin.', true); return; }
+  if (TK_PDF_MESGUL) return; TK_PDF_MESGUL = true;
+  showToast('PDF hazırlanıyor…');
+  let kap = null;
+  try{
+    await tkPdfAraci();
+    const k = TK; let html; TK = Object.assign(tkEmpty(), veri); try{ html = tkPrintHtml(); } finally { TK = k; }
+    kap = document.createElement('div'); kap.className = 'tk-pdf-kap'; kap.innerHTML = html; document.body.appendChild(kap);
+    await Promise.all([...kap.querySelectorAll('img')].map(i=>i.complete ? 0 : new Promise(y=>{ i.onload = i.onerror = y; })));
+    const ad = tkPdfAd(veri);
+    const blob = await html2pdf().set({ margin:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false},
+      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info']} }).from(kap.firstElementChild).outputPdf('blob');
+    const dosya = new File([blob], ad, {type:'application/pdf'});
+    const mobil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
+    if (mobil && navigator.canShare && navigator.canShare({files:[dosya]})){
+      try{ await navigator.share({files:[dosya], title:ad}); }
+      catch(e){ if (e.name!=='AbortError') tkPdfHazir(dosya, blob, ad); }
+    } else { tkPdfIndir(blob, ad); showToast(`"${ad}" kaydedildi.`); }
+  }catch(e){ showToast('PDF oluşturulamadı: '+(e.message||e), true); }
+  finally{ if (kap) kap.remove(); TK_PDF_MESGUL = false; }
+}
+// Telefon paylaşımı için yeni dokunuş gerekirse: "PDF hazır" kutusu
+function tkPdfHazir(dosya, blob, ad){
+  const eski = document.getElementById('tkPdfHazir'); if (eski) eski.remove();
+  const d = document.createElement('div'); d.id = 'tkPdfHazir'; d.className = 'tk-adet-o';
+  d.innerHTML = `<div class="tk-adet-k" role="dialog" aria-modal="true"><b>PDF hazır</b><small>${escHtml(ad)}</small><div class="tk-adet-b"><button class="btn-ghost" type="button" data-i>İndir</button><button class="btn-primary" type="button" data-p>Paylaş</button></div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click', async e=>{
+    if (e.target.closest('[data-p]')){ d.remove(); try{ await navigator.share({files:[dosya], title:ad}); }catch(x){ if (x.name!=='AbortError') tkPdfIndir(blob, ad); } }
+    else if (e.target.closest('[data-i]')){ d.remove(); tkPdfIndir(blob, ad); }
+    else if (e.target===d) d.remove();
+  });
 }
 function tkPreviewClose(){ document.getElementById('tkPrev').hidden = true; document.body.classList.remove('tk-prev-open'); }
 document.getElementById('tkPreview').addEventListener('click', tkPreviewOpen);
@@ -3962,11 +4015,14 @@ document.getElementById('tkPrevPrint').addEventListener('click', ()=>{ // ekrand
   setTimeout(()=>{ window.print(); setTimeout(()=>document.body.classList.remove('tk-printing'), 300); }, 50);
 });
 function tkOnizleGoster(veri){
+  TK_PDF_VERI = veri;
   const k = TK; TK = Object.assign(tkEmpty(), veri);
   try{ document.getElementById('tkPaper').innerHTML = tkPrintHtml(); } finally { TK = k; }
   document.getElementById('tkPrev').hidden = false; document.body.classList.add('tk-prev-open');
-  document.querySelector('.tk-prev-body').scrollTop = 0;
+  document.querySelector('.tk-prev-body').scrollTop = 0; tkPrevOlcek();
 }
+document.getElementById('tkPrevPdf').addEventListener('click', ()=>tkPdfKaydet(TK_PDF_VERI||TK));
+document.getElementById('tkPdf').addEventListener('click', ()=>tkPdfKaydet(TK));
 document.getElementById('tkPrint').addEventListener('click', ()=>{
   if (!TK.satirlar.length){ showToast('Önce sepete kalem ekleyin.', true); return; }
   document.getElementById('tkPrintArea').innerHTML = tkPrintHtml();
@@ -4086,7 +4142,7 @@ function dlOzetCiz(){
   el.innerHTML = `<button type="button" class="oz-bas" data-oz-ac><span class="oz-geri" aria-hidden="true">←</span><span class="oz-bas-sol"><span class="oz-yazi">Teklif özeti · </span>${n} kalem</span><span class="oz-bas-sag">${fmt(t.genel)}<span class="oz-ok" aria-hidden="true">›</span></span></button>
     <div class="oz-ic"><div class="oz-musteri"><input id="dlOzMusteri" placeholder="Müşteri" value="${escHtml(TK.musteri||'')}" aria-label="Müşteri"><input id="dlOzProje" placeholder="Proje adı" value="${escHtml(TK.proje||'')}" aria-label="Proje adı"></div>
     ${n ? `<div class="oz-sutun"><span>Adet</span><span>İsk. %</span><span>Birim €</span><span>Tutar</span></div>`+kalemHtml+digerHtml+sogHtml+`<div class="oz-top"><div><span>Toplam (KDV hariç)</span><b>${fmt(t.ara)}</b></div>${t.otv?`<div><span>ÖTV %6,7</span><b>${fmt(t.otv)}</b></div>`:''}${TK.kdv?`<div><span>KDV %20</span><b>${fmt(t.kdv)}</b></div>`:''}<div class="g"><span>Genel toplam</span><span>${fmt(t.genel)}</span></div></div>
-    <div class="oz-btn"><button class="btn-primary" type="button" id="dlOzKaydet">Teklifi kaydet</button><button class="btn-ghost" type="button" data-go="teklif">Teklif Sepeti'ne git</button><button class="lnk tk-clear" type="button" id="dlOzTemizle">Teklifi temizle</button></div>
+    <div class="oz-btn"><button class="btn-primary" type="button" id="dlOzKaydet">Teklifi kaydet</button><button class="btn-ghost" type="button" data-oz-pdf>PDF kaydet</button><button class="btn-ghost" type="button" data-go="teklif">Teklif Sepeti'ne git</button><button class="lnk tk-clear" type="button" id="dlOzTemizle">Teklifi temizle</button></div>
     <div class="oz-sabit"><span>Genel toplam<b>${fmt(t.genel)}</b></span><button class="btn-primary" type="button" data-oz-kaydet>Teklifi kaydet</button></div>` : '<div class="oz-bos">Henüz kalem yok. Dolap fiyatına tıklayın ya da soğuk oda ve soğutma sayfalarından ekleyin.</div>'}</div>`;
   if (odak){ const y = el.querySelector(odak); if (y){ y.focus(); if (y.select) y.select(); } }
 }
@@ -4099,6 +4155,7 @@ document.getElementById('dlOzet').addEventListener('click', e=>{
   const el = e.currentTarget;
   if (e.target.closest('[data-oz-ac]')){ const ac = el.classList.toggle('acik'); document.body.classList.toggle('oz-acik', ac); if (ac) el.scrollTop = 0; return; }
   const uh = e.target.closest('[data-unite-hepsi]'); if (uh){ tkUniteHepsi(uh.dataset.uniteHepsi==='tek', uh.dataset.zone); tkSave(); return; }
+  if (e.target.closest('[data-oz-pdf]')){ tkPdfKaydet(tkPdfVerisi()); return; }
   if (e.target.id==='dlOzKaydet' || e.target.closest('[data-oz-kaydet]')){ document.getElementById('tkKaydet').click(); return; }
   if (e.target.id==='dlOzTemizle'){ if (confirm('Teklifteki tüm kalemler ve müşteri bilgileri silinsin mi?')){ TK = tkEmpty(); tkSave(); renderTeklif(); } return; }
   if (e.target.closest('[data-oz-lsil]')){ const id = e.target.closest('[data-oz-s]').dataset.id; TK.satirlar = TK.satirlar.filter(x=>x.id!==id); tkSave(); return; }
@@ -4321,7 +4378,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'e5c931e0461d2217';
+const APP_SURUM = 'e58dbbd9b2b1149b';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -4548,7 +4605,7 @@ renderTeklifler = async function(){
     <div class="tkl-u"><div><b>${escH(x.ad)}</b><small>${admin?escH(x.yazan||'—')+' · ':''}${new Date(x.guncelleme||x.olusturma).toLocaleDateString('tr-TR')}</small></div><div class="tkl-t">${fmt(+x.toplam||0)}</div></div>
     <div class="tkl-a"><select data-tkl-durum aria-label="Teklif durumu">${Object.keys(TKL_DURUM).map(d=>`<option value="${d}"${d===x.durum?' selected':''}>${TKL_DURUM[d]}</option>`).join('')}</select>
       ${x.durum==='kaybedildi'?`<select data-tkl-neden aria-label="Kaybedilme nedeni"><option value="">Neden seçin…</option>${TKL_NEDEN.map(n=>`<option${n===x.kayip_neden?' selected':''}>${n}</option>`).join('')}</select>`:''}
-      <button class="icon-btn" type="button" data-tkl-bak>Önizle</button><button class="icon-btn" type="button" data-tkl-ac>Aç</button><button class="icon-btn" type="button" data-tkl-sil>Sil</button></div></div>`).join('') : '<div class="empty-hist">Henüz kayıtlı teklif yok. Teklif Sepeti\'nde "Teklifi kaydet"e basın.</div>';
+      <button class="icon-btn" type="button" data-tkl-bak>Önizle</button><button class="icon-btn" type="button" data-tkl-pdf>PDF</button><button class="icon-btn" type="button" data-tkl-ac>Aç</button><button class="icon-btn" type="button" data-tkl-sil>Sil</button></div></div>`).join('') : '<div class="empty-hist">Henüz kayıtlı teklif yok. Teklif Sepeti\'nde "Teklifi kaydet"e basın.</div>';
 };
 async function tklGuncelle(id, alan){
   const r = await SB.from('teklifler').update(alan).eq('id', id);
@@ -4564,6 +4621,7 @@ $a('tklListe').addEventListener('click', async e=>{
   const k = e.target.closest('[data-tkl]'); if (!k) return;
   const x = tklKayit.find(q=>q.id===k.dataset.tkl); if (!x) return;
   if (e.target.closest('[data-tkl-bak]')) tkOnizleGoster(x.veri);
+  if (e.target.closest('[data-tkl-pdf]')) tkPdfKaydet(x.veri);
   if (e.target.closest('[data-tkl-ac]')){
     if (TK.satirlar.length && TK.kayitId!==x.id && !confirm('Sepetteki kalemler bu teklifle değiştirilsin mi?')) return;
     TK = Object.assign(tkEmpty(), x.veri, {kayitId:x.id}); tkSave(); location.hash = '#/teklif';
