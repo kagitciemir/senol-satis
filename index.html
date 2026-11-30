@@ -3989,7 +3989,8 @@ async function tkPdfKaydet(veri){
     kap = document.createElement('div'); kap.className = 'tk-pdf-kap'; kap.innerHTML = html; document.body.appendChild(kap);
     await Promise.all([...kap.querySelectorAll('img')].map(i=>i.complete ? 0 : new Promise(y=>{ i.onload = i.onerror = y; })));
     const ad = tkPdfAd(veri);
-    const blob = await html2pdf().set({ margin:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false},
+    const blob = await html2pdf().set({ margin:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0,
+             onclone:d=>{ d.body.classList.remove('tk-prev-open'); const o = d.getElementById('tkPrev'); if (o) o.hidden = true; }}, // önizleme açıkken PDF boş çıkmasın
       jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info']} }).from(kap.firstElementChild).outputPdf('blob');
     const dosya = new File([blob], ad, {type:'application/pdf'});
     const mobil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
@@ -4400,7 +4401,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'a3b1320a39b4f187';
+const APP_SURUM = '03b67523c791818d';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
