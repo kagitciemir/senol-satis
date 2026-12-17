@@ -1903,8 +1903,12 @@ document.getElementById('btnToggleRefPrice').addEventListener('click', ()=>{
 
 
 // panel calculation, mirrors the user's existing spreadsheet logic
-function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPricePerMt, montajVar, doorWidthCm, doorHeightCm, pvcVar, pvcPriceM2, optAcc, wallReductionCm){
+function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPricePerMt, montajVar, doorWidthCm, doorHeightCm, pvcVar, pvcPriceM2, optAcc, wallReductionCm, seritler){
   const PW = 113; // panel width in cm
+  // Ortak duvarı alçak komşu tutuyorsa, bu (uzun) odanın o duvarının üstünde kalan şerit: ortak uzunluk / 113 adet, boyu yükseklik farkı kadar
+  // panel; duvar fiyatı ve panel iskontosuyla (patron 2026-12-17). Aksesuar formülüne girmez, işçiliğe m² olarak girer.
+  const serit = (seritler||[]).filter(s=>s.uzunluk>0 && s.yukseklik>0).map(s=>({adet:Math.ceil(s.uzunluk/PW), boyM:s.yukseklik/100, uzunlukCm:s.uzunluk}));
+  const seritAdet = serit.reduce((t,s)=>t+s.adet, 0), seritM2 = serit.reduce((t,s)=>t+s.adet*1.13*s.boyM, 0);
 
   // Ortak duvarlı projelerde: bu odanın daha soğuk/kalın komşularıyla paylaştığı
   // duvar kısmı (paylaşılan tarafta bu oda panel kullanmıyor, komşu odanın panelinde sayılıyor)
@@ -1943,13 +1947,14 @@ function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPri
   const numOr0 = v => (v==='' || v===null || v===undefined || isNaN(v)) ? 0 : Number(v);
 
   const wallPrice = wallAreaM2 * numOr0(prices.duvar);
+  const seritPrice = seritM2 * numOr0(prices.duvar);
   const ceilingPrice = ceilingAreaM2 * numOr0(prices.tavan);
   const floorPrice = zeminVar ? floorAreaM2 * numOr0(prices.zemin) : 0;
 
   const accessoryM = wallCount*1.13*4 + (H/100)*8; // mt (Excel: adet*en*4 + boy(m)*8)
   const accessoryPrice = accessoryM * numOr0(prices.aksesuar);
 
-  const laborM2 = wallAreaM2 + ceilingAreaM2 + floorAreaM2;
+  const laborM2 = wallAreaM2 + seritM2 + ceilingAreaM2 + floorAreaM2;
   const laborPrice = montajVar ? laborM2 * numOr0(prices.iscilik) : 0;
 
   const railPriceEUR = railLengthM * numOr0(railPricePerMt);
@@ -1975,11 +1980,11 @@ function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPri
   // ayrı, kendi iskonto oranıyla hesaplanıyor (bkz. calcProject).
   // Opsiyonel aksesuarlar da iskontosuz (adet x 50 € net): calcProject'te net toplama eklenir.
   // PVC perde de iskontosuz: m² x 60 € net, toplama proje seviyesinde (calcProject) eklenir.
-  const total = wallPrice + ceilingPrice + floorPrice; // iskontolu kısım: sadece paneller (aksesuar, işçilik, askı rayı net — patron 2026-11-06)
+  const total = wallPrice + seritPrice + ceilingPrice + floorPrice; // iskontolu kısım: sadece paneller (aksesuar, işçilik, askı rayı net — patron 2026-11-06)
   const accLaborNet = accessoryPrice + laborPrice;
 
   return {
-    wallCount, wallAreaM2, wallPrice, wallHeightM: H/100, wallReductionCm: (wallReductionCm||0),
+    wallCount, wallAreaM2, wallPrice, wallHeightM: H/100, wallReductionCm: (wallReductionCm||0), serit, seritAdet, seritM2, seritPrice,
     panelCount, panelLenCeilingM, ceilingAreaM2, ceilingPrice, panelCountAlongL,
     ceilingSegments, ceilingSegmentLenM, ceilingJoints, railLengthM, railPriceEUR,
     zeminVar, panelLenFloorM, floorAreaM2, floorPrice,
@@ -2416,16 +2421,18 @@ function calcProject(){
 
   o3OrtakEsitle(); // 3D'de yan yana duran odaların ortak duvarı
   // Her oda için, ortak duvarlarda "sıcak/ince" tarafta kalan indirim miktarını topla
-  const reductions = {};
-  projectState.rooms.forEach(r=>{ reductions[r.id] = 0; });
+  const reductions = {}, seritler = {};
+  projectState.rooms.forEach(r=>{ reductions[r.id] = 0; seritler[r.id] = []; });
   projectState.sharedWalls.forEach(sw=>{
     const rA = projectState.rooms.find(r=>r.id===sw.roomA);
     const rB = projectState.rooms.find(r=>r.id===sw.roomB);
     if (!rA || !rB) return;
     const thickA = parseInt(rA.thickness), thickB = parseInt(rB.thickness);
     // kalın/soğuk olan tam duvarını korur; ince/sıcak olan paylaşılan kısmı düşer
-    if (thickA >= thickB){ reductions[rB.id] += (sw.sharedLength||0); }
-    else { reductions[rA.id] += (sw.sharedLength||0); }
+    const [kalan, dusen] = thickA >= thickB ? [rA, rB] : [rB, rA];
+    reductions[dusen.id] += (sw.sharedLength||0);
+    const fark = (Number(dusen.H)||0) - (Number(kalan.H)||0); // duvarı tutan oda alçaksa üstte kalan şerit düşen odaya panel olarak eklenir
+    if (fark>0 && sw.sharedLength>0) seritler[dusen.id].push({uzunluk:sw.sharedLength, yukseklik:fark});
   });
 
   const roomResults = projectState.rooms.map(room=>{
@@ -2437,7 +2444,7 @@ function calcProject(){
       room.doorCount, doorPrice, state.railPriceEUR, room.montajVar,
       doorDims.w, doorDims.h, room.pvcVar, state.pvcPriceM2,
       { pressureValveVar: room.pressureValveVar, ledVar: room.ledVar, panicButtonVar: room.panicButtonVar, sirenVar: room.sirenVar },
-      reductions[room.id]
+      reductions[room.id], seritler[room.id]
     );
     return { room, r };
   });
@@ -2547,6 +2554,7 @@ function renderProjectReceipt(){
     <div class="proj-room-block">
       <div class="r-line"><span class="lbl" style="color:var(--ice-text);font-weight:600;">${room.name}</span><span class="val">${room.L}×${room.D}×${room.H} cm · ${room.thickness}mm${r.wallReductionCm>0 ? ' · ortak duvar −'+fmtNum(r.wallReductionCm/100)+'m' : ''}</span></div>
       <div class="r-line"><span class="lbl">Duvar</span><span class="val">${r.wallCount} adet · ${fmtNum(r.wallHeightM)} m uzunluk · ${fmtNum(r.wallAreaM2)} m² · ${fmt(d(r.wallPrice))}</span></div>
+      ${r.seritAdet ? `<div class="r-line"><span class="lbl">Ortak duvar üstü şerit</span><span class="val">${r.seritAdet} adet · ${r.serit.map(s=>fmtNum(s.boyM)).join(' + ')} m uzunluk · ${fmtNum(r.seritM2)} m² · ${fmt(d(r.seritPrice))}</span></div>` : ''}
       <div class="r-line"><span class="lbl">Tavan</span><span class="val">${r.panelCount} adet · ${fmtNum(r.panelLenCeilingM)} m uzunluk · ${fmtNum(r.ceilingAreaM2)} m² · ${fmt(d(r.ceilingPrice))}</span></div>
       ${r.zeminVar ? `<div class="r-line"><span class="lbl">Zemin</span><span class="val">${r.panelCount} adet · ${fmtNum(r.panelLenFloorM)} m uzunluk · ${fmtNum(r.floorAreaM2)} m² · ${fmt(d(r.floorPrice))}</span></div>` : ''}
       <div class="r-line"><span class="lbl">Kapı (${r.doorCount} adet)</span><span class="val">${fmt(r.doorPriceNet)}</span></div>
@@ -2972,7 +2980,6 @@ function o3Altlar(id){ const s = new Set([id]); let n; do { n = s.size; projectS
 function o3Uyarilar(y){
   const rs = projectState.rooms.filter(o3Cizilir), bul = id=>rs.find(r=>r.id===id), out = [];
   rs.forEach((a,i)=>rs.slice(i+1).forEach(b=>{ const p = y[a.id], q = y[b.id]; if (Math.min(p.x+a.L,q.x+b.L)-Math.max(p.x,q.x)>1 && Math.min(p.z+a.D,q.z+b.D)-Math.max(p.z,q.z)>1) out.push(`${a.name} ile ${b.name} iç içe giriyor. Birini kaydırın.`); }));
-  o3Temas(y).forEach(t=>{ const k = bul(t.kalir), d = bul(t.kalir===t.a?t.b:t.a); if (d.H>k.H) out.push(`${k.name} ile ${d.name} arasında ${fmtNum(d.H-k.H,0)} cm yükseklik farkı var. Ortak duvarın üstünde kalan şerit fiyata dahil değil.`); });
   return out;
 }
 const O3 = {odalar:{}, atik:[], plan:false, ekle:false, secKapi:0, evapMesh:[], oda:null, mod:'ic', yaw:0.62, pitch:0.42, zum:1, imza:'', hazir:null, kapilar:[], cizildi:null};
@@ -3189,7 +3196,7 @@ function o3Guncelle(){
     o3Ciz(); o3Seritler();
     const y = o3Yerler(), uy = o3Uyarilar(y), ue = document.getElementById('o3Uyari'); ue.hidden = !uy.length; ue.innerHTML = uy.map(u=>`<div>${escHtml(u)}</div>`).join('');
     document.getElementById('o3Ipucu2').textContent = O3.ekle ? '' : O3.plan && cok ? 'Oku çekince oda büyür. Odayı sürükleyince yeri değişir.' : SO_BOLUM==='kapi' && O3.kapilar.length ? 'Kapıyı sürükleyin ya da duvarın adına basın.' : SO_BOLUM==='cool' && O3.odalar[r.id].evap ? 'Evaporatörün asılacağı duvarın adına basın.' : O3.plan ? 'Ölçü için mavi oku çekin ya da rakama basın.' : 'Ölçü için mavi oku çekin ya da rakama basın. Boşluğu sürükleyince oda döner.';
-    document.getElementById('o3Bilgi').textContent = p ? [`Duvar ${p.wallCount} panel`, `Tavan ${p.panelCount*p.ceilingSegments} panel × ${fmtNum(p.ceilingSegmentLenM,2)} m`, p.zeminVar ? `Zemin ${p.panelCount} panel × ${fmtNum(p.panelLenFloorM,2)} m` : 'Zemin paneli yok', `${r.thickness} mm kalınlık`, cok ? `Tüm odalar ${fmtNum(O3.kutu.L*100,0)} × ${fmtNum(O3.kutu.D*100,0)} cm` : ''].filter(Boolean).join(' · ') : '';
+    document.getElementById('o3Bilgi').textContent = p ? [`Duvar ${p.wallCount} panel`, p.seritAdet ? `Ortak duvar üstü ${p.seritAdet} panel × ${p.serit.map(s=>fmtNum(s.boyM,2)).join(' + ')} m` : '', `Tavan ${p.panelCount*p.ceilingSegments} panel × ${fmtNum(p.ceilingSegmentLenM,2)} m`, p.zeminVar ? `Zemin ${p.panelCount} panel × ${fmtNum(p.panelLenFloorM,2)} m` : 'Zemin paneli yok', `${r.thickness} mm kalınlık`, cok ? `Tüm odalar ${fmtNum(O3.kutu.L*100,0)} × ${fmtNum(O3.kutu.D*100,0)} cm` : ''].filter(Boolean).join(' · ') : '';
   }).catch(e=>{ const h = document.getElementById('o3Hata'); sahne.classList.remove('bos'); h.hidden = false; h.textContent = /WebGL/i.test(e.message||'') ? 'Bu cihazda 3D görünüm açılamadı. Hesap yine çalışır.' : e.message; });
 }
 // Paneldeki yer ayarları (kapı, evaporatör, odanın yeri): etkin odanın kartına yazılır
@@ -5014,7 +5021,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '9cc512433663997e';
+const APP_SURUM = '908c25035b782c5e';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
