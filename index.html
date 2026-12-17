@@ -898,9 +898,11 @@ body[data-sayfa="soguk-oda"]{padding-bottom:0}
 .o3-zum svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .o3-ad,.o3-yon{position:absolute;left:0;top:0;border:1px solid #9db5cc;background:rgba(255,255,255,.94);color:var(--accd);border-radius:6px;padding:4px 9px;font:600 12.5px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
 .o3-ad.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.o3-ad.neg{color:#3b4fb8}
+.o3-ev{position:absolute;left:0;top:0;border:1px solid #9db5cc;background:rgba(255,255,255,.94);color:#37485a;border-radius:5px;padding:2px 7px;font:600 11.5px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}.o3-ev.on{border-color:var(--acc);color:var(--accd);box-shadow:inset 0 0 0 1px var(--acc)}.o3-ev[hidden]{display:none}
 .o3-yon{border-style:dashed;border-color:var(--acc);color:var(--acc);padding:6px 12px;z-index:1}.o3-yon:hover{background:var(--accl)}.o3-yon.on{background:var(--acc);border-style:solid;color:#fff}
 .o3-sahne.plan .o3-ad{pointer-events:none}.o3-sahne.plan canvas{cursor:move;touch-action:none}
 .o3-arti{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;font:600 24px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(19,77,128,.35);z-index:2}
+.proj-room-block .r-line.ara .lbl,.proj-room-block .r-line.ara .val{font-weight:600}
 .o3-tut{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none;box-shadow:0 2px 8px rgba(19,77,128,.35);z-index:2}
 .o3-tut[hidden]{display:none}.o3-tut::after{content:'';position:absolute;inset:-7px;border-radius:50%}.o3-tut:hover,.o3-tut.cek{background:var(--accd)}.o3-tut.cek{cursor:grabbing}
 .o3-tut svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1110,6 +1112,7 @@ body.auth-locked #authOverlay{display:flex}
         <label class="o3-olcu" data-o3-l="H"><span>Yükseklik</span><input type="number" inputmode="numeric" data-o3-f="H"><i>cm</i></label>
       </div>
       <div id="o3Adlar"></div>
+      <div id="o3Evaplar"></div>
       <div id="o3Artilar"><button type="button" class="o3-arti" data-o3-yan="on" hidden aria-label="Ön tarafa oda ekle">+</button><button type="button" class="o3-arti" data-o3-yan="sag" hidden aria-label="Sağ tarafa oda ekle">+</button><button type="button" class="o3-arti" data-o3-yan="arka" hidden aria-label="Arka tarafa oda ekle">+</button><button type="button" class="o3-arti" data-o3-yan="sol" hidden aria-label="Sol tarafa oda ekle">+</button></div>
       <div id="o3Tutlar"><button type="button" class="o3-tut" data-o3-tut="on" hidden aria-label="Ön duvarı çekin" title="Ön duvarı çekin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg></button><button type="button" class="o3-tut" data-o3-tut="sag" hidden aria-label="Sağ duvarı çekin" title="Sağ duvarı çekin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg></button><button type="button" class="o3-tut" data-o3-tut="arka" hidden aria-label="Arka duvarı çekin" title="Arka duvarı çekin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg></button><button type="button" class="o3-tut" data-o3-tut="sol" hidden aria-label="Sol duvarı çekin" title="Sol duvarı çekin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg></button><button type="button" class="o3-tut" data-o3-tut="ust" hidden aria-label="Tavanı çekin" title="Tavanı çekin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg></button></div>
       <div id="o3Yonler"><button type="button" class="o3-yon" data-o3-yon="on" hidden>Ön</button><button type="button" class="o3-yon" data-o3-yon="sag" hidden>Sağ</button><button type="button" class="o3-yon" data-o3-yon="arka" hidden>Arka</button><button type="button" class="o3-yon" data-o3-yon="sol" hidden>Sol</button></div>
@@ -1502,6 +1505,7 @@ function normalizeRoomCool(room){
   if (!room.coolDuzen) room.coolDuzen = '1-1'; // '1-1' tek grup+tek evap, '1-2' tek grup+2 evap, '2-2' 2 grup+2 evap (patron 2026-11-06)
   COOL_OPTS.forEach(o=>{ const k='cool_'+o.key; if (room[k]===undefined) room[k] = false; });
 }
+function coolNE(room){ return room.coolDuzen==='2-2' ? 2 : Math.max(1, Math.min(6, parseInt(String(room.coolDuzen||'1-1').split('-')[1],10)||1)); } // '1-N': 1 grup + N evaporatör, en fazla 6 (patron 2026-12-17)
 function coolEvapKey(r){ return r.evap+'|'+r.qty+'|'+r.pEvap; }
 function coolEvapChoices(series, zone){
   const seen = new Map();
@@ -1517,7 +1521,7 @@ function calcCoolingMerkezi(room){
   if (!res.on) return res;
   if (!(req>0)){ res.msgs.push('Oda ölçülerini girin.'); return res; }
   const ser = room.coolSeries==='ORT' && zone==='NEG' ? 'HRM' : (room.coolSeries||'HRM');
-  const nE = room.coolDuzen==='1-1' ? 1 : 2, reqE = Math.ceil(req/nE);
+  const nE = coolNE(room), reqE = Math.ceil(req/nE);
   Object.assign(res, {nG:0, nE, reqE});
   const evs = coolEvapChoices(ser, zone);
   let ev = room.coolEvap ? evs.find(e=>e.key===room.coolEvap) : null;
@@ -1544,7 +1548,7 @@ function calcCooling(room){
   if (room.coolSeries==='ORT' && zone==='NEG'){ res.msgs.push('Ortam serisinde negatif oda grubu yok — Hermetik veya Tropikal seçin.'); return res; }
   if (!(req>0)){ res.msgs.push('Oda ölçülerini girin.'); return res; }
   // düzen: grup ve evaporatör adedi; her grup gücün 1/nG'sini, her evaporatör 1/nE'sini karşılar
-  const nG = room.coolDuzen==='2-2' ? 2 : 1, nE = room.coolDuzen==='1-1' ? 1 : 2;
+  const nG = room.coolDuzen==='2-2' ? 2 : 1, nE = coolNE(room);
   const reqU = Math.ceil(req/nG), reqE = Math.ceil(req/nE);
   Object.assign(res, {nG, nE, reqU, reqE});
   const cands = coolCandidates(room.coolSeries, room.coolBrand, room.coolSS, zone);
@@ -1570,7 +1574,7 @@ function calcCooling(room){
   // evaporatör: modelin eşleşen evaporatörü, elle değiştirilebilir
   // 1 grup + 2 evaporatör (patron 2026-11-06): her evaporatör, grubun eşleşen evaporatör kapasitesinin yarısını karşılar
   let ev = { key:coolEvapKey(unit), evap:unit.evap, qty:unit.qty, cap:unit.evapCap, price:unit.pEvap };
-  if (nE>nG){ res.reqE = Math.ceil((unit.evapCap||0)/2); }
+  if (nE>nG){ res.reqE = Math.ceil((unit.evapCap||0)/nE); } // 1 grup + N evaporatör: her biri grubun eşleşen evaporatörünün 1/N'i (patron 2026-12-17)
   const reqE2 = res.reqE;
   const evs = coolEvapChoices(room.coolSeries, zone);
   if (room.coolEvap){ const alt = evs.find(e=>e.key===room.coolEvap); if (alt) ev = alt; }
@@ -1614,7 +1618,7 @@ function coolBoxInner(room){
     const evOpts = evs.map(e=>`<option value="${e.key}" ${(!c.auto && c.evap && c.evap.key===e.key)?'selected':''}>${e.cap<(c.reqE||c.req)?'⚠ ':''}${e.evap}${e.qty>1?' ×'+e.qty:''} · ${fmtNum(e.cap,0)} W · ${fmt(e.price)}</option>`).join('');
     return head + `<div class="cool-merk">Merkezi sisteme bağlı: bu odaya sadece <b>evaporatör</b> ve <b>dijital kontrol paneli</b> verilir. Soğutma grubu projedeki merkezi sistemden gelir (proje ayarları → Soğutma Şekli).</div>
       <div class="form-grid" style="margin-top:12px;">
-        <div class="fld"><label>Evaporatör adedi</label><select class="rf" data-f="coolDuzen"><option value="1-1"${room.coolDuzen==='1-1'?' selected':''}>1 evaporatör</option><option value="1-2"${room.coolDuzen!=='1-1'?' selected':''}>2 evaporatör</option></select>${c.nE>1?`<small class="hint">Her evaporatör ${fmtNum(c.reqE,0)} W</small>`:''}</div>
+        <div class="fld"><label>Evaporatör adedi</label><select class="rf" data-f="coolDuzen">${[1,2,3,4,5,6].map(n=>`<option value="1-${n}"${coolNE(room)===n?' selected':''}>${n} evaporatör</option>`).join('')}</select>${c.nE>1?`<small class="hint">Her evaporatör ${fmtNum(c.reqE,0)} W</small>`:''}</div>
         <div class="fld"><label>Evaporatör</label><select class="rf" data-f="coolEvap"><option value="">Otomatik${c.auto&&c.evap?' → '+c.evap.evap:''}</option>${evOpts}</select><small class="hint">Otomatik = gerekli gücü karşılayan en küçük evaporatör</small></div>
       </div>
       ${c.msgs.length?`<div class="cool-warn">⚠ ${c.msgs.join(' ')}</div>`:''}
@@ -1633,7 +1637,7 @@ function coolBoxInner(room){
   let body = '';
   const secim = `<details class="cool-sec"${COOL_SEC?' open':''}><summary>Seçimi değiştir</summary>
     <div class="form-grid">
-      <div class="fld"><label>Düzen</label><select class="rf" data-f="coolDuzen"><option value="1-1"${room.coolDuzen==='1-1'?' selected':''}>1 grup + 1 evaporatör</option><option value="1-2"${room.coolDuzen==='1-2'?' selected':''}>1 grup + 2 evaporatör</option><option value="2-2"${room.coolDuzen==='2-2'?' selected':''}>2 grup + 2 evaporatör</option></select>${c.nG>1||c.nE>1?`<small class="hint">${c.nG>1?'Her grup '+fmtNum(c.reqU,0)+' W':''}${c.nG>1&&c.nE>1?' · ':''}${c.nE>1?'her evaporatör '+fmtNum(c.reqE,0)+' W'+(c.nG===1&&c.unit?' (grubun evaporatörü '+fmtNum(c.unit.evapCap,0)+' W / 2)':''):''}</small>`:''}</div>
+      <div class="fld"><label>Düzen</label><select class="rf" data-f="coolDuzen">${[1,2,3,4,5,6].map(n=>`<option value="1-${n}"${room.coolDuzen==='1-'+n?' selected':''}>1 grup + ${n} evaporatör</option>`).join('')}<option value="2-2"${room.coolDuzen==='2-2'?' selected':''}>2 grup + 2 evaporatör</option></select>${c.nG>1||c.nE>1?`<small class="hint">${c.nG>1?'Her grup '+fmtNum(c.reqU,0)+' W':''}${c.nG>1&&c.nE>1?' · ':''}${c.nE>1?'her evaporatör '+fmtNum(c.reqE,0)+' W'+(c.nG===1&&c.unit?' (grubun evaporatörü '+fmtNum(c.unit.evapCap,0)+' W / '+c.nE+')':''):''}</small>`:''}</div>
       <div class="fld"><label>Seri</label><select class="rf" data-f="coolSeries">${COOL_SERIES.map(s=>`<option value="${s.key}" ${s.key===room.coolSeries?'selected':''}>${s.label}</option>`).join('')}</select></div>
       <div class="fld"><label>Marka</label><select class="rf" data-f="coolBrand">${brandOpts}</select><small class="hint">Yetmezse büyük marka önerilir</small></div>
       <div class="fld"><label>Kasa</label><select class="rf" data-f="coolSS"><option value="0" ${!room.coolSS?'selected':''}>Standart</option><option value="1" ${room.coolSS?'selected':''} ${hasSS?'':'disabled'}>Sessiz (SS)${hasSS?'':' — yok'}</option></select></div>
@@ -1680,7 +1684,7 @@ function handleCoolChange(room, f, v){
   else if (f==='coolZone'){ room.coolZone = v; room.coolModel=''; room.coolEvap=''; }
   else if (f==='coolModel'){ room.coolModel = v; }
   else if (f==='coolEvap'){ room.coolEvap = v; }
-  else if (f==='coolDuzen'){ room.coolDuzen = v; room.coolModel=''; room.coolEvap=''; }
+  else if (f==='coolDuzen'){ room.coolDuzen = v; room.coolModel=''; room.coolEvap=''; if (room.evaplar) room.evaplar = room.evaplar.slice(0, coolNE(room)); }
 }
 
 function coolEnsureBrand(room){
@@ -1775,7 +1779,7 @@ let state = {
   thickness: '80',
   prices: null, // fiyatYukle() doldurur
   zeminVar: true,
-  montajVar: true,
+  montajVar: false,
   pvcVar: false,
   pvcPriceM2: 75, // PVC perde net €/m² (patron 2026-11-06)
   railPriceEUR: 25,
@@ -1980,8 +1984,8 @@ function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPri
   // ayrı, kendi iskonto oranıyla hesaplanıyor (bkz. calcProject).
   // Opsiyonel aksesuarlar da iskontosuz (adet x 50 € net): calcProject'te net toplama eklenir.
   // PVC perde de iskontosuz: m² x 60 € net, toplama proje seviyesinde (calcProject) eklenir.
-  const total = wallPrice + seritPrice + ceilingPrice + floorPrice; // iskontolu kısım: sadece paneller (aksesuar, işçilik, askı rayı net — patron 2026-11-06)
-  const accLaborNet = accessoryPrice + laborPrice;
+  const total = wallPrice + seritPrice + ceilingPrice + floorPrice; // iskontolu panel kısmı (işçilik ve askı rayı net — patron 2026-11-06)
+  const accLaborNet = accessoryPrice + laborPrice; // calcProject'te aksesuar panel iskontosuyla iner (patron 2026-12-17: profil aksesuarı liste fiyatı)
 
   return {
     wallCount, wallAreaM2, wallPrice, wallHeightM: H/100, wallReductionCm: (wallReductionCm||0), serit, seritAdet, seritM2, seritPrice,
@@ -1989,7 +1993,7 @@ function calcPanels(L, D, H, zeminVar, prices, doorCount, doorUnitPrice, railPri
     ceilingSegments, ceilingSegmentLenM, ceilingJoints, railLengthM, railPriceEUR,
     zeminVar, panelLenFloorM, floorAreaM2, floorPrice,
     accessoryM, accessoryPrice,
-    laborM2, laborPrice, montajVar,
+    laborM2, laborPrice, montajVar, accessoryUnit: numOr0(prices.aksesuar), laborUnit: numOr0(prices.iscilik),
     doorCount, doorUnitPrice, doorPrice, doorWidthCm, doorHeightCm,
     pvcVar, pvcAreaM2, pvcPrice,
     pressureValveCount, pressureValvePrice, ledCount, ledPrice, panicButtonCount, panicButtonPrice, sirenCount, sirenPrice,
@@ -2066,7 +2070,7 @@ function makeRoom(){
     id, name: 'Oda ' + (projectState.rooms.length+1),
     collapsed: false,
     L: 500, D: 300, H: 250, thickness,
-    zeminVar: true, montajVar: true, pvcVar: false,
+    zeminVar: true, montajVar: false, pvcVar: false, // montaj varsayılan dahil değil (patron 2026-12-17)
     doorCount: 1,
     doorFamily: 'hinged', doorSwing: 'single', doorSize: '90x190', doorThick: thickness,
     doorFrame: 'pvc', doorThreshold: 'with_th', doorResistance: 'without_r',
@@ -2275,9 +2279,9 @@ function montajBoxInner(room){
   const p = (state.prices && state.prices[room.thickness]) || {};
   const L = [];
   if (!room.montajVar){
-    L.push('Montaj müşteride. Panel işçiliği, tesisat, freon ve grup montajı teklife eklenmez.');
+    L.push('Montaj dahil değil. Panel işçiliği, tesisat, freon ve grup montajı teklife eklenmez. İstenirse başlıktaki düğmeden açın.');
   } else {
-    L.push(`<b>Panel montajı ve işçilik</b> · ${p.iscilik!==''&&p.iscilik!=null?fmtNum(p.iscilik,1)+' €/m² (panel iskontosuyla)':'işçilik fiyatı girilmemiş'}`);
+    L.push(`<b>Panel montajı ve işçilik</b> · ${p.iscilik!==''&&p.iscilik!=null?fmtNum(p.iscilik,1)+' €/m² (net, iskontosuz)':'işçilik fiyatı girilmemiş'}`);
     if (!yi) L.push('Yurt dışı: tesisat, freon ve soğutma grubu montajı verilmez.');
     else if (!cool) L.push('Soğutma grubu yok: tesisat, freon ve grup montajı eklenmez.');
     else if (merk) L.push('Merkezi sistem: freon ve sistem montajı projede bir kez eklenir. <b>Tesisat eklenmez</b> (müşterinin planından metrajı çıkarılır).');
@@ -2456,6 +2460,9 @@ function calcProject(){
   discountChain.forEach(pct=>{ remaining -= remaining*(pct/100); });
   const total = remaining;
   const factor = subtotal>0 ? total/subtotal : 1;
+  // Profil aksesuarı liste fiyatıdır, panel iskontosuyla iner (patron 2026-12-17); işçilik net kalır
+  const aksFactor = discountChain.reduce((f,pct)=>f*(1-pct/100), 1);
+  roomResults.forEach(x=>{ x.r.accessoryNet = x.r.accessoryPrice*aksFactor; x.r.accLaborNet = x.r.accessoryNet + x.r.laborPrice; });
 
   // Kapılar panel iskontosundan ayrı, kendi (proje geneli) iskonto oranıyla net fiyata iniyor
   const doorListSum = roomResults.reduce((s,x)=>s+x.r.doorPrice, 0);
@@ -2557,15 +2564,18 @@ function renderProjectReceipt(){
       ${r.seritAdet ? `<div class="r-line"><span class="lbl">Ortak duvar üstü şerit</span><span class="val">${r.seritAdet} adet · ${r.serit.map(s=>fmtNum(s.boyM)).join(' + ')} m uzunluk · ${fmtNum(r.seritM2)} m² · ${fmt(d(r.seritPrice))}</span></div>` : ''}
       <div class="r-line"><span class="lbl">Tavan</span><span class="val">${r.panelCount} adet · ${fmtNum(r.panelLenCeilingM)} m uzunluk · ${fmtNum(r.ceilingAreaM2)} m² · ${fmt(d(r.ceilingPrice))}</span></div>
       ${r.zeminVar ? `<div class="r-line"><span class="lbl">Zemin</span><span class="val">${r.panelCount} adet · ${fmtNum(r.panelLenFloorM)} m uzunluk · ${fmtNum(r.floorAreaM2)} m² · ${fmt(d(r.floorPrice))}</span></div>` : ''}
+      <div class="r-line ara"><span class="lbl">Paneller toplamı</span><span class="val">duvar + tavan${r.zeminVar?' + zemin':''}${r.seritAdet?' + şerit':''} · ${fmt(d(r.total))}</span></div>
       <div class="r-line"><span class="lbl">Kapı (${r.doorCount} adet)</span><span class="val">${fmt(r.doorPriceNet)}</span></div>
       ${r.pvcVar ? `<div class="r-line"><span class="lbl">PVC Perde</span><span class="val">${fmtNum(r.pvcAreaM2)} m² · ${fmt(r.pvcPrice)}</span></div>` : ''}
-      <div class="r-line"><span class="lbl">Aksesuar + İşçilik (net)</span><span class="val">${fmt(r.accLaborNet)}</span></div>
+      <div class="r-line"><span class="lbl">Aksesuar (profil)</span><span class="val">${fmtNum(r.accessoryM)} m × ${fmt(r.accessoryUnit)} liste · iskontolu ${fmt(r.accessoryNet)}</span></div>
+      ${room.montajVar ? `<div class="r-line"><span class="lbl">İşçilik (montaj, net)</span><span class="val">${fmtNum(r.laborM2)} m² × ${fmt(r.laborUnit)} · ${fmt(r.laborPrice)}</span></div>` : `<div class="r-line ara"><span class="lbl">Montaj</span><span class="val">Dahil değil</span></div>`}
       ${r.railPriceEUR>0 ? `<div class="r-line"><span class="lbl">Tavan Askı Rayı</span><span class="val">${fmtNum(r.railLengthM)} m · ${fmt(r.railPriceEUR)}</span></div>` : ''}
       ${r.ledCount>0 ? `<div class="r-line"><span class="lbl">LED Aydınlatma</span><span class="val">${r.ledCount} adet × ${fmt(OPTIONAL_ACCESSORY_PRICE)} · ${fmt(r.ledPrice)}</span></div>` : ''}
       ${r.pressureValveCount>0 ? `<div class="r-line"><span class="lbl">Basınç Dengeleme Ventili</span><span class="val">${r.pressureValveCount} adet × ${fmt(OPTIONAL_ACCESSORY_PRICE)} · ${fmt(r.pressureValvePrice)}</span></div>` : ''}
       ${r.panicButtonCount>0 ? `<div class="r-line"><span class="lbl">Acil Stop Butonu</span><span class="val">${r.panicButtonCount} adet × ${fmt(OPTIONAL_ACCESSORY_PRICE)} · ${fmt(r.panicButtonPrice)}</span></div>` : ''}
       ${r.sirenCount>0 ? `<div class="r-line"><span class="lbl">Acil Durum Sireni</span><span class="val">${r.sirenCount} adet × ${fmt(OPTIONAL_ACCESSORY_PRICE)} · ${fmt(r.sirenPrice)}</span></div>` : ''}
       ${coolReceiptLines(x)}
+      ${x.coolNet && x.coolNet.total>0 ? `<div class="r-line ara"><span class="lbl">Soğutma toplamı</span><span class="val">${x.coolNet.merkezi ? 'evaporatör' : 'grup + evaporatör'}${x.coolNet.panel>0?' + dijital panel':''}${(x.coolNet.opts||[]).length?' + opsiyonlar':''} · ${fmt(x.coolNet.total)}</span></div>` : ''}
       ${x.kurulum ? `<div class="r-line"><span class="lbl">Tesisat</span><span class="val">${x.kurulum.tesisatM} m × ${fmt(KURULUM.tesisatEUR)} · ${fmt(x.kurulum.tesisat)}</span></div>
       <div class="r-line"><span class="lbl">Freon Gaz</span><span class="val">${x.kurulum.nG} tüp · ${fmt(x.kurulum.freon)}</span></div>
       <div class="r-line"><span class="lbl">Soğutma Grubu Montajı</span><span class="val">${fmt(x.kurulum.montaj)} · nakliye hariç</span></div>` : ''}
@@ -2603,7 +2613,7 @@ document.getElementById('projSogSekli').addEventListener('click', e=>{
 function toggleProjYurtIci(){
   projectState.yurtIci = projectState.yurtIci === false ? true : false;
   // profesör: yurt dışında gaz, tesisat, montaj, nakliye verilmez → panel montajı kapanır (elle açılabilir); yurt içine dönünce açılır
-  projectState.rooms.forEach(rm=>{ rm.montajVar = projectState.yurtIci !== false; });
+  if (projectState.yurtIci===false) projectState.rooms.forEach(rm=>{ rm.montajVar = false; }); // yurt içine dönünce kendiliğinden açılmaz: montaj varsayılan dahil değil (patron 2026-12-17)
   renderRoomList(); liveCalc();
   document.getElementById('projToggleYurtIci').classList.toggle('on', projectState.yurtIci !== false);
   document.getElementById('projToggleYurtIciLbl').textContent = (projectState.yurtIci!==false) ? "Yurt İçi (KDV'li)" : "Yurt Dışı (KDV'siz)";
@@ -2872,7 +2882,7 @@ function updateRoomSummaries(){
       .filter(([k])=>room[k]).map(([,l])=>l);
     set('aks', aks.length ? aks.join(' · ') : 'Yok');
     const yi = projectState.yurtIci !== false;
-    set('montaj', !room.montajVar ? 'Müşteride' : (yi && room.coolOn && !sogMerkezi()) ? 'Bizde · panel + grup kurulumu' : 'Bizde · panel montajı');
+    set('montaj', !room.montajVar ? 'Dahil değil' : (yi && room.coolOn && !sogMerkezi()) ? 'Bizde · panel + grup kurulumu' : 'Bizde · panel montajı');
     const bg = room.bag && projectState.rooms.find(r=>r.id===room.bag.oda);
     set('konum', bg ? `${bg.name} · ${({on:'ön',sag:'sağ',arka:'arka',sol:'sol'})[room.bag.kenar]} tarafı` : 'Serbest');
     if (!room.coolOn) set('cool','Yok');
@@ -2982,7 +2992,7 @@ function o3Uyarilar(y){
   rs.forEach((a,i)=>rs.slice(i+1).forEach(b=>{ const p = y[a.id], q = y[b.id]; if (Math.min(p.x+a.L,q.x+b.L)-Math.max(p.x,q.x)>1 && Math.min(p.z+a.D,q.z+b.D)-Math.max(p.z,q.z)>1) out.push(`${a.name} ile ${b.name} iç içe giriyor. Birini kaydırın.`); }));
   return out;
 }
-const O3 = {odalar:{}, atik:[], plan:false, ekle:false, secKapi:0, evapMesh:[], oda:null, mod:'ic', yaw:0.62, pitch:0.42, zum:1, imza:'', hazir:null, kapilar:[], cizildi:null};
+const O3 = {odalar:{}, atik:[], plan:false, ekle:false, secKapi:0, secEvap:0, evapMesh:[], oda:null, mod:'ic', yaw:0.62, pitch:0.42, zum:1, imza:'', hazir:null, kapilar:[], cizildi:null};
 function o3Oda(){ return projectState.rooms.find(r=>r.id===O3.oda) || projectState.rooms[0] || null; }
 function o3Yukle(){
   if (window.THREE) return Promise.resolve();
@@ -3043,6 +3053,12 @@ function o3Model(aktif){
     const tavan = new T.Group(), tm = panelMat(), tc = cizMat(); const ta = kutu(xb-xa, t, zb-za, tm, (xa+xb)/2, H-t/2, (za+zb)/2, tavan);
     const tp = derz(H+.003); for (let i=1;i<ek;i++){ const c = (boyunca?D:L)*(i/ek-.5); if (boyunca) tp.push(xa,H+.004,c, xb,H+.004,c); else tp.push(c,H+.004,za, c,H+.004,zb); }
     tavan.add(cizgi(tp, tc)); g.add(tavan); o.tavan = {mat:tm, ciz:tc, ag:[ta]};
+    o.ray = 0; if (ek>1){ // tavan askı rayı: 6 m'yi aşan tavanda her dikişte, panellerin dizildiği kenar boyunca; üstte ray + askı çubukları, içte taşıyıcı profil
+      const rm = new T.MeshStandardMaterial({color:0x7d8a97, roughness:.35, metalness:.7}), cub = new T.CylinderGeometry(.008,.008,.42,6);
+      for (let i=1;i<ek;i++){ const c = (boyunca?D:L)*(i/ek-.5), uz = boyunca ? xb-xa : zb-za, ox = boyunca ? (xa+xb)/2 : c, oz = boyunca ? c : (za+zb)/2, yan = (a,b)=>boyunca ? [a,b] : [b,a];
+        const [w1,d1] = yan(uz+.1,.1), [w2,d2] = yan(uz,.14); kutu(w1,.08,d1,rm,ox,H+.04,oz,g).userData.ray = true; kutu(w2,.015,d2,rm,ox,H-t-.008,oz,g);
+        const adet = Math.max(2, Math.round(uz/1.2)+1); for (let j=0;j<adet;j++){ const a = -uz/2+.15+(uz-.3)*j/(adet-1), [rx,rz] = boyunca ? [ox+a,oz] : [ox,oz+a], cb = new T.Mesh(cub, rm); cb.position.set(rx,H+.29,rz); g.add(cb); kutu(.08,.012,.08,rm,rx,H+.5,rz,g); }
+        o.ray++; } }
     // duvarlar: yerel x dışarıdan bakınca soldan sağa, z dışarı doğru
     const yer = {on:[-L/2,D/2,0], sag:[L/2,D/2,Math.PI/2], arka:[L/2,-D/2,Math.PI], sol:[-L/2,-D/2,-Math.PI/2]};
     Object.keys(yer).forEach(ad=>{
@@ -3065,9 +3081,11 @@ function o3Model(aktif){
       o.duvarlar[ad] = {dg, ag, mat, ciz, n:new T.Vector3(Math.sin(don),0,Math.cos(don)), c:new T.Vector3(x+Math.cos(don)*boy/2,H/2,z-Math.sin(don)*boy/2).add(g.position)};
       ks.forEach(k=>{ const q = icinde(k); o3KapiModel(room, k, dg, q ? q.t : t, kutu, q ? q.t : 0); });
     });
-    const n = room.coolOn && al && al.cool && al.cool.evap ? (al.cool.nE||1) : 0; o.evap = n;
-    if (n){ const ad = o3EvapDuvar(room, o.kapilar), boy = ad==='on'||ad==='arka' ? L : D, kars = ad==='on'||ad==='arka' ? D : L; o3EvapModel(o.duvarlar[ad].dg, n, boy, kars, H, t, kayip[ad].length?0:t, kutu, room.id); }
+    const n = room.coolOn && al && al.cool && al.cool.evap ? (al.cool.nE||1) : 0; o.evap = n; o.evapler = [];
+    if (n){ const ev = al.cool.evap, ol = evapOlcu(ev.evap), ad = ev.evap+(ev.qty>1?' ×'+ev.qty:'');
+      o3EvapYerleri(room, o, ol).forEach((y,i)=>{ const kars = y.duvar==='on'||y.duvar==='arka' ? D : L, v = o3EvapModel(o.duvarlar[y.duvar].dg, y.x/100, ol, kars, H, t, kayip[y.duvar].length?0:t, kutu, room.id, i); o.evapler.push(Object.assign(v, {duvar:y.duvar, x:y.x, ad})); }); }
   });
+  tum.updateMatrixWorld(true); Object.values(O3.odalar).forEach(o=>o.evapler.forEach(v=>{ v.dunya = v.dg.localToWorld(v.p.clone()); v.merkez = v.dg.localToWorld(v.c.clone()); }));
   const ak = O3.odalar[aktif.id]; O3.boy = ak.boy; O3.kapilar = ak.kapilar; O3.duvarlar = ak.duvarlar;
   O3.sahne.add(tum);
   const {L,D,H} = O3.kutu, R = Math.hypot(L,D,H)/2; O3.R = R;
@@ -3076,13 +3094,31 @@ function o3Model(aktif){
 }
 const O3_KARSI = {on:'arka', arka:'on', sag:'sol', sol:'sag'};
 function o3EvapDuvar(room, kapilar){ const k = kapilar.find(Boolean); return room.evapDuvar || (k ? O3_KARSI[k.duvar] : 'arka'); } // seçilmediyse kapının karşısı
-function o3EvapModel(dg, n, boy, kars, H, t, ic, kutu, oda){ // temsili ölçü: listede evaporatör ölçüsü yok
-  const T = THREE, w = Math.min(1.7, Math.max(.6, boy*.5/n)), h = Math.min(.42, H*.18), d = Math.min(.5, kars*.2), z = -ic-.25-d/2, y = H-t-.06-h/2, fan = w>1.1?2:1;
+// Evaporatör kodu: SNL60-130 → 1 fan, 30 cm çap; SNL60-240 → 2 fan, 40 cm; SNL-EA-350 → 3 fan, 50 cm (patron 2026-12-17). Gövde ölçüsü fanlardan türetilir (temsili).
+function evapOlcu(kod){ const m = /-(\d)(\d{2})(?!\d)/.exec(String(kod||'')), fan = m ? Math.max(1,+m[1]) : 1, cap = m ? +m[2]/100 : .3; return {fan, cap, w:fan*(cap+.1)+.3, h:cap+.12, d:cap*.9+.12}; }
+// Her evaporatörün yeri {duvar, x: duvarda merkez, cm}: elle konan yerinde durur, duvarı seçilen o duvarın en geniş boşluğuna, kalanlar sırayla
+function o3EvapYerleri(room, o, ol){
+  const n = o.evap, w = ol.w*100, pay = 10, t = (parseInt(room.thickness,10)||80)/10, boyu = ad=>o3DuvarBoy(room, ad);
+  const kay = (room.evaplar||[]).slice(0,n); while (kay.length<n) kay.push(null);
+  const out = new Array(n).fill(null), dolu = {on:[],sag:[],arka:[],sol:[]};
+  const koy = (i,ad,x)=>{ const b = boyu(ad); x = Math.max(t+w/2, Math.min(b-t-w/2, x)); if (b-2*t<w) x = b/2; out[i] = {duvar:ad, x}; dolu[ad].push([x-w/2, x+w/2]); };
+  const bosluk = ad=>{ const b = boyu(ad); let a0 = t, en = {u:0, x:b/2}; dolu[ad].slice().sort((p,q)=>p[0]-q[0]).forEach(([a,e])=>{ if (a-a0>en.u) en = {u:a-a0, x:(a0+a)/2}; a0 = Math.max(a0,e); }); if (b-t-a0>en.u) en = {u:b-t-a0, x:(a0+b-t)/2}; return en; };
+  kay.forEach((k,i)=>{ if (k && O3_KARSI[k.duvar] && k.x!=null) koy(i, k.duvar, k.x); });
+  kay.forEach((k,i)=>{ if (k && O3_KARSI[k.duvar] && k.x==null) koy(i, k.duvar, bosluk(k.duvar).x); });
+  const ilk = o3EvapDuvar(room, o.kapilar), sira = [ilk, O3_KARSI[ilk], ...['sag','sol','on','arka'].filter(a=>a!==ilk && a!==O3_KARSI[ilk])], bos = out.map((v,i)=>v?null:i).filter(i=>i!=null);
+  if (bos.length===n){ // hiçbiri elle konmadı: duvara sığdığı kadar eşit aralıkla, sığmayan sıradaki duvara
+    let i = 0; for (const ad of sira){ if (i>=n) break; const b = boyu(ad)-2*t, sig = Math.floor((b-pay)/(w+pay)); if (ad!==ilk && sig<1) continue; const k = Math.max(1, Math.min(n-i, sig)); for (let j=0;j<k;j++) koy(i+j, ad, t+b*(j+.5)/k); i += k; }
+    for (; i<n; i++) koy(i, ilk, bosluk(ilk).x);
+  } else bos.forEach(i=>{ const ad = sira.find(a=>bosluk(a).u>=w+pay) || ilk; koy(i, ad, bosluk(ad).x); });
+  return out;
+}
+function o3EvapModel(dg, x, ol, kars, H, t, ic, kutu, oda, i){
+  const T = THREE, {w, h, d, fan, cap} = ol, z = -ic-.25-d/2, y = H-t-.06-h/2;
   const gov = new T.MeshStandardMaterial({color:0xe9eef2, roughness:.4, metalness:.3}), koyu = new T.MeshStandardMaterial({color:0x37485a, roughness:.6}), hava = new T.MeshBasicMaterial({color:0x4aa0e0, transparent:true, opacity:.38, depthWrite:false});
-  for (let i=0;i<n;i++){ const x = boy*(i+.5)/n, gv = kutu(w,h,d,gov,x,y,z,dg); gv.userData.oda = oda; O3.evapMesh.push(gv);
-    for (let f=0;f<fan;f++){ const fx = x+w*((f+.5)/fan-.5), r = Math.min(h*.4, w/fan*.4), c = new T.Mesh(new T.CylinderGeometry(r,r,.03,28), koyu); c.rotation.x = Math.PI/2; c.position.set(fx,y,z-d/2-.01); dg.add(c); }
-    const u = Math.max(.4, Math.min(5, kars*.6)); for (let k=-1;k<=1;k++){ const nk = []; for (let q=0;q<=14;q++){ const a = q/14; nk.push(new T.Vector3(x+k*w*.32*(1+a*.5), y-.02-a*a*H*.22+Math.sin(a*9+k)*.06, z-d/2-.08-a*u)); } const eg = new T.CatmullRomCurve3(nk); eg.arcLengthDivisions = 30; const b = new T.Mesh(new T.TubeGeometry(eg, 26, .022, 5), hava); dg.add(b); }
-  }
+  const gv = kutu(w,h,d,gov,x,y,z,dg); gv.userData = {oda, evap:i}; O3.evapMesh.push(gv);
+  for (let f=0;f<fan;f++){ const fx = x-.05+(f-(fan-1)/2)*(cap+.1), c = new T.Mesh(new T.CylinderGeometry(cap/2,cap/2,.03,28), koyu); c.rotation.x = Math.PI/2; c.position.set(fx,y,z-d/2-.01); dg.add(c); }
+  const u = Math.max(.4, Math.min(5, kars*.6)); for (let k=-1;k<=1;k++){ const nk = []; for (let q=0;q<=14;q++){ const a = q/14; nk.push(new T.Vector3(x+k*w*.32*(1+a*.5), y-.02-a*a*H*.22+Math.sin(a*9+k)*.06, z-d/2-.08-a*u)); } const eg = new T.CatmullRomCurve3(nk); eg.arcLengthDivisions = 30; const b = new T.Mesh(new T.TubeGeometry(eg, 26, .022, 5), hava); dg.add(b); }
+  return {dg, p:new T.Vector3(x, y-h/2-.03, z), c:new T.Vector3(x, y, z)};
 }
 function o3KapiModel(room, k, dg, t, kutu, one){
   const T = THREE, w = k.w/100, h = k.h/100, kg = new T.Group(); kg.position.set(k.sol/100,0,one); dg.add(kg);
@@ -3123,7 +3159,7 @@ function o3Ciz(){
   const ak = O3.odalar[O3.oda]; if (!ak) return;
   const secK = SO_BOLUM==='kapi', secE = SO_BOLUM==='cool'; // panelde açık olan parça çizimde mavi
   O3.kapiMesh.forEach(x=>x.material.emissive.setHex(secK && x.userData.oda===O3.oda && x.userData.kapi===O3.secKapi ? 0x174f80 : 0));
-  O3.evapMesh.forEach(x=>x.material.emissive.setHex(secE && x.userData.oda===O3.oda ? 0x174f80 : 0));
+  O3.evapMesh.forEach(x=>x.material.emissive.setHex(secE && x.userData.oda===O3.oda && x.userData.evap===O3.secEvap ? 0x174f80 : 0));
   O3.gun.castShadow = !O3.plan;
   // ölçü çizgileri ve kutuları: kameraya yakın kenarlarda
   const {L:aL,D:aD,H:aH} = ak.boy, mx = ak.mer.x, mz = ak.mer.z, a = Math.max(.25, O3.R*.1), k = a*.35, dolu = ad=>ak.temas[ad]>0;
@@ -3144,7 +3180,7 @@ function o3Ciz(){
   const ekran = (e,x,y,z)=>{ const v = new T.Vector3(x,y,z).project(O3.kam); e.style.transform = `translate(-50%,-50%) translate(${Math.round((v.x+1)/2*W)}px,${Math.round((1-v.y)/2*Y)}px)`; };
   el.querySelectorAll('[data-o3-ad]').forEach(e=>{ const o = O3.odalar[e.dataset.o3Ad]; e.hidden = !o || ((SO_BOLUM==='kapi' || SO_BOLUM==='cool') && !O3.ekle); if (!e.hidden) ekran(e, o.mer.x, .1, o.mer.z); }); // duvar adları görünürken oda adları gizli
   el.querySelectorAll('[data-o3-yan]').forEach(e=>{ const ad = e.dataset.o3Yan, d = ak.duvarlar[ad], boy = o3DuvarBoy(ak.room, ad), b = o3BosYer(ak, ad), u = ((b.s+b.e)/2-boy/2)/100; e.hidden = !O3.ekle || b.bos<100; if (!e.hidden) ekran(e, d.c.x+d.n.x*a*.3+d.n.z*u, O3.plan?aH:aH*.45, d.c.z+d.n.z*a*.3-d.n.x*u); });
-  { const k = ak.kapilar[O3.secKapi], su = secK ? (k && k.duvar) : secE && ak.evap ? o3EvapDuvar(ak.room, ak.kapilar) : null; // duvar adları: basınca kapı/evaporatör o duvara gider
+  { const k = ak.kapilar[O3.secKapi], su = secK ? (k && k.duvar) : secE && ak.evapler.length ? (ak.evapler[O3.secEvap]||ak.evapler[0]).duvar : null; // duvar adları: basınca kapı/evaporatör o duvara gider
     el.querySelectorAll('[data-o3-yon]').forEach(e=>{ const ad = e.dataset.o3Yon, d = ak.duvarlar[ad]; e.hidden = !su || O3.ekle; e.classList.toggle('on', ad===su); if (!e.hidden) ekran(e, d.c.x+d.n.x*a*.1, O3.plan?aH:aH+a*.3, d.c.z+d.n.z*a*.1); }); }
   { // çekme tutamaçları: kameraya bakan iki duvarın üst kenarında ve yükseklik çizgisinin ucunda; üstten bakışta dört duvarda
     const gor = new Set(O3.ekle ? [] : O3.plan ? ['on','sag','arka','sol'] : [O3.kam.position.x>=mx?'sag':'sol', O3.kam.position.z>=mz?'on':'arka', 'ust']), adlar = !O3.ekle && !!el.querySelector('[data-o3-yon]:not([hidden])');
@@ -3155,6 +3191,10 @@ function o3Ciz(){
       e.hidden = !gor.has(ad) || (!cek && (dik<.25 || (adlar && W<600))); e.classList.toggle('cek', cek); if (e.hidden) return;
       const p1 = q.clone().project(O3.kam), p2 = q.clone().addScaledVector(n,.3).project(O3.kam); O3.tutYer[ad] = q; ekran(e, q.x, q.y, q.z); engel.push([...px(q),17,17]); e.firstElementChild.style.transform = `rotate(${Math.atan2((p1.y-p2.y)*Y, (p2.x-p1.x)*W).toFixed(3)}rad)`; });
     if (adlar) el.querySelectorAll('[data-o3-yon]:not([hidden])').forEach(e=>{ const d = ak.duvarlar[e.dataset.o3Yon]; engel.push([...px(new T.Vector3(d.c.x+d.n.x*a*.1, O3.plan?aH:aH+a*.3, d.c.z+d.n.z*a*.1)), e.offsetWidth/2, e.offsetHeight/2]); });
+    el.querySelectorAll('[data-o3-ev]').forEach(e=>{ const o = O3.odalar[e.dataset.o3Ev], v = o && o.evapler[+e.dataset.o3Evi]; e.hidden = !v || !v.dunya || O3.ekle || O3.mod!=='ic'; if (e.hidden) return; // evaporatör modeli altında yazar
+      const [x,y] = px(v.dunya), w = e.offsetWidth, h = e.offsetHeight, bos = (p,q)=>engel.every(([cx,cy,gw,gh])=>Math.abs(p+w/2-cx)>=w/2+gw+2 || Math.abs(q+h/2-cy)>=h/2+gh+2); let yer = [x-w/2, y+2]; // oka ve diğer yazılara binmez
+      ara: for (let r=3;r<=72 && !bos(...yer);r+=3) for (const [i,j] of [[1,0],[-1,0],[0,1],[0,-1]]) if (bos(x-w/2+i*r, y+2+j*r)){ yer = [x-w/2+i*r, y+2+j*r]; break ara; }
+      e.style.transform = `translate(${Math.round(yer[0])}px,${Math.round(yer[1])}px)`; e.classList.toggle('on', SO_BOLUM==='cool' && o.room.id===O3.oda && +e.dataset.o3Evi===O3.secEvap); engel.push([yer[0]+w/2, yer[1]+h/2, w/2, h/2]); });
     el.querySelectorAll('[data-o3-l]').forEach(e=>{ e.classList.toggle('cek', !!O3.cek && O3.cek.f===e.dataset.o3L); if (e.style.visibility==='hidden') return; // ölçü kutusu okun ya da duvar adının altında kalmaz: en yakın boş yere kaçar
       const [x,y,w,h] = e._k, bos = (p,q)=>p>=4 && q>=4 && p+w<=W-4 && q+h<=Y-4 && engel.every(([cx,cy,gw,gh])=>Math.abs(p+w/2-cx)>=w/2+gw+2 || Math.abs(q+h/2-cy)>=h/2+gh+2); let yer = [x,y];
       ara: for (let r=0;r<=90;r+=3) for (const [i,j] of [[0,1],[1,0],[-1,0],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]]) if (bos(x+i*r,y+j*r)){ yer = [x+i*r,y+j*r]; break ara; }
@@ -3188,22 +3228,24 @@ function o3Guncelle(){
     o3Kur(); document.getElementById('o3Hata').hidden = true;
     const res = (projectState.lastResult && projectState.lastResult.roomResults || []).find(x=>x.room.id===r.id), p = res && res.r;
     const sonuc = id=>(projectState.lastResult && projectState.lastResult.roomResults || []).find(x=>x.room.id===id);
-    const imza = JSON.stringify([r.id, projectState.rooms.map(q=>{ const c = sonuc(q.id); return [q.id,q.name,q.L,q.D,q.H,q.thickness,q.zeminVar,coolZoneFor(q),q.doorCount,q.doorFamily,q.doorSwing,q.doorFrame,getRoomDoorDims(q),q.kapilar,q.bag,q.yer,q.evapDuvar,q.coolOn,c&&c.r.panelCountAlongL,c&&c.r.ceilingSegments,c&&c.cool&&c.cool.evap?c.cool.nE:0]; })]);
+    const imza = JSON.stringify([r.id, projectState.rooms.map(q=>{ const c = sonuc(q.id); return [q.id,q.name,q.L,q.D,q.H,q.thickness,q.zeminVar,coolZoneFor(q),q.doorCount,q.doorFamily,q.doorSwing,q.doorFrame,getRoomDoorDims(q),q.kapilar,q.bag,q.yer,q.evapDuvar,q.evaplar,q.coolOn,c&&c.r.panelCountAlongL,c&&c.r.ceilingSegments,c&&c.cool&&c.cool.evap?[c.cool.nE,c.cool.evap.evap,c.cool.evap.qty]:0]; })]);
     sahne.classList.remove('bos'); O3.cizildi = r.id;
     if (imza!==O3.imza || !O3.grup){ o3Model(r); O3.imza = imza; }
     const ad = document.getElementById('o3Adlar'), cok = Object.keys(O3.odalar).length>1, ah = cok ? projectState.rooms.filter(o3Cizilir).map(q=>`<button type="button" class="o3-ad${coolZoneFor(q)==='NEG'?' neg':''}${q.id===r.id?' on':''}" data-o3-ad="${escHtml(q.id)}">${escHtml(q.name)}</button>`).join('') : '';
     if (ad.dataset.son!==ah){ ad.innerHTML = ah; ad.dataset.son = ah; }
+    const ee = document.getElementById('o3Evaplar'), eh = Object.values(O3.odalar).flatMap(o=>o.evapler.map((v,i)=>`<button type="button" class="o3-ev" data-o3-ev="${escHtml(o.room.id)}" data-o3-evi="${i}" title="Evaporatör ${i+1}">${escHtml(v.ad)}</button>`)).join('');
+    if (ee.dataset.son!==eh){ ee.innerHTML = eh; ee.dataset.son = eh; }
     o3Ciz(); o3Seritler();
     const y = o3Yerler(), uy = o3Uyarilar(y), ue = document.getElementById('o3Uyari'); ue.hidden = !uy.length; ue.innerHTML = uy.map(u=>`<div>${escHtml(u)}</div>`).join('');
-    document.getElementById('o3Ipucu2').textContent = O3.ekle ? '' : O3.plan && cok ? 'Oku çekince oda büyür. Odayı sürükleyince yeri değişir.' : SO_BOLUM==='kapi' && O3.kapilar.length ? 'Kapıyı sürükleyin ya da duvarın adına basın.' : SO_BOLUM==='cool' && O3.odalar[r.id].evap ? 'Evaporatörün asılacağı duvarın adına basın.' : O3.plan ? 'Ölçü için mavi oku çekin ya da rakama basın.' : 'Ölçü için mavi oku çekin ya da rakama basın. Boşluğu sürükleyince oda döner.';
-    document.getElementById('o3Bilgi').textContent = p ? [`Duvar ${p.wallCount} panel`, p.seritAdet ? `Ortak duvar üstü ${p.seritAdet} panel × ${p.serit.map(s=>fmtNum(s.boyM,2)).join(' + ')} m` : '', `Tavan ${p.panelCount*p.ceilingSegments} panel × ${fmtNum(p.ceilingSegmentLenM,2)} m`, p.zeminVar ? `Zemin ${p.panelCount} panel × ${fmtNum(p.panelLenFloorM,2)} m` : 'Zemin paneli yok', `${r.thickness} mm kalınlık`, cok ? `Tüm odalar ${fmtNum(O3.kutu.L*100,0)} × ${fmtNum(O3.kutu.D*100,0)} cm` : ''].filter(Boolean).join(' · ') : '';
+    document.getElementById('o3Ipucu2').textContent = O3.ekle ? '' : O3.plan && cok ? 'Oku çekince oda büyür. Odayı sürükleyince yeri değişir.' : SO_BOLUM==='kapi' && O3.kapilar.length ? 'Kapıyı sürükleyin ya da duvarın adına basın.' : SO_BOLUM==='cool' && O3.odalar[r.id].evap ? 'Evaporatörü sürükleyin ya da duvarın adına basın.' : O3.plan ? 'Ölçü için mavi oku çekin ya da rakama basın.' : 'Ölçü için mavi oku çekin ya da rakama basın. Boşluğu sürükleyince oda döner.';
+    document.getElementById('o3Bilgi').textContent = p ? [`Duvar ${p.wallCount} panel`, p.seritAdet ? `Ortak duvar üstü ${p.seritAdet} panel × ${p.serit.map(s=>fmtNum(s.boyM,2)).join(' + ')} m` : '', `Tavan ${p.panelCount*p.ceilingSegments} panel × ${fmtNum(p.ceilingSegmentLenM,2)} m`, p.ceilingJoints>0 ? `Askı rayı ${p.ceilingJoints} × ${fmtNum(p.railLengthM/p.ceilingJoints,2)} m` : '', p.zeminVar ? `Zemin ${p.panelCount} panel × ${fmtNum(p.panelLenFloorM,2)} m` : 'Zemin paneli yok', `${r.thickness} mm kalınlık`, cok ? `Tüm odalar ${fmtNum(O3.kutu.L*100,0)} × ${fmtNum(O3.kutu.D*100,0)} cm` : ''].filter(Boolean).join(' · ') : '';
   }).catch(e=>{ const h = document.getElementById('o3Hata'); sahne.classList.remove('bos'); h.hidden = false; h.textContent = /WebGL/i.test(e.message||'') ? 'Bu cihazda 3D görünüm açılamadı. Hesap yine çalışır.' : e.message; });
 }
 // Paneldeki yer ayarları (kapı, evaporatör, odanın yeri): etkin odanın kartına yazılır
 function o3Seritler(){
   const room = o3Oda(), o = room && O3.odalar[room.id], kart = document.querySelector('#roomList .etkin'); if (!kart) return;
   const var3d = !!o && o3Cizilir(room) && !document.getElementById('o3Sahne').classList.contains('bos'); kart.classList.toggle('o3-var', var3d);
-  if (var3d) O3.secKapi = Math.min(O3.secKapi, Math.max(0, room.kapilar.length-1));
+  if (var3d){ O3.secKapi = Math.min(O3.secKapi, Math.max(0, room.kapilar.length-1)); O3.secEvap = Math.min(O3.secEvap||0, Math.max(0, o.evapler.length-1)); }
   const yaz = (ad, html)=>{ const el = kart.querySelector(`[data-o3-yer="${ad}"]`); if (!el || el._son===html || (el.contains(document.activeElement) && document.activeElement.tagName==='INPUT')) return; el.innerHTML = html; el._son = html; };
   yaz('kapi', var3d ? room.kapilar.map((k,i)=>{ const y = o.kapilar[i], d = y ? y.duvar : k.duvar;
     return `<div class="o3-kapi${i===O3.secKapi && room.kapilar.length>1?' secili':''}" data-o3-k="${i}"><b>Kapı ${i+1}</b><button type="button" class="o3-sil" data-o3-kapisil>Sil</button>${o3Seg('o3-duvar', d, `Kapı ${i+1} duvarı`)}
@@ -3211,7 +3253,12 @@ function o3Seritler(){
   yaz('evap', var3d ? o3EvapSerit(room) : ''); yaz('konum', var3d ? o3KonumSerit(room) : '<p class="so-not">Önce ölçüleri yazın.</p>');
 }
 function o3Seg(veri, secili, etiket){ return `<div class="o3-seg" role="group" aria-label="${etiket}">${Object.entries(O3_DUVAR).map(([a,t])=>`<button type="button" data-${veri}="${a}" class="${a===secili?'on':''}" aria-pressed="${a===secili}">${t}</button>`).join('')}</div>`; }
-function o3EvapSerit(room){ const o = O3.odalar[room.id]; return o && o.evap ? `<div class="o3-kapi"><b>Evaporatör${o.evap>1?' ×'+o.evap:''} duvarı</b>${o3Seg('o3-evap', o3EvapDuvar(room, o.kapilar), 'Evaporatör duvarı')}</div>` : ''; }
+function o3EvapSerit(room){ const o = O3.odalar[room.id]; if (!o || !o.evap) return ''; const n = o.evapler.length, iki = room.coolDuzen==='2-2';
+  return o.evapler.map((v,i)=>`<div class="o3-kapi${i===O3.secEvap && n>1?' secili':''}" data-o3-e="${i}"><b>Evaporatör${n>1?' '+(i+1):''} · ${escHtml(v.ad)}</b>${n>1 && !iki ? '<button type="button" class="o3-sil" data-o3-evapsil>Sil</button>' : ''}${o3Seg('o3-evap', v.duvar, `Evaporatör ${i+1} duvarı`)}</div>`).join('')
+    + (iki ? '<p class="so-not">2 grup + 2 evaporatör düzeninde evaporatör eklenmez.</p>' : n<6 ? '<button type="button" class="o3-b o3-genis" data-o3-evapekle>+ Evaporatör ekle</button>' : ''); }
+function o3EvapDondur(r){ const o = O3.odalar[r.id]; if (o && o.evapler.length) r.evaplar = o.evapler.map(v=>({duvar:v.duvar, x:Math.round(v.x)})); } // elle değişince hepsinin yeri sabitlenir
+function o3EvapDuvara(r, ad){ o3EvapDondur(r); if (r.evaplar && r.evaplar[O3.secEvap]) r.evaplar[O3.secEvap] = {duvar:ad, x:null}; else r.evapDuvar = ad; }
+function o3EvapAdet(r, n){ handleCoolChange(r, 'coolDuzen', '1-'+n); const card = document.querySelector(`#roomList [data-room-id="${r.id}"]`); if (card) refreshCoolBox(card, r); updateRoomSummaries(); liveCalc(); }
 function o3KonumSerit(room){
   const alt = o3Altlar(room.id), ad = projectState.rooms.filter(r=>!alt.has(r.id) && o3Cizilir(r)); if (!ad.length) return '<p class="so-not">Diğer odalar bu odaya bağlı. Yerini değiştirmek için diğer odayı seçin.</p>';
   const b = room.bag;
@@ -3297,17 +3344,18 @@ function o3Fare(tuval){
   const sahne = document.getElementById('o3Sahne'), par = new Map(); let sur = null, ara = 0;
   const isin = e=>{ const b = tuval.getBoundingClientRect(); O3.isin.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1, 1-(e.clientY-b.top)/b.height*2), O3.kam); return O3.isin; };
   const kapiBul = e=>{ const v = isin(e).intersectObjects(O3.kapiMesh, false)[0]; return v ? v.object.userData : null; };
-  const evapBul = e=>{ const v = isin(e).intersectObjects(O3.evapMesh, false)[0]; return v ? v.object.userData.oda : null; };
+  const evapBul = e=>{ const v = isin(e).intersectObjects(O3.evapMesh, false)[0]; return v ? v.object.userData : null; };
   const odaBul = e=>{ const ray = isin(e).ray, v = new THREE.Vector3(); let iyi = null; Object.values(O3.odalar).forEach(o=>{ const {L,D,H} = o.boy, b = new THREE.Box3(new THREE.Vector3(o.mer.x-L/2,0,o.mer.z-D/2), new THREE.Vector3(o.mer.x+L/2,H,o.mer.z+D/2)); if (ray.intersectBox(b,v)){ const d = v.distanceTo(ray.origin); if (!iyi || d<iyi.d) iyi = {d, id:o.room.id}; } }); return iyi && iyi.id; };
   const yerde = e=>{ const v = isin(e).ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0), new THREE.Vector3()); return v && {x:v.x*100+O3.mrk.x, z:v.z*100+O3.mrk.z}; };
   tuval.addEventListener('pointerdown', e=>{
     par.set(e.pointerId, e); tuval.setPointerCapture(e.pointerId);
     if (par.size===2){ sur = null; const [a,b] = [...par.values()]; ara = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); return; }
-    const k = kapiBul(e), tek = projectState.rooms.length<2;
+    const k = kapiBul(e), ev = k ? null : evapBul(e), tek = projectState.rooms.length<2;
     if (k){ if (O3.oda!==k.oda){ O3.oda = k.oda; o3Guncelle(); } O3.secKapi = k.kapi; sur = {kapi:k.kapi, fark:null, x0:e.clientX, y0:e.clientY}; o3Ciz(); }
-    else { const id = odaBul(e), g = O3.plan && !tek && id && yerde(e); sur = {x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, dokun:id, evap:evapBul(e)};
+    else if (ev){ if (O3.oda!==ev.oda){ O3.oda = ev.oda; o3Guncelle(); } O3.secEvap = ev.evap; sur = {ev:{oda:ev.oda, i:ev.evap}, fark:null, x0:e.clientX, y0:e.clientY}; o3Ciz(); }
+    else { const id = odaBul(e), g = O3.plan && !tek && id && yerde(e); sur = {x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, dokun:id};
       if (g){ const p = o3Yerler()[id]; Object.assign(sur, {tasi:id, dx:g.x-p.x, dz:g.z-p.z}); if (O3.oda!==id){ O3.oda = id; o3Guncelle(); } } }
-    sahne.classList.toggle('kapida', k!=null); sahne.classList.toggle('cevir', k==null);
+    sahne.classList.toggle('kapida', k!=null || ev!=null); sahne.classList.toggle('cevir', k==null && ev==null);
   });
   tuval.addEventListener('pointermove', e=>{
     if (!par.has(e.pointerId)){ if (O3.grup && e.pointerType==='mouse') { const k = kapiBul(e)!=null; sahne.classList.toggle('kapida', k); sahne.classList.toggle('evapta', !k && evapBul(e)!=null); } return; }
@@ -3316,6 +3364,13 @@ function o3Fare(tuval){
     if (!sur) return;
     if (sur.x0!=null && !sur.oynadi && Math.hypot(e.clientX-sur.x0, e.clientY-sur.y0)<5) return; sur.oynadi = true;
     if (sur.tasi){ const r = projectState.rooms.find(q=>q.id===sur.tasi), g = yerde(e); if (!r || !g) return; O3.sabit = true; o3Yanas(r, g.x-sur.dx, g.z-sur.dz); o3Guncelle(); return; }
+    if (sur.ev){ // evaporatör sürükleme: tavan altındaki düzlemde, en yakın duvara (40 cm'den fazla yakınsa duvar değişir)
+      const o = O3.odalar[sur.ev.oda], v = o && o.evapler[sur.ev.i]; if (!v || !v.merkez) return; const room = o.room;
+      const pl = new THREE.Plane(new THREE.Vector3(0,1,0), -v.merkez.y), nokta = ev=>isin(ev).ray.intersectPlane(pl, new THREE.Vector3()), q = nokta(e); if (!q) return;
+      if (sur.fark==null){ const q0 = nokta({clientX:sur.x0, clientY:sur.y0}); sur.fark = q0 ? o.duvarlar[v.duvar].dg.worldToLocal(q0).x*100-v.x : 0; } // tutulan nokta ilk dokunuştan
+      const lx = (q.x-o.mer.x)*100, lz = (q.z-o.mer.z)*100, uz = {on:room.D/2-lz, arka:lz+room.D/2, sag:room.L/2-lx, sol:lx+room.L/2}, en = Object.keys(uz).sort((a,b)=>uz[a]-uz[b])[0];
+      const ad = uz[en] < uz[v.duvar]-40 ? en : v.duvar, l = o.duvarlar[ad].dg.worldToLocal(q.clone()).x*100; if (ad!==v.duvar) sur.fark = 0;
+      if (!sur.donuk){ sur.donuk = true; o3EvapDondur(room); } room.evaplar[sur.ev.i] = {duvar:ad, x:Math.round(l-sur.fark)}; o3Guncelle(); return; }
     if (sur.kapi==null){ if (O3.plan){ O3.plan = false; O3.pitch = Math.min(O3.pitch,1.5); o3PlanDugme(); } O3.yaw -= (e.clientX-sur.x)*.008; O3.pitch = Math.min(1.5, Math.max(.04, O3.pitch+(e.clientY-sur.y)*.006)); sur.x = e.clientX; sur.y = e.clientY; o3Ciz(); return; }
     // kapı sürükleme: önce bulunduğu duvar, imleç oradan çıktıysa en yakın başka duvar
     const room = o3Oda(), y = O3.kapilar[sur.kapi]; if (!room || !y) return;
@@ -3334,7 +3389,7 @@ function o3Fare(tuval){
   const birak = e=>{ const c = O3.cek; if (!c || e.pointerId!==c.id) return; O3.cek = null; O3.sabit = false; O3.imza = ''; if (c.yazilmadi) o3KartaYaz(c.r, c.f, c.r[c.f]); if (c.oynadi) liveCalc(); else o3Ciz(); };
   ['pointerup','pointercancel','lostpointercapture'].forEach(a=>tut.addEventListener(a, birak));
   tut.addEventListener('keydown', e=>{ const b = e.target.closest('[data-o3-tut]'), d = {ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key]; if (!b || !d || O3.cek) return; e.preventDefault(); const c = o3CekBasla(b.dataset.o3Tut); if (c) o3Cek(c, c.ilk+d); });
-  const bit = e=>{ const s = sur; par.delete(e.pointerId); ara = 0; sur = null; if (O3.sabit){ O3.sabit = false; O3.imza = ''; liveCalc(); } else if (e.type==='pointerup' && s){ if (s.kapi!=null) o3BolumAc('kapi'); else if (!s.oynadi){ const id = s.evap || s.dokun; if (id && id!==O3.oda) O3.oda = id; if (s.evap) o3BolumAc('cool'); } o3Guncelle(); } sahne.classList.remove('cevir','kapida'); };
+  const bit = e=>{ const s = sur; par.delete(e.pointerId); ara = 0; sur = null; if (O3.sabit){ O3.sabit = false; O3.imza = ''; liveCalc(); } else if (e.type==='pointerup' && s){ if (s.kapi!=null) o3BolumAc('kapi'); else if (s.ev) o3BolumAc('cool'); else if (!s.oynadi){ const id = s.dokun; if (id && id!==O3.oda) O3.oda = id; } o3Guncelle(); } sahne.classList.remove('cevir','kapida'); };
   tuval.addEventListener('pointerup', bit); tuval.addEventListener('pointercancel', bit);
   tuval.addEventListener('wheel', e=>{ const sabit = matchMedia('(min-width:901px)').matches; if (!e.ctrlKey && !e.metaKey && !sabit) return; e.preventDefault(); o3Zum(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015))); }, {passive:false}); // dar ekranda düz tekerlek sayfayı kaydırır
 }
@@ -3375,11 +3430,15 @@ O3_ALAN.addEventListener('click', e=>{
   if (d.o3Ac==='sifir'){ O3.yaw = .62; O3.pitch = .42; O3.zum = 1; O3.plan = false; o3PlanDugme(); o3Ciz(); }
   if (d.o3Ac==='vazgec'){ O3.ekle = false; o3Guncelle(); }
   if (d.o3Ac==='ayri'){ O3.ekle = false; addRoom(); liveCalc(); olcuOdak(); }
-  if (d.o3Yon){ if (SO_BOLUM==='cool') r.evapDuvar = d.o3Yon; else o3KapiTasi(r, O3.secKapi, d.o3Yon, null); o3Guncelle(); }
+  const se = b.closest('[data-o3-e]'); if (se) O3.secEvap = +se.dataset.o3E;
+  if (d.o3Yon){ if (SO_BOLUM==='cool') o3EvapDuvara(r, d.o3Yon); else o3KapiTasi(r, O3.secKapi, d.o3Yon, null); o3Guncelle(); }
   if (d.o3Ac==='tam') o3Tam(!document.getElementById('o3').classList.contains('tam'));
   if (d.o3Yan) o3YanaOda(d.o3Yan);
   if (d.o3Ad){ O3.oda = d.o3Ad; o3Guncelle(); }
-  if (d.o3Evap){ r.evapDuvar = d.o3Evap; o3Guncelle(); }
+  if (d.o3Evap){ o3EvapDuvara(r, d.o3Evap); o3Guncelle(); }
+  if (d.o3Ev){ O3.oda = d.o3Ev; O3.secEvap = +d.o3Evi; o3BolumAc('cool'); o3Guncelle(); }
+  if ('o3Evapekle' in d && r.coolDuzen!=='2-2'){ const n = coolNE(r); if (n<6){ o3EvapDondur(r); O3.secEvap = n; o3EvapAdet(r, n+1); } }
+  if ('o3Evapsil' in d && se && r.coolDuzen!=='2-2'){ const n = coolNE(r), i = +se.dataset.o3E; if (n>1){ o3EvapDondur(r); if (r.evaplar) r.evaplar.splice(i,1); O3.secEvap = Math.max(0, i-1); o3EvapAdet(r, n-1); } }
   if (d.o3Bag){ const h = document.querySelector('[data-o3-hedef]').value; r.bag = {oda:h, kenar:d.o3Bag, kay:0}; delete r.yer; liveCalc(); }
   if ('o3Ayir' in d && r.bag){ const p = o3Yerler()[r.id], k = r.bag.kenar; r.yer = {x:p.x+(k==='sag'?100:k==='sol'?-100:0), z:p.z+(k==='on'?100:k==='arka'?-100:0)}; delete r.bag; liveCalc(); }
   if (d.o3Ac==='yak') o3Zum(1.25);
@@ -3885,7 +3944,7 @@ function tkRoomLines(){
     if (room.ledVar) lines.push('LED aydınlatma');
     if (room.panicButtonVar) lines.push('Acil stop butonu');
     if (room.sirenVar) lines.push('Acil durum sireni');
-    lines.push(room.montajVar ? 'Montaj dahil' : 'Montaj hariç');
+    lines.push(room.montajVar ? 'Montaj dahil' : 'Montaj dahil değil');
     out.push({tip:'oda', ad:`${neg?'Dondurucu oda (-18°C)':'Soğuk oda (0/+5°C)'} ${dims}`, aciklama:lines.join('\n'), fiyat:net});
     if (x.coolNet && c && c.merkezi && c.evap){
       const ev = c.evap;
@@ -3903,7 +3962,7 @@ function tkRoomLines(){
       ];
       if (c.panelList>0) cl.push('Dijital kontrol paneli dahil');
       c.opts.filter(o=>o.on).forEach(o=>cl.push(o.label+' dahil'));
-      out.push({tip:'sogutma', ad:`${room.name} ${c.nG>1?'2 adet ':''}soğutma grubu ${COOL_BRAND_LABEL[u.brand]} ${u.hp} HP (${neg?'negatif':'pozitif'}${c.nE>c.nG?', 2 evaporatör':''})`, aciklama:cl.join('\n'), fiyat:x.coolNet.total, birim:'TK',
+      out.push({tip:'sogutma', ad:`${room.name} ${c.nG>1?'2 adet ':''}soğutma grubu ${COOL_BRAND_LABEL[u.brand]} ${u.hp} HP (${neg?'negatif':'pozitif'}${c.nE>c.nG?', '+c.nE+' evaporatör':''})`, aciklama:cl.join('\n'), fiyat:x.coolNet.total, birim:'TK',
         odaMerk:{oda:room.name, zone:c.zone, req:c.req, evapAd:`${ev.evap}${ev.qty>1?' ×'+ev.qty:''} · ${fmtNum(ev.cap,0)} W`, evapList:ev.price, panelList:c.panelList, kurNG:x.kurulum?x.kurulum.nG:0}});
     }
   });
@@ -5021,7 +5080,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '908c25035b782c5e';
+const APP_SURUM = '68321697f4ae8f99';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
