@@ -87,6 +87,7 @@ button{font-family:inherit}
 /* ===== ODA TİPİ ===== */
 .zone-row{display:block}
 .montaj-list{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--text)}.montaj-list li+li{margin-top:4px}
+.cool-sekil{margin:0 14px 12px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #d5dee8;border-radius:10px;overflow:hidden;background:#fff}
 .seg2 button{border:0;background:#fff;padding:10px 8px;font:500 13.5px 'Inter',sans-serif;color:var(--text);cursor:pointer}
 .seg2 button+button{border-left:1.5px solid #d5dee8}
@@ -1159,12 +1160,6 @@ body.auth-locked #authOverlay{display:flex}
         <input type="text" id="projCoolDiscount" placeholder="örn. 65" value="65">
       </div>
       <div class="fld">
-        <label>Soğutma Şekli<small class="hint">Merkezide odaya sadece evaporatör + panel</small></label>
-        <div class="seg2" id="projSogSekli" role="group" aria-label="Soğutma şekli">
-          <button type="button" class="on" data-sogsekli="ayri">Her odaya ayrı grup</button><button type="button" data-sogsekli="merkezi">Merkezi sistem</button>
-        </div>
-      </div>
-      <div class="fld">
         <label>Satış Bölgesi<small class="hint">Yurt içi %20 KDV · yurt dışında KDV yok</small></label>
         <div class="toggle-row">
           <div class="toggle on" id="projToggleYurtIci"><div class="dot"></div></div>
@@ -1617,7 +1612,7 @@ function coolBoxInner(room){
   if (c.merkezi){
     const evs = coolEvapChoices(room.coolSeries==='ORT' && c.zone==='NEG' ? 'HRM' : (room.coolSeries||'HRM'), c.zone);
     const evOpts = evs.map(e=>`<option value="${e.key}" ${(!c.auto && c.evap && c.evap.key===e.key)?'selected':''}>${e.cap<(c.reqE||c.req)?'⚠ ':''}${e.evap}${e.qty>1?' ×'+e.qty:''} · ${fmtNum(e.cap,0)} W · ${fmt(e.price)}</option>`).join('');
-    return head + `<div class="cool-merk">Merkezi sisteme bağlı: bu odaya sadece <b>evaporatör</b> ve <b>dijital kontrol paneli</b> verilir. Soğutma grubu projedeki merkezi sistemden gelir (proje ayarları → Soğutma Şekli).</div>
+    return head + `<div class="cool-merk">Merkezi sisteme bağlı: bu odaya sadece <b>evaporatör</b> ve <b>dijital kontrol paneli</b> verilir. Soğutma grubu projedeki merkezi sistemden gelir.</div>
       <div class="form-grid" style="margin-top:12px;">
         <div class="fld"><label>Evaporatör adedi</label><select class="rf" data-f="coolDuzen">${[1,2,3,4,5,6].map(n=>`<option value="1-${n}"${(c.nE||coolNE(room))===n?' selected':''}${n<(c.nMin||1)?' disabled':''}>${n} evaporatör${n<(c.nMin||1)?' (yetmez)':''}</option>`).join('')}</select>${c.otoAdet?`<small class="hint">Tek evaporatör yetmediği için ${c.nE} evaporatör seçildi.</small>`:''}${c.nE>1?`<small class="hint">Her evaporatör ${fmtNum(c.reqE,0)} W</small>`:''}</div>
         <div class="fld"><label>Evaporatör</label><select class="rf" data-f="coolEvap"><option value="">Otomatik${c.auto&&c.evap?' → '+c.evap.evap:''}</option>${evOpts}</select><small class="hint">Otomatik = gerekli gücü karşılayan en küçük evaporatör</small></div>
@@ -1669,6 +1664,14 @@ function coolBoxInner(room){
 function refreshCoolBox(card, room){
   const box = card && card.querySelector('.cool-box');
   if (box) box.innerHTML = coolBoxInner(room);
+  const sk = card && card.querySelector('.cool-sekil-yer'); if (sk) sk.innerHTML = coolSekilHtml(room);
+}
+// Soğutma şekli (projedeki bütün odalar için): soğutma bölümünün başında, kolay bulunsun (patron 2026-12-17)
+function coolSekilHtml(room){
+  if (!room.coolOn) return '';
+  const m = sogMerkezi(), cok = projectState.rooms.length>1;
+  return `<div class="fld cool-sekil"><label>Soğutma şekli<small class="hint">${cok ? 'Projedeki bütün odalar için' : 'Merkezide odaya sadece evaporatör + dijital panel'}</small></label>
+    <div class="seg2" role="group" aria-label="Soğutma şekli"><button type="button" data-sogsekli="ayri" class="${m?'':'on'}" aria-pressed="${!m}">Her odaya ayrı grup</button><button type="button" data-sogsekli="merkezi" class="${m?'on':''}" aria-pressed="${m}">Merkezi sistem</button></div></div>`;
 }
 function refreshAllCoolBoxes(){
   document.querySelectorAll('#roomList [data-room-id]').forEach(card=>{
@@ -2216,7 +2219,7 @@ function renderRoomList(){
 
       </details>
       <details class="rc-sec" data-sec="cool"${secOpen(room,'cool')}><summary><span class="rc-t">Soğutma Grubu</span><span class="rc-s" data-sum="cool"></span><span class="toggle sum-toggle ${room.coolOn?'on':''}" data-toggle="coolOn" role="switch" aria-checked="${room.coolOn?'true':'false'}" aria-label="Soğutma grubu ekle" title="Soğutma grubu ekle / çıkar"><span class="dot"></span></span></summary>
-      <div data-o3-yer="evap"></div><div class="cool-box">${coolBoxInner(room)}</div>
+      <div class="cool-sekil-yer">${coolSekilHtml(room)}</div><div data-o3-yer="evap"></div><div class="cool-box">${coolBoxInner(room)}</div>
       </details>
       <details class="rc-sec" data-sec="montaj"${secOpen(room,'montaj')}><summary><span class="rc-t">Montaj</span><span class="rc-s" data-sum="montaj"></span><span class="toggle sum-toggle ${room.montajVar?'on':''}" data-toggle="montajVar" role="switch" aria-checked="${room.montajVar?'true':'false'}" aria-label="Montaj bizden" title="Montaj bizden mi?"><span class="dot"></span></span></summary>
       <div class="opt-accessories montaj-box">${montajBoxInner(room)}</div>
@@ -2603,10 +2606,10 @@ function renderProjectReceipt(){
 
 function setSogSekli(v){
   projectState.sogutmaSekli = v==='merkezi' ? 'merkezi' : 'ayri';
-  document.querySelectorAll('#projSogSekli [data-sogsekli]').forEach(b=>b.classList.toggle('on', b.dataset.sogsekli===projectState.sogutmaSekli));
+  document.querySelectorAll('[data-sogsekli]').forEach(b=>{ const on = b.dataset.sogsekli===projectState.sogutmaSekli; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-document.getElementById('projSogSekli').addEventListener('click', e=>{
-  const b = e.target.closest('[data-sogsekli]'); if (!b) return;
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-sogsekli]'); if (!b || b.dataset.sogsekli===projectState.sogutmaSekli) return;
   setSogSekli(b.dataset.sogsekli);
   projectState.rooms.forEach(rm=>{ rm.coolEvap = ''; });
   renderRoomList(); liveCalc();
@@ -5082,7 +5085,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '2a58bd56fbea16c7';
+const APP_SURUM = '02400acb51b9cf89';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
