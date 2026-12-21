@@ -502,7 +502,7 @@ details.rc-sec>.opt-accessories,details.rc-sec>.cool-box{margin:0;border:0;borde
 .adm-isk label{display:flex;flex-direction:column;gap:2px}
 .adm-isk input{width:72px;height:30px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px}
 .pill-m{background:#fff4e5!important;color:#9a5b00!important}
-body.is-musteri [data-go="takvim"],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
+body.is-musteri [data-go="takvim"],body.is-musteri [data-go="sevkiyat"],body.is-musteri [data-tkl-sevk],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
 body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-musteri [data-tkf="isk"],body.is-musteri [data-tkf="fiyat"],body.is-musteri #dlSogDisc{pointer-events:none;background:#f1f5f9!important;color:#4a5b6e}
 .oz-musteri{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .oz-sutun,.oz-g{display:grid;grid-template-columns:50px 50px minmax(0,1fr) 86px;gap:5px;align-items:center}
@@ -754,6 +754,52 @@ body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-mu
 @media (max-width:640px){.tk-prev-body{padding:10px 6px}.tk-prev-bar b{display:none}.tk-prev-bar{padding:8px 10px;gap:6px}.tk-prev-bar button{padding:0 12px;height:40px;font-size:14px}}
 .tk-paper{width:794px;max-width:none;box-sizing:border-box}
 .tk-pdf-kap{position:fixed;left:-10000px;top:0;width:740px;background:#fff;z-index:-1}
+.tk-pdf-kap.yatay{width:1034px}
+.tk-grid select{height:40px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font:14px 'Inter',sans-serif;width:100%;min-width:0;background:#fff}
+.sv-iki{grid-column:span 2}
+.sv-pay{margin-top:14px;font-size:13px;color:#4a5b6e}.sv-pay summary{cursor:pointer;font-weight:600}
+.sv-pay-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}.sv-pay-r b{width:110px;font-weight:600;color:#132a43}
+.sv-pay-r input{width:52px;height:34px;margin:0 4px;text-align:center;border:1px solid #cbd5e1;border-radius:8px;font:14px 'Inter',sans-serif}
+.sv-r{display:grid;grid-template-columns:30px minmax(0,1fr) 54px 204px 74px 74px 70px;gap:10px;align-items:start;padding:12px 0;border-top:1px solid #eef2f6}
+.sv-bas{border:0;padding:0 0 8px;font-size:12px;color:#64748b}.sv-bas span:last-child{text-align:right}.sv-bu{display:flex;justify-content:space-between}.sv-bu i{font-style:normal;width:48px;text-align:center}.sv-ic{background:#f6f9fc;border-radius:10px;padding:8px 10px}
+.sv-no{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 13px 'Inter',sans-serif;margin-top:5px}
+.sv-r input:not([type=checkbox]){height:36px;border:1px solid #dbe3ec;border-radius:8px;padding:4px 8px;font:14px 'Inter',sans-serif;color:#132a43;width:100%;min-width:0;background:#fff}
+.sv-r input:focus,.sv-pay-r input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(32,112,176,.15)}
+.sv-r input.bos{border-color:#f0b26b;background:#fffaf3}
+.sv-u{min-width:0;display:grid;gap:6px}.sv-u>b{font-size:14px;color:#132a43}
+.sv-k{display:flex;gap:6px}.sv-k .sv-ad{flex:1}.sv-r .sv-k .sv-ka{width:48px;flex:none;text-align:center}
+.sv-x{flex:none;width:34px;border:1px solid #dbe3ec;border-radius:8px;background:#fff;color:#4a5b6e;cursor:pointer}
+.sv-alt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:#4a5b6e}
+.sv-alt select{height:32px;max-width:190px;border:1px solid #dbe3ec;border-radius:8px;padding:2px 6px;font:12.5px 'Inter',sans-serif;color:#334a62;background:#fff}
+.sv-ust{display:inline-flex;align-items:center;gap:5px}.sv-alt .lnk{font-size:12.5px}
+.sv-not{font-size:12px;color:#8a4b00}
+.sv-h i{display:none;font:400 11.5px 'Inter',sans-serif;color:#64748b}.sv-h input{text-align:center}
+.sv-olcu{display:flex;align-items:center;gap:3px}.sv-olcu em{font-style:normal;color:#94a3b8;font-size:12px}.sv-r .sv-olcu input{padding:4px 2px}
+.sv-brut{text-align:right;padding-top:9px;font-size:14px;color:#132a43}
+.sv-top{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:12px;border-top:1px solid #132a43;font-size:13.5px;color:#4a5b6e}.sv-top b{color:#132a43;font-size:15px}.sv-eksik{color:#8a4b00}
+.sv-sec{display:flex;flex-wrap:wrap;gap:8px}.sv-sec .chip{display:grid;gap:1px;border-radius:12px;padding:7px 14px;text-align:left}.sv-sec small{font-size:11.5px;opacity:.75}
+.sv-arac{margin:14px 0 22px}.sv-arac-b{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px;font-size:13px;color:#4a5b6e}.sv-arac-b b{font-size:14.5px;color:#132a43}
+.sv-uc{display:flex;justify-content:space-between;font:400 12px 'Inter',sans-serif;color:#64748b;margin-bottom:4px}
+.sv-kasa{position:relative;box-sizing:content-box;border:2px solid #334a62;background:#f8fafc}
+.sv-kutu{position:absolute;box-sizing:border-box;border:1px solid;overflow:hidden;display:grid;place-items:center;line-height:1.22;font-family:'Inter',sans-serif}
+.sv-kutu>div{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;box-sizing:border-box}
+.sv-kutu b{font-weight:600}.sv-kutu span{font-weight:400}
+.sv-kutu.tasinir{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.sv-kutu.suruklenen{z-index:3;cursor:grabbing;box-shadow:0 6px 18px rgba(19,42,67,.3)}.sv-kutu.carpisan{background:#fde2e0!important;border-color:#b42318!important}
+#svDuzenle.on{background:var(--accd);color:#fff;border-color:var(--accd)}
+.sv-dnot{margin:0;font-size:13px;color:#4a5b6e}
+.svf{font-family:'Inter',Arial,sans-serif;color:#132a43;font-size:12px;width:1034px}
+.svf-ust{display:flex;gap:22px;align-items:center}.svf-ust img{height:52px}.svf-ust b{font-size:15px}.svf-ust p{margin:2px 0 0;font-size:12px;color:#334a62}
+.svf h1{font-size:19px;text-align:center;margin:8px 0 8px}
+.svf-al{display:flex;justify-content:space-between;margin-bottom:10px}.svf-al small{display:block;font-size:10.5px;color:#64748b}.svf-al b{font-size:15px}.svf-al p{margin:2px 0 0}
+.svf table{width:100%;border-collapse:collapse}.svf th,.svf td{border:1px solid #64748b;padding:6px 7px;text-align:center;vertical-align:middle}.svf th{background:#eef2f6;font-weight:600}.svf td.m{text-align:left}
+.svf table.svf-t{margin-top:12px}.svf table.svf-t td{font-weight:600;min-width:70px}
+.svf-s{padding-bottom:10px}.svf-s+.svf-s{page-break-before:always}.svf-s .svf-ust{margin-bottom:12px}.svf-s table{margin-top:14px;font-size:11.5px}.svf-s th,.svf-s td{padding:4px 7px}
+@media (max-width:900px){
+  .sv-bas{display:none}.sv-r{grid-template-columns:30px repeat(3,minmax(0,1fr));gap:8px}.sv-u{grid-column:2/-1}.sv-r .sv-h{display:grid;gap:3px}.sv-h i{display:block;font-style:normal}
+  .sv-r>label.sv-h:nth-of-type(1){grid-column:2}.sv-r .sv-olcu{grid-column:3/-1;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center}.sv-olcu i{grid-column:1/-1}
+  .sv-r>label.sv-h:nth-of-type(2){grid-column:2}.sv-brut{text-align:left;padding-top:0}.sv-brut b{line-height:36px}
+  .sv-r input:not([type=checkbox]),.sv-alt select{font-size:16px}.sv-iki{grid-column:auto}
+}
 body.tk-prev-open{overflow:hidden}
 @media (max-width:760px){
   .tk-grid{grid-template-columns:1fr 1fr}
@@ -1084,6 +1130,7 @@ body.auth-locked #authOverlay{display:flex}
       <button class="hcard" type="button" data-go="sogutma"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 9h10M8 16v1a2 2 0 0 1-2 2M12 16v5M16 16v1a2 2 0 0 0 2 2"/></svg></span><h3>Soğutma Sistemleri</h3><p>Fiyat listesi</p></button>
       <button class="hcard" type="button" data-go="soguk-oda"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4l2 1l2-1M12 2v6.5l3 1.72M17.928 6.268l.134 2.232l1.866 1.232M20.66 7l-5.629 3.25l.01 3.458M19.928 14.268l-1.866 1.232l-.134 2.232M20.66 17l-5.629-3.25l-2.99 1.738M14 20l-2-1l-2 1M12 22v-6.5l-3-1.72M6.072 17.732l-.134-2.232l-1.866-1.232M3.34 17l5.629-3.25l-.01-3.458M4.072 9.732l1.866-1.232l.134-2.232M3.34 7l5.629 3.25l2.99-1.738"/></svg></span><h3>Soğuk Hava Deposu Hesaplama</h3><p>Panel, kapı ve soğutma grubu fiyatı</p></button>
       <button class="hcard" type="button" data-go="teklif"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 17H6V3H4M6 5l14 1l-1 7H6"/></svg></span><h3>Teklif Sepeti <span class="tk-count" data-tkcount hidden>0</span></h3><p>Eklenen kalemler, yazdır / PDF</p></button>
+      <button class="hcard" type="button" data-go="sevkiyat"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 17H3V6a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5"/></svg></span><h3>Sevkiyat</h3><p>Packing list ve araç yerleşimi</p></button>
       <button class="hcard" type="button" data-go="takvim"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/></svg></span><h3>Takvim</h3><p>Yükleme listesi ve fuarlar</p></button>
       <button class="hcard" type="button" data-go="projeler"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></svg></span><h3>Kayıtlı Projeler</h3><p>Kaydettiğin hesaplar</p></button>
       <button class="hcard" type="button" data-go="gorevler" id="homeGorevCard"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>Görevler</h3><p>Sana atanan işler</p></button>
@@ -1264,6 +1311,44 @@ body.auth-locked #authOverlay{display:flex}
   </section>
   <div id="onrListe"><div class="empty-hist">Öneriler girişli sürümde görünür.</div></div>
 </div>
+<div class="view cat-view" data-view="sevkiyat" hidden>
+  <header class="mod-head">
+    <button class="back-btn hdr-back" type="button" data-go="home" aria-label="Ana Sayfa">←<span> Ana Sayfa</span></button>
+    <div><h1>Sevkiyat</h1><p>Packing list ve araç yerleşimi · tekliften kendiliğinden gelir</p></div>
+  </header>
+  <section class="cat-sec" id="svBilgi">
+    <div class="tk-grid">
+      <label><span>Alıcı firma (consignee)</span><input type="text" id="svAlici"></label>
+      <label><span>Alıcı adresi</span><input type="text" id="svAdres" placeholder="İsteğe bağlı"></label>
+      <label><span>Tarih</span><input type="date" id="svTarih"></label>
+      <label><span>Ürün adları</span><select id="svDil"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
+      <label class="sv-iki"><span>Gönderen</span><select id="svFirma"></select></label>
+      <label><span>Dolapların ambalajı</span><select id="svAmb"></select></label>
+    </div>
+    <details class="sv-pay"><summary>Ambalaj payı (ürün ölçüsüne eklenen cm)</summary><div id="svPay"></div></details>
+  </section>
+  <section class="cat-sec">
+    <div class="tk-bar"><h3 class="blk-h" style="margin:0">Packing list</h3><button class="lnk" type="button" id="svBastan">Tekliften yeniden hazırla</button></div>
+    <div id="svDegisti"></div>
+    <div id="svListe"></div>
+    <div class="sv-top" id="svToplam"></div>
+    <div class="tk-actions">
+      <button class="btn-ghost" type="button" id="svEkle">+ Paket ekle</button><span class="sp"></span>
+      <button class="btn-ghost" type="button" id="svKaydetBtn">Teklifle kaydet</button>
+      <button class="btn-ghost" type="button" id="svExcel">Excel indir</button>
+      <button class="btn-primary" type="button" id="svPdf">PDF kaydet</button>
+    </div>
+  </section>
+  <section class="cat-sec" id="svArac" hidden>
+    <div class="tk-bar"><h3 class="blk-h" style="margin:0">Araç yerleşimi</h3><div class="sv-sec" id="svAracSec"></div></div>
+    <p class="sv-dnot" id="svDuzenNot" hidden>Paketi sürükleyerek taşı, dokununca 90° döner.</p>
+    <div id="svPlanYer"></div>
+    <div class="tk-actions">
+      <button class="btn-ghost" type="button" id="svDuzenle">Elle düzenle</button><button class="lnk" type="button" id="svYenidenDiz" hidden>Kendiliğinden yeniden diz</button><span class="sp"></span>
+      <button class="btn-primary" type="button" id="svPlanPdf">Yerleşim planını PDF kaydet</button>
+    </div>
+  </section>
+</div>
 <div class="view" data-view="takvim" hidden>
   <header class="mod-head">
     <button class="back-btn hdr-back" type="button" data-go="home" aria-label="Ana Sayfa">←<span> Ana Sayfa</span></button>
@@ -1388,6 +1473,7 @@ body.auth-locked #authOverlay{display:flex}
       <label class="tk-kdv">Teklif dili <select id="tkDil"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
       <span class="sp"></span>
       <button class="btn-ghost" type="button" id="tkKaydet">Teklifi kaydet</button>
+      <button class="btn-ghost" type="button" data-go="sevkiyat">Packing list</button>
       <button class="btn-ghost" type="button" id="tkCopy">Metni kopyala</button>
       <button class="btn-ghost" type="button" id="tkPreview">Önizle</button>
       <button class="btn-ghost" type="button" id="tkPrint">Yazdır</button>
@@ -3977,7 +4063,7 @@ function tkRoomLines(hazir){ // hazir: son hesabı kullan, yeniden hesaplama
     if (room.panicButtonVar) lines.push('Acil stop butonu');
     if (room.sirenVar) lines.push('Acil durum sireni');
     lines.push(room.montajVar ? 'Montaj dahil' : 'Montaj dahil değil');
-    out.push({tip:'oda', ad:`${neg?'Dondurucu oda (-18°C)':'Soğuk oda (0/+5°C)'} ${dims}`, aciklama:lines.join('\n'), fiyat:net, ...(panelFiyatYok(room) ? {eksikF:tkRound(net), eksikNot:`${room.thickness} mm panel fiyatı listede yok`} : {})});
+    out.push({tip:'oda', ad:`${neg?'Dondurucu oda (-18°C)':'Soğuk oda (0/+5°C)'} ${dims}`, aciklama:lines.join('\n'), fiyat:net, odaPk:svOdaPk(r, parseInt(room.thickness,10)||80, room.doorCount>0 ? [room.doorCount, d.w, d.h] : null), ...(panelFiyatYok(room) ? {eksikF:tkRound(net), eksikNot:`${room.thickness} mm panel fiyatı listede yok`} : {})});
     if (x.coolNet && c && c.merkezi && c.evap){
       const ev = c.evap;
       const cl = [`Evaporatör: ${c.nE>1?c.nE+' adet ':''}${ev.evap}${ev.qty>1?' ×'+ev.qty:''} · ${fmtNum(ev.cap,0)} W${c.nE>1?' (her biri)':''}, exp. valf dahil`, `Oda ihtiyacı: ${fmtNum(c.req,0)} W (${c.zoneInfo.basis})`, 'Merkezi sisteme bağlanır (soğutma grubu merkezi sistemde)'];
@@ -4710,18 +4796,21 @@ let TK_PDF_MESGUL = false;
 async function tkPdfKaydet(veri){
   veri = veri || TK;
   if (!veri.satirlar || !veri.satirlar.length){ showToast('Önce teklife kalem ekleyin.', true); return; }
+  const k = TK; let html; TK = Object.assign(tkEmpty(), veri); try{ html = tkPrintHtml(); } finally { TK = k; }
+  await pdfCikar(html, tkPdfAd(veri));
+}
+// html (tek kök) → A4 PDF; yon 'landscape' ise yatay
+async function pdfCikar(html, ad, yon){
   if (TK_PDF_MESGUL) return; TK_PDF_MESGUL = true;
   showToast('PDF hazırlanıyor…');
   let kap = null;
   try{
     await tkPdfAraci();
-    const k = TK; let html; TK = Object.assign(tkEmpty(), veri); try{ html = tkPrintHtml(); } finally { TK = k; }
-    kap = document.createElement('div'); kap.className = 'tk-pdf-kap'; kap.innerHTML = html; document.body.appendChild(kap);
+    kap = document.createElement('div'); kap.className = 'tk-pdf-kap'+(yon==='landscape'?' yatay':''); kap.innerHTML = html; document.body.appendChild(kap);
     await Promise.all([...kap.querySelectorAll('img')].map(i=>i.complete ? 0 : new Promise(y=>{ i.onload = i.onerror = y; })));
-    const ad = tkPdfAd(veri);
-    const blob = await html2pdf().set({ margin:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0,
+    const blob = await html2pdf().set({ margin:yon==='landscape'?[8,8,8,8]:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0,
              onclone:d=>{ d.body.classList.remove('tk-prev-open'); const o = d.getElementById('tkPrev'); if (o) o.hidden = true; }}, // önizleme açıkken PDF boş çıkmasın
-      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info']} }).from(kap.firstElementChild).outputPdf('blob');
+      jsPDF:{unit:'mm', format:'a4', orientation:yon||'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info','.svf-t','.svf tbody','.sv-kasa']} }).from(kap.firstElementChild).outputPdf('blob');
     const dosya = new File([blob], ad, {type:'application/pdf'});
     const mobil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
     if (mobil && navigator.canShare && navigator.canShare({files:[dosya]})){
@@ -5015,6 +5104,421 @@ document.getElementById('dlOzet').addEventListener('change', e=>{
 document.getElementById('sgGroup').addEventListener('click', e=>{ const b = e.target.closest('[data-tkg]'); if (b){ tkAddGrup(b.dataset.tkg); return; } const tr = e.target.closest('[data-sgg]'); if (tr){ const k = 'g'+tr.dataset.sgg; SG_OPEN = SG_OPEN===k ? '' : k; renderSogutma(); } });
 tkBadge();
 
+// ====== SEVKİYAT: packing list ve araç yerleşimi (patron 2026-12-21) ======
+// Ambalaj payı patronun örneklerinden: sandık = Luna (+14/+10/+29) ile Vesta (+25/+8/+25) ortalaması; naylon = eski konteyner çizimlerindeki +5 cm. Ekrandan değiştirilebilir.
+const SV_AMB = {sandik:{ad:'Ahşap sandık', pay:[20,9,27]}, naylon:{ad:'Naylon', pay:[5,5,5]}};
+const SV_ARAC = {
+  k20:{ad:"20' konteyner", L:590, W:235, H:239, kapi:228},
+  k40:{ad:"40' HC konteyner", L:1203, W:235, H:269, kapi:258},
+  tir:{ad:'Tır', L:1360, W:245, H:270, kapi:null},
+};
+// Oda panelleri D'Larus örneğindeki gibi yatık istiflenir: sandık 120 cm enli, en çok 210 cm yüksek; ilk sandıkta kapı ve aksesuar için 66 cm yer kalır
+const SV_PANEL = {en:120, enYuksek:210, ilkPay:66};
+const SV_GRUP_OLCU = [100,80,150], SV_GRUP_HP = 5; // D'Larus: soğutma grubu + evaporatör sandığı; 5 HP üstünde ölçü elle yazılır
+const SV_FIRMA = {
+  ltd:{ad:'Şenol Soğutma San. ve Tic. Ltd. Şti. (Hayrabolu)', satir:['ŞENOL SOĞUTMA SAN. VE TİC. LTD. ŞTİ.','Hayrabolu OSB Sarban sok no:7 Hayrabolu / Tekirdag / TURKIYE','HAYRABOLU VD - 8080428108','Phone: +90 212 545 22 02','E-mail: info@senolsogutma.com.tr','Web: www.senolsogutma.com.tr']},
+  sahis:{ad:'Şenol Soğutma Ali Kağıtcı (Rami)', satir:['ŞENOL SOĞUTMA ALİ KAĞITCI','Rami Kışla Cad. No:108/A Eyüp - İSTANBUL','Phone: +90 (212) 545 94 13  Fax: +90 (212) 581 28 92','Web: www.senolsogutma.com.tr']},
+};
+const SV_RENK = [['#dcebfa','#2a6fb0'],['#fde8d2','#b8691b'],['#dcf3e4','#2b8a54'],['#ece4fb','#6d4bc0'],['#fbe0e6','#b23a5a'],['#e3eef0','#3f7480'],['#fbf3cf','#94781a'],['#e8ebef','#5b6b7d']];
+const SV_H_KEY = 'sevk:hafiza';
+let SV_H = (()=>{ try{ return Object.assign({kg:{},kgS:{},olcu:{},h:{}}, JSON.parse(localStorage.getItem(SV_H_KEY))||{}); }catch(e){ return {kg:{},kgS:{},olcu:{},h:{}}; } })();
+function svHafizaYaz(){ try{ localStorage.setItem(SV_H_KEY, JSON.stringify(SV_H)); }catch(e){} }
+let SV_DUZEN = false, SV_ONBELLEK = {}, SV_ACIK = '';
+const svId = ()=>'p'+Math.random().toString(36).slice(2,8);
+function svBugun(){ const g = new Date(); return [g.getFullYear(), String(g.getMonth()+1).padStart(2,'0'), String(g.getDate()).padStart(2,'0')].join('-'); }
+function svTeklifSatir(){ // dolap projesi sepete aktarılmamışsa satırlar kopya üstünde çıkarılır, teklife dokunulmaz
+  if (!tkMods().length) return TK.satirlar;
+  const k = TK; TK = JSON.parse(JSON.stringify(k)); try{ return tkPdfVerisi().satirlar; } finally { TK = k; tkSave(); }
+}
+function svSatirlar(){ return svTeklifSatir().filter(l=>l.tip!=='hizmet' && !/bedeli$|^montaj|^nakliye|^tesisat|^freon/i.test(String(l.ad||'').trim()) && String(l.ad||'').trim()); }
+function svImza(){ return JSON.stringify(svSatirlar().map(l=>[l.tip||'', l.ad, +l.miktar||0])); }
+function svVeri(){ // teklifin sevkiyat bilgisi; teklifle birlikte kaydedilir
+  if (!TK.sevk) TK.sevk = {firma:'ltd', adres:'', tarih:svBugun(), amb:'sandik', arac:'k40', dil:TK_ENG()?'en':'tr', paketler:[], imza:null};
+  return TK.sevk;
+}
+function svPay(amb){ const p = (svVeri().pay||{})[amb]; return Array.isArray(p) ? p : SV_AMB[amb].pay; }
+function svOlcuOku(ad){ const m = String(ad||'').match(/(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*[x×]\s*(\d+(?:[.,]\d+)?))?\s*cm/i); return m ? [1,2,3].map(i=>m[i]?parseFloat(m[i].replace(',','.')):null) : null; }
+function svSeri(ad){ return String(ad||'').split(/\d/)[0].trim(); }
+function svKisa(ad){ const m = String(ad||'').match(/^(.*?\d\s*cm)\b/i); return m ? m[1] : String(ad||''); } // "Apella OP 250x73x200cm Dikey Kabin" → ölçüye kadar
+function svKalemAd(k){ return k.elle!=null ? k.elle : (svVeri().dil==='en' && k.en ? k.en : k.tr); }
+function svAnahtar(p){ return p.kalem.map(k=>(k.elle!=null?k.elle:k.tr)+(k.adet>1?' ×'+k.adet:'')).join(' + '); }
+function svPaketAd(p){ const a = svKisa(svKalemAd(p.kalem[0]||{tr:''})); return p.baslik ? (svVeri().dil==='en' && p.baslikEn || p.baslik) : a + (p.kalem.length>1 ? ` + ${p.kalem.length-1} kalem` : ''); }
+function svOlculendir(p){ // paketli ölçü: elle yazılan > daha önce yazılan > ürün ölçüsü + ambalaj payı
+  if (p.olcuElle) return p;
+  const h = SV_H.olcu[svAnahtar(p)+'|'+p.amb];
+  if (h){ p.olcu = h.slice(); p.tahmin = ''; return p; }
+  if (p.net){ const pay = svPay(p.amb), n = p.net.slice(); if (n[2]==null){ const y = SV_H.h[svSeri(p.kalem[0].tr)]; if (y) n[2] = y; } p.olcu = n.map((x,i)=>x==null?null:Math.ceil(x+pay[i])); }
+  return p;
+}
+function svPaket(tur, kalem, o){
+  const p = Object.assign({id:svId(), tur, adet:1, amb:svVeri().amb, net:null, olcu:[null,null,null], tahmin:'', kg:null, kgS:null, kalem, ust:false}, o||{});
+  svOlculendir(p); const a = svAnahtar(p);
+  if (SV_H.kg[a]!=null) p.kg = SV_H.kg[a];
+  if (SV_H.kgS[a+'|'+p.amb]!=null) p.kgS = SV_H.kgS[a+'|'+p.amb];
+  return p;
+}
+// Oda satırından panel dökümü. Yeni teklifte hesap satırla birlikte gelir (odaPk); eski kayıtta oda ölçüsünden yeniden hesaplanır.
+function svOdaDok(l){
+  if (l.odaPk) return l.odaPk;
+  const o = svOlcuOku(l.ad), ac = String(l.aciklama||''); if (!o || !o[2]) return null;
+  const kal = parseInt((ac.match(/(\d+)\s*mm/)||[])[1],10)||80, k = ac.match(/(\d+) adet (\d+)x(\d+) net/);
+  const r = calcPanels(o[0], o[1], o[2], /zemin[^\n]*paneli/.test(ac), {}, 0, 0, 0, false, 0, 0, false, 0, {}, 0, []);
+  return Object.assign(svOdaPk(r, kal, k ? [+k[1],+k[2],+k[3]] : null), {eski:true});
+}
+function svOdaPk(r, kal, kapi){
+  const cm = m=>Math.round(m*100), zb = cm(r.panelLenFloorM), zs = Math.max(1, Math.ceil(zb/TAVAN_MAX_UZUNLUK_CM));
+  return {kal, duvar:[r.wallCount, cm(r.wallHeightM)], serit:(r.serit||[]).map(s=>[s.adet, cm(s.boyM)]), tavan:[r.panelCount*r.ceilingSegments, cm(r.ceilingSegmentLenM)], zemin:r.zeminVar ? [r.panelCount*zs, Math.round(zb/zs)] : null, kapi};
+}
+function svOdaPaketleri(l, n){
+  const d = svOdaDok(l); if (!d) return [svPaket('oda', [{tr:l.ad, en:tkEnMetin(l.ad), adet:1}], {adet:n, tahmin:'Ölçüyü yazın'})];
+  const cins = [['Duvar Paneli','Wall Panel',d.duvar],...(d.serit||[]).map(s=>['Duvar Paneli (şerit)','Wall Panel (strip)',s]),['Tavan Paneli','Ceiling Panel',d.tavan],...(d.zemin?[['Zemin Paneli','Floor Panel',d.zemin]]:[])]
+    .filter(c=>c[2][0]>0).map(c=>({tr:`${d.kal}mm 113x${c[2][1]}cm ${c[0]}`, en:`${d.kal}mm 113x${c[2][1]}cm ${c[1]}`, boy:c[2][1], kalan:c[2][0]})).sort((a,b)=>b.boy-a.boy);
+  const th = d.kal/10, out = [], taban = SV_AMB.sandik.pay[2], neg = /dondurucu/i.test(l.ad), oda = (svKisa(l.ad).match(/\d.*$/)||[''])[0].replace(/^.*?(\d+x\d+x\d+cm)$/,'$1');
+  while (cins.some(c=>c.kalan>0) && out.length<40){
+    const ilk = !out.length, ust = ilk ? SV_PANEL.ilkPay : taban, sig = Math.max(1, Math.floor((SV_PANEL.enYuksek-ust)/th)), kalem = []; let n2 = 0, boy = 0;
+    for (const c of cins){ const a = Math.min(c.kalan, sig-n2); if (a<=0) continue; kalem.push({tr:c.tr, en:c.en, adet:a}); c.kalan -= a; n2 += a; boy = Math.max(boy, c.boy); }
+    if (ilk){
+      if (d.kapi && d.kapi[0]>0) kalem.push({tr:`Soğuk oda kapısı ${d.kapi[1]}x${d.kapi[2]}cm`, en:`Cold Room Door ${d.kapi[1]}x${d.kapi[2]}cm`, adet:d.kapi[0]});
+      kalem.push({tr:'Aksesuar ve montaj malzemeleri', en:'Accessories and mounting materials', adet:1});
+    }
+    out.push(svPaket('oda', kalem, {adet:n, amb:'sandik', olcu:[boy+SV_AMB.sandik.pay[0], SV_PANEL.en, Math.ceil(ust+n2*th)], tahmin:d.eski ? 'Eski kayıt: ortak duvar düşülmedi, panel adetlerini kontrol edin' : 'Sandık ölçüsü tahmini',
+      baslik:`${neg?'Dondurucu oda':'Soğuk oda'} ${oda} panelleri${out.length?' '+(out.length+1):''}`, baslikEn:`${neg?'Freezer room':'Cold room'} ${oda} panels${out.length?' '+(out.length+1):''}`}));
+  }
+  return out;
+}
+function tkEnMetin(x){ return String(x||'').split('\n').map(tkEnSatir).filter(y=>y.trim()).join(' ') || String(x||''); }
+function svEvapOlcu(ad){ // evaporatör kodundan yaklaşık gövde (3D çizimdekiyle aynı) + sandık payı
+  try{ const o = evapOlcu(ad); return o && o.w ? [o.w*100, o.d*100, o.h*100] : null; }catch(e){ return null; }
+}
+function svSogutmaPaketleri(l, n){
+  const ac = String(l.aciklama||''), g = String(l.ad).match(/soğutma grubu\s*(?:\(dış ünite\)\s*)?(.*?)\s*([\d.,]+)\s*HP/i), e = ac.match(/^Evaporatör: (?:(\d+) adet )?([^·\n]+)/m) || ac.match(/^(?:(\d+) adet )?(SN[\w.-]+[^·\n]*)/m);
+  const evAd = e ? e[2].trim() : '', nE = e ? +e[1]||1 : 0;
+  const evap = (adet, panel)=>{ const o = svEvapOlcu(evAd); return svPaket('sogutma', [{tr:`Evaporatör ${evAd}${panel?' + dijital kontrol paneli':''}`.replace(/\s+/g,' ').trim(), en:`Evaporator ${evAd}${panel?' + digital control panel':''}`.replace(/\s+/g,' ').trim(), adet:1}], {adet, net:o, tahmin:o?'Evaporatör ölçüsü tahmini':'Ölçüyü yazın'}); };
+  if (/evaporatör \+ dijital panel/i.test(l.ad)) return [evap(n*Math.max(1,nE), true)];
+  if (g){
+    const hp = parseFloat(g[2].replace(',','.')), nG = +((String(l.ad).match(/(\d+) adet soğutma/i)||[])[1]||1), kucuk = hp<=SV_GRUP_HP;
+    const kalem = [{tr:`Soğutma grubu ${g[1]} ${g[2]} HP`.replace(/\s+/g,' '), en:`Condensing unit ${g[1]} ${g[2]} HP`.replace(/\s+/g,' '), adet:1}], birlikte = nE===nG;
+    const bas = birlikte && nE ? {baslik:kalem[0].tr+' + evaporatör', baslikEn:kalem[0].en+' + evaporator'} : {};
+    if (birlikte && nE) kalem.push({tr:`Evaporatör ${evAd}`, en:`Evaporator ${evAd}`, adet:1});
+    const out = [svPaket('sogutma', kalem, {adet:n*nG, olcu:kucuk?SV_GRUP_OLCU.slice():[null,null,null], tahmin:kucuk?'Sandık ölçüsü tahmini':'Ölçüyü yazın', ...bas})];
+    if (nE && !birlikte) out.push(evap(n*nE, false));
+    return out;
+  }
+  return [svPaket('sogutma', [{tr:svKisaMerkezi(l.ad), en:tkEnMetin(svKisaMerkezi(l.ad)), adet:1}], {adet:n, tahmin:'Ölçüyü yazın'})];
+}
+function svKisaMerkezi(ad){ return String(ad).replace(/\s*\((?:pozitif|negatif)\)/g,''); }
+function svUret(){
+  const S = svVeri(), out = [], yanlar = []; let son = null, yD = 0, yH = 0;
+  svSatirlar().forEach(l=>{
+    const n = Math.max(0, Math.round(+l.miktar||0)); if (!n) return;
+    if (l.tip==='yan' || l.tip==='aksesuar'){ yanlar.push({l, n}); if (l.tip==='yan' && son){ yD = Math.max(yD, son[1]||0); yH = Math.max(yH, son[2]||SV_H.h[svSeri(son.ad)]||0); } return; }
+    if (l.tip==='oda'){ out.push(...svOdaPaketleri(l, n)); return; }
+    if (l.tip==='sogutma'){ out.push(...svSogutmaPaketleri(l, n)); return; }
+    const o = svOlcuOku(l.ad); if (l.tip==='dolap'){ son = o ? Object.assign(o.slice(), {ad:l.ad}) : null; }
+    out.push(svPaket(l.tip==='dolap'?'dolap':'diger', [{tr:l.ad, en:tkEnMetin(l.ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın'}));
+  });
+  if (yanlar.length){ // yan paneller ve aksesuarlar ortak sandıkta: yan paneller uzun kenarı üstünde dik durur
+    const nY = yanlar.filter(y=>y.l.tip==='yan').reduce((t,y)=>t+y.n,0), top = new Map();
+    yanlar.forEach(y=>{ const a = String(y.l.ad), v = top.get(a); if (v) v.adet += y.n; else top.set(a, {tr:a, en:tkEnMetin(a), adet:y.n}); });
+    const p = svPaket('yan', [...top.values()], {amb:'sandik', olcu:nY && yD ? [Math.ceil((yH||200)+20), Math.min(120, Math.max(50, nY*6+10)), Math.ceil(yD+27)] : [120,80,80], tahmin:'Sandık ölçüsü tahmini', baslik:nY?(yanlar.some(y=>y.l.tip!=='yan')?'Yan paneller ve aksesuarlar':'Yan paneller'):'Aksesuarlar', baslikEn:nY?'Side panels':'Accessories'});
+    const i = out.map(x=>x.tur).lastIndexOf('dolap'); out.splice(i+1, 0, p);
+  }
+  S.paketler = [...out, ...(S.paketler||[]).filter(p=>p.tur==='elle')]; S.imza = svImza(); delete S.yer;
+}
+function svHazirla(){ const S = svVeri(); if (S.imza==null) svUret(); return S; }
+function svTam(p){ return p.olcu.every(x=>x>0); }
+function svToplam(){
+  const P = svVeri().paketler, t = {paket:0, m3:0, net:0, sandik:0, brut:0, kgEksik:0, olcuEksik:0};
+  P.forEach(p=>{ t.paket += p.adet; if (svTam(p)) t.m3 += p.adet*p.olcu[0]*p.olcu[1]*p.olcu[2]/1e6; else t.olcuEksik++; if (p.kg>0){ t.net += p.adet*p.kg; } else t.kgEksik++; t.sandik += p.adet*(+p.kgS||0); });
+  t.brut = t.net+t.sandik; return t;
+}
+
+// ---- araç yerleşimi: taban planı. Paketler kabin tarafından başlar, gerekirse 90° döner; dik ürün üst üste konmaz (işaretlenen paket konur) ----
+function svKutular(A){
+  const kutu = [], sigmaz = [];
+  svVeri().paketler.forEach((p,no)=>{
+    const [l,w,h] = p.olcu, ad = svPaketAd(p);
+    if (!svTam(p)){ sigmaz.push({ad, adet:p.adet, neden:'paketli ölçüsü yazılmadı'}); return; }
+    const neden = h>A.H ? `yüksekliği ${h} cm, araç içi ${A.H} cm` : (A.kapi && h>A.kapi ? `yüksekliği ${h} cm, kapı ${A.kapi} cm` : (!((l<=A.L&&w<=A.W)||(w<=A.L&&l<=A.W)) ? `${l}x${w} cm araca sığmıyor` : ''));
+    if (neden){ sigmaz.push({ad, adet:p.adet, neden}); return; }
+    const kat = p.ust ? Math.max(1, Math.floor(A.H/h)) : 1;
+    for (let i=0;i<p.adet;i+=kat) kutu.push({k:p.id+'#'+i, no:no+1, l, w, h, kat:Math.min(kat, p.adet-i), ad, tur:p.tur});
+  });
+  return {kutu, sigmaz};
+}
+function svDoldur(kutu, A){ // tek araç: çok sayıda sıra dener, en çok yükü en kısa boyda dizen kalır
+  let tohum = 7; const rnd = ()=>{ tohum = (tohum*16807)%2147483647; return tohum/2147483647; };
+  const dene = (sira, tip)=>{
+    let sky = [{y:0,w:A.W,x:0}]; const yer = [], kalan = []; let alan = 0, son = 0;
+    for (const u of sira){
+      let en = null;
+      for (const [l,w,d] of (u.l===u.w ? [[u.l,u.w,0]] : [[u.l,u.w,0],[u.w,u.l,1]])){
+        if (w>A.W || l>A.L) continue;
+        for (const s of sky) for (const y of [s.y, s.y+s.w-w]){
+          if (y<-1e-6 || y+w>A.W+1e-6) continue;
+          let x = 0, bos = 0; const ort = [];
+          for (const q of sky){ const o = Math.min(y+w,q.y+q.w)-Math.max(y,q.y); if (o>1e-6){ x = Math.max(x,q.x); ort.push([q.x,o]); } }
+          if (x+l>A.L+1e-6) continue;
+          ort.forEach(([a,o])=>{ bos += (x-a)*o; });
+          const p = (tip ? x+l : x) + bos/A.W*1.5 + y*1e-4;
+          if (!en || p<en.p-1e-9) en = {p,x,y:Math.max(0,y),l,w,d};
+        }
+      }
+      if (!en){ kalan.push(u); continue; }
+      yer.push({k:u.k,x:en.x,y:en.y,d:en.d}); alan += u.l*u.w*u.kat; son = Math.max(son, en.x+en.l);
+      const yeni = []; sky.forEach(q=>{ const a = q.y, b = q.y+q.w; if (b<=en.y+1e-6 || a>=en.y+en.w-1e-6){ yeni.push(q); return; } if (a<en.y-1e-6) yeni.push({y:a,w:en.y-a,x:q.x}); if (b>en.y+en.w+1e-6) yeni.push({y:en.y+en.w,w:b-en.y-en.w,x:q.x}); });
+      yeni.push({y:en.y,w:en.w,x:en.x+en.l}); yeni.sort((a,b)=>a.y-b.y);
+      sky = yeni.reduce((t,q)=>{ const z = t[t.length-1]; if (z && Math.abs(z.x-q.x)<1e-6) z.w += q.w; else t.push(q); return t; }, []);
+    }
+    return {yer, kalan, alan, son};
+  };
+  const tur = [(a,b)=>b.l-a.l||b.w-a.w, (a,b)=>b.w-a.w||b.l-a.l, (a,b)=>b.l*b.w-a.l*a.w, (a,b)=>b.h-a.h||b.l-a.l];
+  let iyi = null; const bak = r=>{ if (!iyi || r.alan>iyi.alan+1e-6 || (Math.abs(r.alan-iyi.alan)<=1e-6 && r.son<iyi.son-1e-6)) iyi = r; };
+  tur.forEach(f=>{ const s = kutu.slice().sort(f); bak(dene(s,0)); bak(dene(s,1)); });
+  const N = kutu.length>1 ? Math.min(260, Math.ceil(16000/kutu.length)) : 0;
+  for (let i=0;i<N;i++){ const kat = .15+rnd()*.7, f = i%3, puan = new Map(); kutu.forEach(u=>{ const t = [u.l,u.w,u.ad].join(); if (!puan.has(t)) puan.set(t, 1+(rnd()-.5)*kat); });
+    const s = kutu.map(u=>[u, (f===0?u.l:f===1?u.w*3:Math.sqrt(u.l*u.w)*1.5)*puan.get([u.l,u.w,u.ad].join())*(i%5===4?1+(rnd()-.5)*.3:1)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]); bak(dene(s, i%2)); }
+  return iyi;
+}
+function svYerImza(arac){ const S = svVeri(); return JSON.stringify([arac, S.paketler.map(p=>[p.id,p.adet,p.olcu,p.ust?1:0])]); }
+function svPlan(arac){
+  const S = svVeri(), A = SV_ARAC[arac], imza = svYerImza(arac), {kutu, sigmaz} = svKutular(A), har = new Map(kutu.map(u=>[u.k,u]));
+  const kur = l=>l.map(liste=>{ const yer = liste.map(y=>{ const u = har.get(y.k); return Object.assign({}, u, {x:y.x, y:y.y, d:y.d, bl:y.d?u.w:u.l, bw:y.d?u.l:u.w}); }); return {yer, boy:Math.max(0,...yer.map(y=>y.x+y.bl)), adet:yer.reduce((t,y)=>t+y.kat,0)}; });
+  if (S.yer && S.yer.imza===imza) return {A, sigmaz, elle:true, araclar:kur(S.yer.araclar)};
+  if (!SV_ONBELLEK[arac] || SV_ONBELLEK[arac].imza!==imza){
+    const ar = []; let kalan = kutu; while (kalan.length && ar.length<30){ const r = svDoldur(kalan, A); if (!r.yer.length) break; ar.push(r.yer); kalan = r.kalan; }
+    SV_ONBELLEK[arac] = {imza, ar};
+  }
+  return {A, sigmaz, elle:false, araclar:kur(SV_ONBELLEK[arac].ar)};
+}
+
+// ---- ekran ----
+const svEl = id=>document.getElementById(id);
+const svKg = v=>fmtNum(v, v%1?1:0);
+function svKaydet(){ tkSave(); }
+let SV_CIZ = 0;
+function svYenile(){ svKaydet(); clearTimeout(SV_CIZ); SV_CIZ = setTimeout(()=>{ // yazılan kutudan Tab ile çıkınca sıradaki kutu odakta kalsın
+  const a = document.activeElement, yol = a && a.dataset && a.dataset.svo; renderSevkiyat(); if (yol){ const y = document.querySelector(`[data-svo="${CSS.escape(yol)}"]`); if (y){ y.focus(); if (y.select) y.select(); } } }, 0); }
+function renderSevkiyat(){
+  const S = svHazirla(), P = S.paketler, t = svToplam(), degisti = S.imza!==svImza();
+  svEl('svFirma').innerHTML = Object.keys(SV_FIRMA).map(k=>`<option value="${k}"${S.firma===k?' selected':''}>${escHtml(SV_FIRMA[k].ad)}</option>`).join('');
+  svEl('svAlici').value = S.alici!=null ? S.alici : (TK.musteri||''); svEl('svAdres').value = S.adres||''; svEl('svTarih').value = S.tarih||svBugun(); svEl('svDil').value = S.dil;
+  svEl('svAmb').innerHTML = Object.keys(SV_AMB).map(k=>`<option value="${k}"${S.amb===k?' selected':''}>${SV_AMB[k].ad}</option>`).join('');
+  svEl('svPay').innerHTML = Object.keys(SV_AMB).map(k=>`<div class="sv-pay-r"><b>${SV_AMB[k].ad}</b>${['Boy','En','Yükseklik'].map((ad,i)=>`<label>${ad} +<input inputmode="numeric" data-svpay="${k}|${i}" data-svo="pay|${k}|${i}" value="${svPay(k)[i]}"> cm</label>`).join('')}</div>`).join('');
+  svEl('svDegisti').innerHTML = degisti && P.length ? '<div class="tk-uy"><b>Teklif değişti</b><div class="tk-uy-r">Bu liste teklifin önceki hâline göre hazırlandı.</div><div class="tk-uy-d"><button class="btn-ghost" type="button" id="svTazele">Listeyi yenile</button></div></div>' : '';
+  svEl('svListe').innerHTML = P.length ? `<div class="sv-r sv-bas"><span>No</span><span class="sv-bu">Ürün<i>İçinde</i></span><span>Paket</span><span>Paketli ölçü (cm)</span><span>Ürün kg</span><span>Ambalaj kg</span><span>Brüt kg</span></div>` + P.map((p,i)=>svSatirHtml(p,i,P)).join('')
+    : `<div class="empty-hist">Teklifte ürün yok. Önce teklife dolap ya da soğuk oda ekle, ya da aşağıdan elle paket ekle.</div>`;
+  svEl('svToplam').innerHTML = P.length ? `<span>Toplam paket <b>${t.paket}</b></span><span>Hacim <b>${fmtNum(t.m3,1)} m³</b></span><span>Ambalaj <b>${svKg(t.sandik)} kg</b></span><span>Brüt <b>${svKg(t.brut)} kg</b></span>${t.kgEksik||t.olcuEksik?`<span class="sv-eksik">${[t.olcuEksik?`${t.olcuEksik} satırda ölçü`:'', t.kgEksik?`${t.kgEksik} satırda ağırlık`:''].filter(Boolean).join(', ')} yazılmadı</span>`:''}` : '';
+  svAracCiz();
+}
+function svSatirHtml(p, i, P){
+  const cok = p.kalem.length>1, diger = P.filter(x=>x!==p);
+  return `<div class="sv-r" data-svp="${p.id}">
+    <span class="sv-no" style="background:${SV_RENK[i%8][0]};color:${SV_RENK[i%8][1]}">${i+1}</span>
+    <div class="sv-u">${p.baslik&&cok?`<b>${escHtml(svPaketAd(p))}</b>`:''}
+      ${p.kalem.map((k,j)=>`<div class="sv-k"><input class="sv-ad" data-svf="ad|${j}" data-svo="${p.id}|ad|${j}" value="${escHtml(svKalemAd(k))}" aria-label="Ürün adı"><input class="sv-ka" inputmode="numeric" data-svf="ka|${j}" data-svo="${p.id}|ka|${j}" value="${k.adet}" aria-label="Paket içindeki adet" title="Paket içindeki adet">${cok&&SV_ACIK===p.id?`<button class="sv-x" type="button" data-svb="ayir|${j}" title="Ayrı pakete çıkar" aria-label="Ayrı pakete çıkar">↗</button>`:''}</div>`).join('')}
+      <div class="sv-alt">${SV_ACIK===p.id ? '' : `<span>${SV_AMB[p.amb].ad}${p.ust?', üst üste konur':''}</span>`}${p.tahmin&&(!p.olcuElle||!svTam(p))?`<span class="sv-not">${escHtml(p.tahmin)}</span>`:''}<button class="lnk" type="button" data-svb="ac" aria-expanded="${SV_ACIK===p.id}">${SV_ACIK===p.id?'Kapat':'Düzenle'}</button></div>
+      ${SV_ACIK===p.id?`<div class="sv-alt sv-ic"><select data-svf="amb" data-svo="${p.id}|amb" aria-label="Ambalaj">${Object.keys(SV_AMB).map(k=>`<option value="${k}"${p.amb===k?' selected':''}>${SV_AMB[k].ad}</option>`).join('')}</select>
+        ${diger.length?`<select data-svf="koy" data-svo="${p.id}|koy" aria-label="Başka pakete koy"><option value="">Başka pakete koy…</option>${diger.map(x=>`<option value="${x.id}">${P.indexOf(x)+1} · ${escHtml(svPaketAd(x))}</option>`).join('')}</select>`:''}
+        <label class="sv-ust"><input type="checkbox" data-svf="ust"${p.ust?' checked':''}> üst üste konabilir</label>
+        <button class="lnk" type="button" data-svb="kalem">+ Ürün ekle</button><button class="lnk tk-clear" type="button" data-svb="sil">Paketi sil</button></div>`:''}</div>
+    <label class="sv-h"><i>Paket</i><input inputmode="numeric" data-svf="adet" data-svo="${p.id}|adet" value="${p.adet}" aria-label="Paket adedi"></label>
+    <div class="sv-h sv-olcu"><i>Paketli ölçü</i>${[0,1,2].map(j=>`<input inputmode="numeric" data-svf="olcu|${j}" data-svo="${p.id}|olcu|${j}" value="${p.olcu[j]>0?p.olcu[j]:''}" class="${p.olcu[j]>0?'':'bos'}" placeholder="${['boy','en','yük.'][j]}" aria-label="${['Boy','En','Yükseklik'][j]}">`).join('<em>x</em>')}</div>
+    <label class="sv-h"><i>Ürün kg</i><input inputmode="decimal" data-svf="kg" data-svo="${p.id}|kg" value="${p.kg>0?String(p.kg).replace('.',','):''}" class="${p.kg>0?'':'bos'}" aria-label="Paketteki ürünün ağırlığı"></label>
+    <label class="sv-h"><i>Ambalaj kg</i><input inputmode="decimal" data-svf="kgS" data-svo="${p.id}|kgS" value="${p.kgS>0?String(p.kgS).replace('.',','):''}" aria-label="Ambalaj ağırlığı"></label>
+    <span class="sv-h sv-brut"><i>Brüt kg</i><b>${p.kg>0?svKg(p.adet*(p.kg+(+p.kgS||0))):'—'}</b></span></div>`;
+}
+// Kutunun içine ad + paketli ölçü: yazı kutuya sığan en büyük boyda, gerekirse dik yazılır
+function svYazi(ad, olcu, bw, bh){
+  const satir = (metin, w, f)=>{ let n = 1, u = 0; for (const k of metin.split(' ')){ const kw = k.length*f*.61; if (kw>w) return 99; if (u && u+f*.3+kw>w){ n++; u = kw; } else u += (u?f*.3:0)+kw; } return n; };
+  const enF = (w,h)=>{ for (let f=13; f>=6; f-=.5) if ((satir(ad,w-6,f)+satir(olcu,w-6,f))*f*1.22<=h-4) return f; return 0; };
+  const y = enF(bw,bh), d = enF(bh,bw); return d>y && y<9.5 ? {f:d, dik:true} : {f:y, dik:false};
+}
+function svAracHtml(plan, i, gen, dikey, duzen){ // gen: çizimin araç boyu (yatay) ya da eni (dikey) için piksel
+  const {A} = plan, a = plan.araclar[i], s = gen/(dikey?A.W:A.L), px = v=>(v*s).toFixed(1)+'px';
+  return `<div class="sv-kasa${dikey?' dikey':''}" data-svarac="${i}" style="width:${px(dikey?A.W:A.L)};height:${px(dikey?A.L:A.W)}">${a.yer.map((y,n)=>{
+    const [bw,bh] = dikey ? [y.bw*s,y.bl*s] : [y.bl*s,y.bw*s], olcu = `(${y.l}x${y.w}x${y.h}cm)${y.kat>1?` ${y.kat} kat`:''}`, z = svYazi(y.ad, olcu, bw, bh), r = SV_RENK[(y.no-1)%8];
+    const ic = z.f ? `<b>${escHtml(y.ad)}</b><span>${olcu}</span>` : `<b>${y.no}</b>`;
+    return `<div class="sv-kutu${duzen?' tasinir':''}" data-svk="${n}" title="${escHtml(y.no+' · '+y.ad+' '+olcu)}" style="left:${px(dikey?y.y:y.x)};top:${px(dikey?y.x:y.y)};width:${bw.toFixed(1)}px;height:${bh.toFixed(1)}px;background:${r[0]};border-color:${r[1]};color:${r[1]};font-size:${z.f||9}px"><div style="${z.dik?`width:${bh.toFixed(1)}px;height:${bw.toFixed(1)}px;transform:translate(-50%,-50%) rotate(-90deg)`:`width:100%;height:100%;transform:translate(-50%,-50%)`}">${ic}</div></div>`; }).join('')}</div>`;
+}
+function svAracOzet(plan, i){
+  const a = plan.araclar[i], {A} = plan, kg = {}; svVeri().paketler.forEach(p=>{ kg[p.id] = p.kg>0 ? p.kg+(+p.kgS||0) : null; });
+  const top = a.yer.reduce((t,y)=>t+(kg[y.k.split('#')[0]]||0)*y.kat, 0), eksik = a.yer.some(y=>kg[y.k.split('#')[0]]==null);
+  return {boy:a.boy, bos:A.L-a.boy, adet:a.adet, kg:top, eksik};
+}
+function svSigmazHtml(plan){ return plan.sigmaz.length ? `<div class="tk-uy"><b>Araca konamayanlar</b>${plan.sigmaz.map(x=>`<div class="tk-uy-r">${x.adet} paket · ${escHtml(x.ad)}: ${escHtml(x.neden)}</div>`).join('')}</div>` : ''; }
+function svAracCiz(){
+  const S = svVeri(), varMi = S.paketler.length>0; svEl('svArac').hidden = !varMi; if (!varMi) return;
+  svEl('svAracSec').innerHTML = Object.keys(SV_ARAC).map(k=>{ const p = svPlan(k), n = p.araclar.length; return `<button type="button" class="chip${S.arac===k?' on':''}" data-svarc="${k}">${escHtml(SV_ARAC[k].ad)}<small>${n?`${n} araç`:'—'}${p.sigmaz.length?' · sığmayan var':''}</small></button>`; }).join('');
+  const plan = svPlan(S.arac), kap = svEl('svPlanYer'), w = Math.max(280, kap.clientWidth||900), dikey = w<640, gen = dikey ? Math.min(w-4, plan.A.W*1.15) : w-4;
+  kap.innerHTML = svSigmazHtml(plan) + plan.araclar.map((a,i)=>{ const o = svAracOzet(plan,i);
+    return `<div class="sv-arac"><div class="sv-arac-b"><b>${plan.araclar.length>1?`${i+1}. araç · `:''}${escHtml(plan.A.ad)}</b><span>${o.adet} paket · yük boyu ${fmtNum(o.boy/100,2)} m · boş ${fmtNum(o.bos/100,2)} m${o.kg?` · ${svKg(o.kg)} kg${o.eksik?' (eksik)':''}`:''}</span></div>
+      <div class="sv-uc"><span>Ön</span><span>${plan.A.L} x ${plan.A.W} cm</span><span>Kapı</span></div>${svAracHtml(plan, i, gen, dikey, SV_DUZEN)}</div>`; }).join('');
+  svEl('svDuzenle').textContent = SV_DUZEN ? 'Düzenlemeyi bitir' : 'Elle düzenle'; svEl('svDuzenle').classList.toggle('on', SV_DUZEN);
+  svEl('svYenidenDiz').hidden = !plan.elle; svEl('svDuzenNot').hidden = !SV_DUZEN;
+}
+// ---- elle düzenleme: sürükle taşır, dokununca 90° döner; üst üste binmez ----
+function svBosMu(A, yer, n, x, y, bl, bw){ return x>=-.01 && y>=-.01 && x+bl<=A.L+.01 && y+bw<=A.W+.01 && !yer.some((q,i)=>i!==n && x<q.x+q.bl-.01 && x+bl>q.x+.01 && y<q.y+q.bw-.01 && y+bw>q.y+.01); }
+function svYapis(A, yer, n, x, y, bl, bw){ // 15 cm yakınındaki kenara yapışır
+  const kx = [0, A.L-bl], ky = [0, A.W-bw]; yer.forEach((q,i)=>{ if (i===n) return; kx.push(q.x+q.bl, q.x-bl, q.x); ky.push(q.y+q.bw, q.y-bw, q.y); });
+  const yak = (v,l)=>{ const e = l.reduce((t,k)=>Math.abs(k-v)<Math.abs(t-v)?k:t, Infinity); return Math.abs(e-v)<=15 ? e : Math.round(v); }; return [yak(x,kx), yak(y,ky)];
+}
+function svYerYaz(plan, i, n, deg){ // elle yerleşim teklifle birlikte saklanır; paketler değişirse kendiliğinden yeniden dizilir
+  const S = svVeri(), araclar = plan.araclar.map(a=>a.yer.map(y=>({k:y.k,x:y.x,y:y.y,d:y.d}))); Object.assign(araclar[i][n], deg);
+  S.yer = {imza:svYerImza(S.arac), araclar}; svKaydet(); svAracCiz();
+}
+let SV_SUR = null;
+document.getElementById('svPlanYer').addEventListener('pointerdown', e=>{
+  if (!SV_DUZEN) return; const k = e.target.closest('[data-svk]'); if (!k) return; e.preventDefault();
+  const kasa = k.closest('[data-svarac]'), S = svVeri(), plan = svPlan(S.arac), i = +kasa.dataset.svarac, n = +k.dataset.svk, dikey = kasa.classList.contains('dikey');
+  SV_SUR = {k, plan, i, n, dikey, s:kasa.getBoundingClientRect().width/(dikey?plan.A.W:plan.A.L), x0:e.clientX, y0:e.clientY, u:plan.araclar[i].yer[n], oynadi:false}; try{ k.setPointerCapture(e.pointerId); }catch(x){} k.classList.add('suruklenen');
+});
+document.addEventListener('pointermove', e=>{
+  const z = SV_SUR; if (!z) return; const dx = e.clientX-z.x0, dy = e.clientY-z.y0; if (!z.oynadi && Math.hypot(dx,dy)<5) return; z.oynadi = true;
+  const A = z.plan.A, yer = z.plan.araclar[z.i].yer, u = z.u, [x,y] = svYapis(A, yer, z.n, u.x+(z.dikey?dy:dx)/z.s, u.y+(z.dikey?dx:dy)/z.s, u.bl, u.bw); z.x = x; z.y = y;
+  z.k.style.left = (z.dikey?y:x)*z.s+'px'; z.k.style.top = (z.dikey?x:y)*z.s+'px'; z.k.classList.toggle('carpisan', !svBosMu(A, yer, z.n, x, y, u.bl, u.bw));
+});
+document.addEventListener('pointerup', ()=>{
+  const z = SV_SUR; if (!z) return; SV_SUR = null; const A = z.plan.A, yer = z.plan.araclar[z.i].yer, u = z.u;
+  if (z.oynadi){ if (svBosMu(A, yer, z.n, z.x, z.y, u.bl, u.bw)) svYerYaz(z.plan, z.i, z.n, {x:z.x, y:z.y}); else { showToast('Burada yer yok, paket eski yerine döndü.', true); svAracCiz(); } return; }
+  const bl = u.bw, bw = u.bl, x = Math.min(u.x, A.L-bl), y = Math.min(u.y, A.W-bw); // dokunma: 90° döndür
+  if (bl<=A.L && bw<=A.W && svBosMu(A, yer, z.n, x, y, bl, bw)) svYerYaz(z.plan, z.i, z.n, {x, y, d:u.d?0:1}); else { showToast('Dönmesi için yer yok, önce boş bir yere sürükle.', true); svAracCiz(); }
+});
+document.addEventListener('pointercancel', ()=>{ if (SV_SUR){ SV_SUR = null; svAracCiz(); } });
+window.addEventListener('resize', ()=>{ if (currentView()==='sevkiyat' && !SV_SUR) svAracCiz(); });
+
+// ---- olaylar ----
+const svSayi = v=>{ const n = parseFloat(String(v).replace(/\s/g,'').replace(',','.')); return n>0 ? n : null; };
+document.getElementById('svListe').addEventListener('change', e=>{
+  const r = e.target.closest('[data-svp]'), f = e.target.dataset.svf; if (!r || !f) return;
+  const S = svVeri(), p = S.paketler.find(x=>x.id===r.dataset.svp), [tur, js] = f.split('|'), j = +js, v = e.target.value; if (!p) return;
+  const eski = svAnahtar(p);
+  if (tur==='ad'){ p.kalem[j].elle = v.trim(); if (!p.net){ const o = svOlcuOku(v); if (o && !p.olcuElle){ p.net = o; p.tahmin = ''; svOlculendir(p); } } }
+  if (tur==='ka') p.kalem[j].adet = Math.max(1, parseInt(v,10)||1);
+  if (tur==='adet') p.adet = Math.max(1, Math.min(200, parseInt(v,10)||1));
+  if (tur==='amb'){ p.amb = v; if (p.net) p.olcuElle = false; svOlculendir(p); const g = SV_H.kgS[eski+'|'+v]; p.kgS = g!=null ? g : null; }
+  if (tur==='ust') p.ust = e.target.checked;
+  if (tur==='olcu'){
+    const n = svSayi(v); p.olcu[j] = n ? Math.ceil(n) : null; p.olcuElle = true;
+    if (svTam(p)){ SV_H.olcu[eski+'|'+p.amb] = p.olcu.slice(); if (p.net && p.net[2]==null && p.tur==='dolap') SV_H.h[svSeri(p.kalem[0].tr)] = p.olcu[2]-svPay(p.amb)[2]; svHafizaYaz(); // aynı ürün sonraki listelerde ölçüsüyle gelir
+      S.paketler.forEach(q=>{ if (q!==p && q.net && q.net[2]==null && !q.olcuElle) svOlculendir(q); }); }
+  }
+  if (tur==='kg'){ p.kg = svSayi(v); if (p.kg) SV_H.kg[eski] = p.kg; else delete SV_H.kg[eski]; svHafizaYaz(); }
+  if (tur==='kgS'){ p.kgS = svSayi(v); if (p.kgS) SV_H.kgS[eski+'|'+p.amb] = p.kgS; else delete SV_H.kgS[eski+'|'+p.amb]; svHafizaYaz(); }
+  if (tur==='koy' && v) svBirlestir(p, S.paketler.find(x=>x.id===v));
+  svYenile();
+});
+function svBirlestir(p, h){ // p paketinin içindekiler h paketine girer
+  const S = svVeri(); if (!h) return;
+  const kat = p.adet/h.adet; if (kat%1){ showToast(`${p.adet} paket, ${h.adet} pakete eşit bölünmüyor.`, true); return; }
+  p.kalem.forEach(k=>{ const var0 = h.kalem.find(x=>svKalemAd(x)===svKalemAd(k)); if (var0) var0.adet += k.adet*kat; else h.kalem.push(Object.assign({}, k, {adet:k.adet*kat})); });
+  h.olcu = h.olcu.map((x,i)=>i<2 && p.olcu[i]>0 ? Math.max(x||0, p.olcu[i]) : x); h.tahmin = 'İçine ürün eklendi, ölçüyü kontrol et'; h.olcuElle = false; h.net = null; h.kg = p.kg>0 && h.kg>0 ? Math.round((h.kg+p.kg*kat)*10)/10 : null;
+  S.paketler = S.paketler.filter(x=>x!==p); showToast(`${svPaketAd(h)} paketine kondu.`);
+}
+document.getElementById('svListe').addEventListener('click', e=>{
+  const b = e.target.closest('[data-svb]'), r = e.target.closest('[data-svp]'); if (!b || !r) return;
+  const S = svVeri(), i = S.paketler.findIndex(x=>x.id===r.dataset.svp), p = S.paketler[i], [is, j] = b.dataset.svb.split('|'); if (!p) return;
+  if (is==='ac'){ SV_ACIK = SV_ACIK===p.id ? '' : p.id; renderSevkiyat(); return; }
+  if (is==='sil') S.paketler.splice(i, 1);
+  if (is==='kalem') p.kalem.push({tr:'', elle:'', adet:1});
+  if (is==='ayir'){ const k = p.kalem.splice(+j, 1)[0], o = svOlcuOku(k.elle!=null?k.elle:k.tr), n = svPaket(p.tur, [k], {adet:p.adet, amb:p.amb, net:p.tur==='oda'?null:o, tahmin:o&&p.tur!=='oda'?'':'Ölçüyü yazın'}); S.paketler.splice(i+1, 0, n); p.kg = null; if (p.kalem.length===1) delete p.baslik; }
+  svYenile();
+});
+document.getElementById('svEkle').addEventListener('click', ()=>{ svVeri().paketler.push(svPaket('elle', [{tr:'', elle:'', adet:1}], {tahmin:'Ürün adını ölçüsüyle yaz, örnek: Vesta Açık 260x82x160cm Manav Dolabı'})); svYenile(); setTimeout(()=>{ const l = document.querySelectorAll('#svListe .sv-ad'); if (l.length) l[l.length-1].focus(); }, 20); });
+document.getElementById('svDegisti').addEventListener('click', e=>{ if (!e.target.closest('#svTazele')) return; svUret(); svYenile(); showToast('Paket listesi tekliften yenilendi.'); });
+document.getElementById('svBastan').addEventListener('click', async ()=>{ if (svVeri().paketler.length && !await tkSor('Liste tekliften yeniden hazırlansın mı?', 'Paket birleştirmeleri ve ad değişiklikleri silinir. Yazdığın ölçü ve ağırlıklar hatırlanır, elle eklediğin paketler kalır.', [{v:'e',ad:'Yeniden hazırla',ana:true}])) return; svUret(); svYenile(); });
+document.getElementById('svBilgi').addEventListener('change', e=>{
+  const S = svVeri(), id = e.target.id, v = e.target.value;
+  if (id==='svFirma') S.firma = v; if (id==='svAlici') S.alici = v.trim(); if (id==='svAdres') S.adres = v.trim(); if (id==='svTarih') S.tarih = v||svBugun(); if (id==='svDil') S.dil = v;
+  if (id==='svAmb'){ S.amb = v; S.paketler.forEach(p=>{ if (p.tur==='oda' || p.tur==='yan' || p.tur==='sogutma') return; p.amb = v; if (p.net) p.olcuElle = false; svOlculendir(p); const g = SV_H.kgS[svAnahtar(p)+'|'+v]; p.kgS = g!=null ? g : null; }); }
+  if (e.target.dataset.svpay){ const [k,i] = e.target.dataset.svpay.split('|'), n = parseFloat(v.replace(',','.')); S.pay = S.pay||{}; S.pay[k] = svPay(k).slice(); S.pay[k][+i] = n>=0 ? n : SV_AMB[k].pay[+i]; S.paketler.forEach(p=>{ if (p.net) svOlculendir(p); }); }
+  svYenile();
+});
+document.getElementById('svAracSec').addEventListener('click', e=>{ const b = e.target.closest('[data-svarc]'); if (!b) return; svVeri().arac = b.dataset.svarc; svKaydet(); svAracCiz(); });
+document.getElementById('svDuzenle').addEventListener('click', ()=>{ SV_DUZEN = !SV_DUZEN; svAracCiz(); });
+document.getElementById('svYenidenDiz').addEventListener('click', ()=>{ delete svVeri().yer; svKaydet(); svAracCiz(); });
+document.getElementById('svKaydetBtn').addEventListener('click', ()=>document.getElementById('tkKaydet').click());
+async function svEksikSor(){
+  const t = svToplam(); if (!svVeri().paketler.length){ showToast('Önce paket ekle.', true); return false; }
+  if (!t.kgEksik && !t.olcuEksik) return true;
+  return !!await tkSor('Eksik bilgi var', `${[t.olcuEksik?`${t.olcuEksik} satırda ölçü`:'', t.kgEksik?`${t.kgEksik} satırda ağırlık`:''].filter(Boolean).join(', ')} yazılmadı. Listede boş kalır.`, [{v:'e',ad:'Yine de indir',ana:true}]);
+}
+function svDosyaAd(tur, uz){ const S = svVeri(), kim = (S.alici!=null?S.alici:TK.musteri)||TK.proje||''; return [kim, tur, (S.tarih||svBugun()).split('-').reverse().join('.')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+uz; }
+
+// ---- packing list çıktısı: patronun formundaki sütunlar. PDF ve Excel aynı veriden çıkar ----
+function svFormVeri(){
+  const S = svVeri(), t = svToplam();
+  return {firma:SV_FIRMA[S.firma].satir, alici:(S.alici!=null?S.alici:TK.musteri)||'', adres:S.adres||'', tarih:S.tarih||svBugun(), t,
+    paket:S.paketler.map((p,i)=>({no:i+1, adet:p.adet, olcu:p.olcu, kg:p.kg, kgS:p.kgS, brut:p.kg>0?p.adet*(p.kg+(+p.kgS||0)):null, kalem:p.kalem.map(k=>({ad:svKalemAd(k)||'—', adet:k.adet}))}))};
+}
+function svListeHtml(){
+  const v = svFormVeri(), logo = document.querySelector('.brand-logo').src, kg = x=>x>0?svKg(x):'';
+  return `<div class="svf"><div class="svf-ust"><img src="${logo}" alt=""><div>${v.firma.map((x,i)=>i?`<p>${escHtml(x)}</p>`:`<b>${escHtml(x)}</b>`).join('')}</div></div>
+    <h1>P A C K I N G &nbsp; L I S T</h1>
+    <div class="svf-al"><div><small>CONSIGNEE</small><b>${escHtml(v.alici||'—')}</b>${v.adres?`<p>${escHtml(v.adres)}</p>`:''}</div><div><small>DATE</small><b>${v.tarih.split('-').reverse().join('/')}</b></div></div>
+    <table><thead><tr><th>No</th><th>Material</th><th>Packing Quantity</th><th>Quantity in Box</th><th>Dimensions (cm)</th><th>Weight (kg)</th><th>Packing Case Weight (kg)</th><th>Total Gross Weight (kg)</th></tr></thead>
+    ${v.paket.map(p=>`<tbody>${p.kalem.map((k,i)=>{ const n = p.kalem.length, o = x=>i?'':`<td rowspan="${n}">${x}</td>`; return `<tr>${o(p.no)}<td class="m">${escHtml(k.ad)}</td>${o(p.adet+' Unit')}<td>${k.adet} Unit</td>${o(p.olcu.map(x=>x>0?x:'…').join(' x '))}${o(kg(p.kg))}${o(kg(p.kgS))}${o(kg(p.brut))}</tr>`; }).join('')}</tbody>`).join('')}</table>
+    <table class="svf-t"><tr><th>Total Packing Quantity</th><td>${v.t.paket}</td><th>Total Packing Case Weight</th><td>${kg(v.t.sandik)} kg</td><th>Total Gross Weight</th><td>${v.t.kgEksik?'':kg(v.t.brut)} kg</td></tr></table></div>`;
+}
+function svPlanHtml(){
+  const S = svVeri(), plan = svPlan(S.arac), v = svFormVeri(), logo = document.querySelector('.brand-logo').src, gen = 1030;
+  return `<div class="svf">${plan.araclar.map((a,i)=>{ const o = svAracOzet(plan,i), say = new Map(); a.yer.forEach(y=>say.set(y.no, (say.get(y.no)||0)+y.kat));
+    return `<div class="svf-s"><div class="svf-ust"><img src="${logo}" alt=""><div><b>Araç yerleşim planı${plan.araclar.length>1?` · ${i+1}/${plan.araclar.length}. araç`:''}</b><p>${escHtml(plan.A.ad)} · iç ölçü ${plan.A.L} x ${plan.A.W} x ${plan.A.H} cm · üstten görünüş</p><p>${escHtml(v.alici||'')}${v.alici?' · ':''}${v.tarih.split('-').reverse().join('.')}</p></div></div>
+      <div class="sv-uc"><span>Ön</span><span>${o.adet} paket · yük boyu ${fmtNum(o.boy/100,2)} m · boş ${fmtNum(o.bos/100,2)} m${o.kg&&!o.eksik?` · ${svKg(o.kg)} kg`:''}</span><span>Kapı</span></div>${svAracHtml(plan, i, gen, false, false)}
+      <table><thead><tr><th>No</th><th>Ürün</th><th>Paket</th><th>Paketli ölçü (cm)</th></tr></thead><tbody>${[...say.keys()].sort((x,y)=>x-y).map(no=>{ const p = S.paketler[no-1]; return `<tr><td>${no}</td><td class="m">${escHtml(svPaketAd(p))}</td><td>${say.get(no)}</td><td>${p.olcu.join(' x ')}</td></tr>`; }).join('')}</tbody></table></div>`; }).join('')}${svSigmazHtml(plan)}</div>`;
+}
+document.getElementById('svPdf').addEventListener('click', async ()=>{ if (await svEksikSor()) pdfCikar(svListeHtml(), svDosyaAd('Packing List','.pdf'), 'landscape'); });
+document.getElementById('svPlanPdf').addEventListener('click', ()=>{ if (!svPlan(svVeri().arac).araclar.length){ showToast('Araca konan paket yok, önce ölçüleri yaz.', true); return; } pdfCikar(svPlanHtml(), svDosyaAd('Yükleme planı','.pdf'), 'landscape'); });
+document.getElementById('svExcel').addEventListener('click', async ()=>{ if (!await svEksikSor()) return; try{ const ad = svDosyaAd('Packing List','.xlsx'); tkPdfIndir(await svXlsx(), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
+
+// ---- Excel (.xlsx): kitaplık yok, dosya burada yazılır. Satır düzeni patronun formuyla aynı, toplamlar formüllü ----
+function svZip(dosyalar){
+  const tab = svZip.t || (svZip.t = Array.from({length:256},(_,n)=>{ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; return c>>>0; }));
+  const crc = b=>{ let c = 0xFFFFFFFF; for (let i=0;i<b.length;i++) c = tab[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+  const enc = new TextEncoder(), par = [], mer = []; let yer = 0;
+  const bas = (n, alan)=>{ const d = new DataView(new ArrayBuffer(n)); let o = 0; alan.forEach(([b,v])=>{ b===2 ? d.setUint16(o,v,true) : d.setUint32(o,v,true); o += b; }); return new Uint8Array(d.buffer); };
+  dosyalar.forEach(([ad, ic])=>{ const a = enc.encode(ad), b = typeof ic==='string' ? enc.encode(ic) : ic, c = crc(b);
+    par.push(bas(30,[[4,0x04034b50],[2,20],[2,0x0800],[2,0],[2,0],[2,0x21],[4,c],[4,b.length],[4,b.length],[2,a.length],[2,0]]), a, b);
+    mer.push(bas(46,[[4,0x02014b50],[2,20],[2,20],[2,0x0800],[2,0],[2,0],[2,0x21],[4,c],[4,b.length],[4,b.length],[2,a.length],[2,0],[2,0],[2,0],[2,0],[4,0],[4,yer]]), a); yer += 30+a.length+b.length; });
+  const mb = mer.reduce((t,x)=>t+x.length,0);
+  return new Blob([...par, ...mer, bas(22,[[4,0x06054b50],[2,0],[2,0],[2,dosyalar.length],[2,dosyalar.length],[4,mb],[4,yer],[2,0]])], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+async function svLogoPng(){ // logo küçültülür, dosya büyümesin
+  const im = new Image(); im.src = document.querySelector('.brand-logo').src; await im.decode(); const w = 520, h = Math.round(w*im.naturalHeight/im.naturalWidth), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im,0,0,w,h);
+  const b = atob(c.toDataURL('image/png').split(',')[1]); return {veri:Uint8Array.from(b, x=>x.charCodeAt(0)), w, h};
+}
+async function svXlsx(){
+  const v = svFormVeri(), logo = await svLogoPng(), X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const S = {kalin:1, baslik:2, alici:3, th:4, orta:5, sol:6, sayi:7, brut:8, tarih:9, top:10, topS:11, no:12}, sat = [], bir = [];
+  const yaz = (r,c,val,s)=>{ (sat[r] = sat[r]||{})[c] = val==null||val==='' ? `<c r="${c}${r}" s="${s}"/>` : typeof val==='number' ? `<c r="${c}${r}" s="${s}"><v>${val}</v></c>` : val.f ? `<c r="${c}${r}" s="${s}"${val.v===''?' t="str"':''}><f>${X(val.f)}</f><v>${val.v}</v></c>` : `<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(val)}</t></is></c>`; };
+  let r = 6; v.firma.forEach(x=>yaz(r++,'A',x,S.kalin));
+  yaz(r,'A','P A C K I N G   L I S T',S.baslik); bir.push(`A${r}:L${r}`); const rBas = r++;
+  const [yy,aa,gg] = v.tarih.split('-').map(Number); yaz(r,'A','CONSIGNEE ;',S.kalin); bir.push(`A${r}:B${r}`); yaz(r,'L',Math.round((Date.UTC(yy,aa-1,gg)-Date.UTC(1899,11,30))/864e5),S.tarih); r++;
+  yaz(r,'A',v.alici,S.alici); yaz(r,'B','',S.alici); bir.push(`A${r}:B${r}`); const rAl = r++;
+  if (v.adres) yaz(r++,'A',v.adres,S.kalin);
+  const th = r; [['A','No'],['B','Material'],['C','Packing Quantity'],['D',''],['E','Quantity in Box'],['F',''],['G','Dimensions (cm)'],['H',''],['I',''],['J','Weight (kg)'],['K','Packing Case Weight (kg)'],['L','Total Gross Weight (kg)']].forEach(([c,x])=>yaz(r,c,x,S.th)); bir.push(`C${r}:D${r}`,`E${r}:F${r}`,`G${r}:I${r}`); r++;
+  const ilk = r;
+  v.paket.forEach(p=>{ const b = r, n = p.kalem.length; p.kalem.forEach((k,i)=>{ const o = (c,x,s)=>yaz(r,c,i?'':x,s);
+      o('A',p.no,S.no); yaz(r,'B',k.ad,S.sol); o('C',p.adet,S.orta); o('D','Unit',S.no); yaz(r,'E',k.adet,S.orta); yaz(r,'F','Unit',S.no); ['G','H','I'].forEach((c,j)=>o(c,p.olcu[j]>0?p.olcu[j]:'',S.orta)); o('J',p.kg>0?p.kg:'',S.sayi); o('K',p.kgS>0?p.kgS:'',S.sayi); o('L',{f:`IF(J${b}="","",(J${b}+K${b})*C${b})`, v:p.kg>0?p.brut:''},S.brut); r++; });
+    if (n>1) 'ACDGHIJKL'.split('').forEach(c=>bir.push(`${c}${b}:${c}${b+n-1}`)); });
+  const son = r-1; r += 2; const kgS = v.t.sandik;
+  [['Total Packing Quantity',{f:`SUM(C${ilk}:C${son})`, v:v.t.paket}],['Total Packing Case Weight (kg) :',{f:`SUMPRODUCT(C${ilk}:C${son},K${ilk}:K${son})`, v:kgS}],['Total Gross Weight (kg) :',{f:`IF(COUNT(L${ilk}:L${son})<${v.paket.length},"",SUM(L${ilk}:L${son}))`, v:v.t.kgEksik?'':v.t.brut}]].forEach(([a,x])=>{ yaz(r,'A',a,S.top); yaz(r,'B','',S.top); bir.push(`A${r}:B${r}`); yaz(r,'C',x,S.topS); r++; });
+  const yuk = {[rBas]:30,[rAl]:28,[th]:36}, K = 'ABCDEFGHIJKL';
+  const sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${[7,58,9,8,9,8,9,9,9,13,16,16].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}"${yuk[i]?` ht="${yuk[i]}" customHeight="1"`:' ht="20" customHeight="1"'}>${K.split('').map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>`;
+  const f = (sz,b)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><name val="Calibri"/><family val="2"/></font>`, ke = s=>`<border><left style="${s}"/><right style="${s}"/><top style="${s}"/><bottom style="${s}"/><diagonal/></border>`, xf = (n,fo,bo,al)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="0" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1">${al}</xf>`, or = '<alignment horizontal="center" vertical="center" wrapText="1"/>', so = '<alignment horizontal="left" vertical="center"/>';
+  const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="4">${f(11)}${f(12,1)}${f(18,1)}${f(14,1)}</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${ke('thin')}${ke('medium')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,0,'')}${xf(0,1,0,so)}${xf(0,2,0,or)}${xf(0,3,2,or)}${xf(0,1,1,or)}${xf(0,0,1,or)}${xf(0,0,1,so)}${xf(0,0,1,or)}${xf(0,1,1,or)}${xf(164,1,0,or)}${xf(0,1,0,so)}${xf(0,1,0,or)}${xf(0,1,1,or)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', bas = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', rel = l=>`${bas}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([id,t,h])=>`<Relationship Id="${id}" Type="${R}/${t}" Target="${h}"/>`).join('')}</Relationships>`, gw = 190;
+  const ciz = `${bas}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>60000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>60000</xdr:rowOff></xdr:from><xdr:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="${R}" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+  return svZip([
+    ['[Content_Types].xml', `${bas}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>`],
+    ['_rels/.rels', rel([['rId1','officeDocument','xl/workbook.xml']])],
+    ['xl/workbook.xml', `${bas}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="PACKING LIST" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', rel([['rId1','worksheet','worksheets/sheet1.xml'],['rId2','styles','styles.xml']])],
+    ['xl/styles.xml', stil], ['xl/worksheets/sheet1.xml', sayfa], ['xl/worksheets/_rels/sheet1.xml.rels', rel([['rId1','drawing','../drawings/drawing1.xml']])],
+    ['xl/drawings/drawing1.xml', ciz], ['xl/drawings/_rels/drawing1.xml.rels', rel([['rId1','image','../media/image1.png']])], ['xl/media/image1.png', logo.veri],
+  ]);
+}
+
 // ====== SAYFALAR: ana sayfa + modüller (#/ , #/soguk-oda , #/projeler , #/yonetici) ======
 // Yeni modül eklemek: ana sayfaya data-go="ad" kartı + <div class="view" data-view="ad" hidden> yeterli.
 function renderTakvim(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
@@ -5026,7 +5530,7 @@ function currentView(){
   // alt adres: routeParam()
   if (!v || !document.querySelector(`.view[data-view="${v}"]`)) return 'home';
   if (v==='yonetici' && !document.body.classList.contains('is-admin')) return 'home';
-  if (document.body.classList.contains('is-musteri') && ['takvim','gorevler','oneriler'].includes(v)) return 'home';
+  if (document.body.classList.contains('is-musteri') && ['takvim','gorevler','oneriler','sevkiyat'].includes(v)) return 'home';
   return v;
 }
 function routeParam(){ return decodeURIComponent((location.hash.match(/^#\/[\w-]+\/(.+)$/)||[])[1]||''); }
@@ -5042,6 +5546,7 @@ function showView(){
   if (v==='dolaplar') renderDolaplar();
   if (v==='sogutma') renderSogutma();
   if (v==='teklif') renderTeklif();
+  if (v==='sevkiyat') renderSevkiyat();
   if (v==='takvim') renderTakvim();
   if (v==='oneriler') renderOneriler();
   if (v==='gorevler') renderGorevler();
@@ -5210,7 +5715,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'f138f92dce572f17';
+const APP_SURUM = '781765cbab92aadb';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -5449,7 +5954,7 @@ renderTeklifler = async function(){
     <div class="tkl-u"><div><b>${escH(x.ad)}</b><small>${admin?escH(x.yazan||'—')+' · ':''}${new Date(x.guncelleme||x.olusturma).toLocaleDateString('tr-TR')}</small></div><div class="tkl-t">${fmt(+x.toplam||0)}</div></div>
     <div class="tkl-a"><select data-tkl-durum aria-label="Teklif durumu">${Object.keys(TKL_DURUM).map(d=>`<option value="${d}"${d===x.durum?' selected':''}>${TKL_DURUM[d]}</option>`).join('')}</select>
       ${x.durum==='kaybedildi'?`<select data-tkl-neden aria-label="Kaybedilme nedeni"><option value="">Neden seçin…</option>${TKL_NEDEN.map(n=>`<option${n===x.kayip_neden?' selected':''}>${n}</option>`).join('')}</select>`:''}
-      <button class="icon-btn" type="button" data-tkl-bak>Önizle</button><button class="icon-btn" type="button" data-tkl-pdf>PDF</button><button class="icon-btn" type="button" data-tkl-ac>Aç</button><button class="icon-btn" type="button" data-tkl-sil>Sil</button></div></div>`).join('') : '<div class="empty-hist">Henüz kayıtlı teklif yok. Teklif Sepeti\'nde "Teklifi kaydet"e basın.</div>';
+      <button class="icon-btn" type="button" data-tkl-bak>Önizle</button><button class="icon-btn" type="button" data-tkl-pdf>PDF</button><button class="icon-btn" type="button" data-tkl-ac>Aç</button><button class="icon-btn" type="button" data-tkl-sevk>Packing list</button><button class="icon-btn" type="button" data-tkl-sil>Sil</button></div></div>`).join('') : '<div class="empty-hist">Henüz kayıtlı teklif yok. Teklif Sepeti\'nde "Teklifi kaydet"e basın.</div>';
 };
 async function tklGuncelle(id, alan){
   const r = await SB.from('teklifler').update(alan).eq('id', id);
@@ -5466,9 +5971,10 @@ $a('tklListe').addEventListener('click', async e=>{
   const x = tklKayit.find(q=>q.id===k.dataset.tkl); if (!x) return;
   if (e.target.closest('[data-tkl-bak]')) tkOnizleGoster(x.veri);
   if (e.target.closest('[data-tkl-pdf]')) tkPdfKaydet(x.veri);
-  if (e.target.closest('[data-tkl-ac]')){
+  const sevk = e.target.closest('[data-tkl-sevk]');
+  if (sevk || e.target.closest('[data-tkl-ac]')){
     if (TK.satirlar.length && TK.kayitId!==x.id && !confirm('Sepetteki kalemler bu teklifle değiştirilsin mi?')) return;
-    TK = Object.assign(tkEmpty(), x.veri, {kayitId:x.id}); tkSave(); odaYurtEsitle(); location.hash = '#/teklif';
+    TK = Object.assign(tkEmpty(), x.veri, {kayitId:x.id}); tkSave(); odaYurtEsitle(); location.hash = sevk ? '#/sevkiyat' : '#/teklif';
   }
   if (e.target.closest('[data-tkl-sil]') && confirm('Bu teklif silinsin mi?')){
     const r = await SB.from('teklifler').delete().eq('id', x.id);
