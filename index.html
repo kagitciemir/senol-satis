@@ -502,7 +502,7 @@ details.rc-sec>.opt-accessories,details.rc-sec>.cool-box{margin:0;border:0;borde
 .adm-isk label{display:flex;flex-direction:column;gap:2px}
 .adm-isk input{width:72px;height:30px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px}
 .pill-m{background:#fff4e5!important;color:#9a5b00!important}
-body.is-musteri [data-go="takvim"],body.is-musteri [data-go="sevkiyat"],body.is-musteri [data-tkl-sevk],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
+body.is-musteri [data-go="takvim"],body.is-musteri [data-go="sevkiyat"],body.is-musteri [data-tkl-sevk],body.is-musteri [data-tablo-teklif],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
 body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-musteri [data-tkf="isk"],body.is-musteri [data-tkf="fiyat"],body.is-musteri #dlSogDisc{pointer-events:none;background:#f1f5f9!important;color:#4a5b6e}
 .oz-musteri{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .oz-sutun,.oz-g{display:grid;grid-template-columns:50px 50px minmax(0,1fr) 86px;gap:5px;align-items:center}
@@ -707,7 +707,8 @@ body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-mu
   .so-side .lt.grand span{display:none}
   .so-side .lt.grand b{font-size:15px!important;white-space:nowrap}
   [data-view="soguk-oda"] .so-side .side-card .btn-primary,[data-view="soguk-oda"] .so-side .side-card .btn-tk{flex:none;width:auto;height:36px;margin:0;padding:0 8px;font-size:12px;grid-column:auto}
-  [data-view="soguk-oda"] .so-side #btnGoSave{display:none}
+  [data-view="soguk-oda"] .so-side #btnGoSave,[data-view="soguk-oda"] .so-side .tb-dug{display:none}
+  #soDokum .tb-dokum{display:inline-block;margin:12px 0 0 12px}
   .so-side .dl-ozet-yer{margin:0;background:#fff;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px))}
   .so-side .dl-ozet:not(.acik){position:static}
   .so-side .dl-ozet.bos:not(.acik){display:none}
@@ -1038,6 +1039,15 @@ body.o3-acik{overflow:hidden}
   .o3-arti{width:40px;height:40px}
   .kt button{font-size:11.5px}
 }
+.toc{font-size:9.5px;font-feature-settings:'calt' 0}.toc .toc-b{flex:1}.toc .toc-b b{font-size:17px;color:#134d80}.toc .toc-b p{font-size:13px;font-weight:600}.toc-m p{font-size:11px!important}.toc-m i{font-style:normal;display:inline-block;width:56px;color:#64748b}
+.toc table.toc-t{table-layout:fixed;margin-top:12px}.toc .toc-t th,.toc .toc-t td{padding:4px 3px;overflow-wrap:anywhere;line-height:1.25}.toc .toc-t th{background:#134d80;color:#fff;font-size:7.6px;border-color:#134d80;overflow-wrap:normal}.toc .toc-t td.p{text-align:right;white-space:nowrap}.toc .toc-t td.k{font-weight:700}.toc .toc-t td.o{text-align:center}
+.toc .toc-t tr.t td{text-align:right;font-weight:700;font-size:11px;background:#eef3f8;padding:5px 6px}.toc .toc-t tr.g td{font-size:13px;color:#134d80}.toc .toc-t.bol{page-break-before:always;margin-top:0}
+.toc-s{font-size:11px;page-break-inside:avoid;margin-top:10px}.toc-s p{margin:0 0 4px}.toc-s p.b{font-weight:700;margin-top:8px}.toc-s ul{margin:0;padding-left:16px}.toc-s li{margin:1px 0}
+.tk-paper.yatay{width:1122px;min-height:760px}
+.tk-prev-not{max-width:1122px;margin:0 auto 10px;padding:8px 14px;border-radius:10px;background:#fff;font-size:13px;color:#334155}.tk-prev-not p{margin:2px 0}.tk-prev-not .kr{color:#b45309;font-weight:600}
+#tkPaper [data-tb]{outline:1px dashed #b6c7da;outline-offset:2px;border-radius:3px;cursor:text;min-width:120px}#tkPaper span[data-tb]{display:inline-block}#tkPaper p[data-tb]{width:fit-content}.toc .toc-b b{display:block}#tkPaper [data-tb]:focus{outline:2px solid #1d6fb8;background:#f3f8fd}#tkPaper [data-tb]:empty::before{content:attr(data-bos);color:#94a3b8;font-weight:400}
+[data-view="soguk-oda"] .side-card .tb-dug{grid-column:1/-1}
+.tb-dokum{display:none}
 
 body.auth-locked .wrap{display:none}
 #appBar{display:none;position:sticky;top:0;z-index:60;align-items:center;gap:12px;margin:-24px calc(50% - 50vw) 0;padding:10px max(16px,calc(50vw - 520px));background:#fff;border-bottom:1px solid #dfe5ec}
@@ -1186,6 +1196,7 @@ body.auth-locked #authOverlay{display:flex}
   </section>
   <div class="so-dokum" id="soDokum" hidden>
     <button type="button" class="o3-b so-kapat" id="btnDokumKapat">Kapat</button>
+    <button type="button" class="o3-b tb-dokum" data-tablo-teklif>Tablo teklif (PDF / Excel)</button>
   <section id="proj-result-section" style="display:none;">
     <h2>Detaylı Döküm</h2>
     <div id="projReceipt"></div>
@@ -1262,6 +1273,7 @@ body.auth-locked #authOverlay{display:flex}
     <button class="btn-ghost" id="btnCalcProject" type="button">Döküm</button>
     <button class="btn-ghost" id="btnGoSave" type="button">Kaydet</button>
     <button class="btn-tk" id="btnTkRooms" type="button">+ Teklife ekle</button>
+    <button class="btn-ghost tb-dug" type="button" data-tablo-teklif>Tablo teklif (PDF / Excel)</button>
   </div>
   <div class="dl-ozet-yer" data-oz-yer="soguk-oda"></div>
 </aside>
@@ -1486,10 +1498,11 @@ body.auth-locked #authOverlay{display:flex}
   <div class="tk-prev-bar">
     <b>Teklif önizleme</b><span class="sp"></span>
     <button class="btn-primary" type="button" id="tkPrevPdf">PDF kaydet</button>
+    <button class="btn-ghost" type="button" id="tkPrevXls" hidden>Excel kaydet</button>
     <button class="btn-ghost" type="button" id="tkPrevPrint">Yazdır</button>
     <button class="btn-ghost" type="button" id="tkPrevClose">Kapat</button>
   </div>
-  <div class="tk-prev-body"><div class="tk-paper" id="tkPaper"></div></div>
+  <div class="tk-prev-body"><div class="tk-prev-not" id="tkPrevNot" hidden></div><div class="tk-paper" id="tkPaper"></div></div>
 </div>
 <div class="view" data-view="yonetici" hidden>
   <div class="backbar"><button class="back-btn" type="button" data-go="home">← Ana Sayfa</button></div>
@@ -4775,14 +4788,18 @@ function tkPrintHtml(){
 }
 // Önizleme A4 genişliğinde çizilir; telefonda sayfaya sığacak kadar küçültülür (PDF ile aynı görünür)
 let TK_PDF_VERI = null;
-function tkPrevOlcek(){ const p = document.getElementById('tkPaper'), b = document.querySelector('.tk-prev-body'); if (!p || !b || document.getElementById('tkPrev').hidden) return; p.style.zoom = Math.min(1, (b.clientWidth - 12) / 794); }
+function tkPrevOlcek(){ const p = document.getElementById('tkPaper'), b = document.querySelector('.tk-prev-body'); if (!p || !b || document.getElementById('tkPrev').hidden) return; p.style.zoom = Math.min(1, (b.clientWidth - 12) / (p.classList.contains('yatay') ? 1122 : 794)); }
+// html önizlemesi; tablo verilirse (soğuk oda tablo teklifi) yatay sayfadır, PDF ve Excel düğmeleri onu çalıştırır
+let TK_PREV_TABLO = null;
+function tkPrevAc(html, tablo){
+  TK_PREV_TABLO = tablo||null; const p = document.getElementById('tkPaper'), n = document.getElementById('tkPrevNot'); p.innerHTML = html; p.classList.toggle('yatay', !!tablo);
+  document.getElementById('tkPrevPrint').hidden = !!tablo; document.getElementById('tkPrevXls').hidden = !tablo; n.hidden = !(tablo && tablo.not); n.innerHTML = (tablo && tablo.not)||'';
+  document.getElementById('tkPrev').hidden = false; document.body.classList.add('tk-prev-open'); document.querySelector('.tk-prev-body').scrollTop = 0; tkPrevOlcek();
+}
 window.addEventListener('resize', tkPrevOlcek);
 function tkPreviewOpen(){
   if (!TK.satirlar.length){ showToast('Önce sepete kalem ekleyin.', true); return; }
-  TK_PDF_VERI = null;
-  document.getElementById('tkPaper').innerHTML = tkPrintHtml();
-  document.getElementById('tkPrev').hidden = false; document.body.classList.add('tk-prev-open');
-  document.querySelector('.tk-prev-body').scrollTop = 0; tkPrevOlcek();
+  TK_PDF_VERI = null; tkPrevAc(tkPrintHtml());
 }
 // PDF: dosya adı "Müşteri - 09.11.2026 - Teklif.pdf". Telefonda paylaşım menüsü açılır (WhatsApp, Mail, Dosyalar), bilgisayarda iner.
 function tkPdfAd(veri){
@@ -4800,7 +4817,7 @@ async function tkPdfKaydet(veri){
   await pdfCikar(html, tkPdfAd(veri));
 }
 // html (tek kök) → A4 PDF; yon 'landscape' ise yatay
-async function pdfCikar(html, ad, yon){
+async function pdfCikar(html, ad, yon, hazirla){
   if (TK_PDF_MESGUL) return; TK_PDF_MESGUL = true;
   showToast('PDF hazırlanıyor…');
   let kap = null;
@@ -4808,6 +4825,7 @@ async function pdfCikar(html, ad, yon){
     await tkPdfAraci();
     kap = document.createElement('div'); kap.className = 'tk-pdf-kap'+(yon==='landscape'?' yatay':''); kap.innerHTML = html; document.body.appendChild(kap);
     await Promise.all([...kap.querySelectorAll('img')].map(i=>i.complete ? 0 : new Promise(y=>{ i.onload = i.onerror = y; })));
+    if (hazirla) hazirla(kap.firstElementChild);
     const blob = await html2pdf().set({ margin:yon==='landscape'?[8,8,8,8]:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0,
              onclone:d=>{ d.body.classList.remove('tk-prev-open'); const o = d.getElementById('tkPrev'); if (o) o.hidden = true; }}, // önizleme açıkken PDF boş çıkmasın
       jsPDF:{unit:'mm', format:'a4', orientation:yon||'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info','.svf-t','.svf tbody','.sv-kasa']} }).from(kap.firstElementChild).outputPdf('blob');
@@ -4844,12 +4862,11 @@ document.getElementById('tkPrevPrint').addEventListener('click', ()=>{ // ekrand
 });
 function tkOnizleGoster(veri){
   TK_PDF_VERI = veri;
-  const k = TK; TK = Object.assign(tkEmpty(), veri);
-  try{ document.getElementById('tkPaper').innerHTML = tkPrintHtml(); } finally { TK = k; }
-  document.getElementById('tkPrev').hidden = false; document.body.classList.add('tk-prev-open');
-  document.querySelector('.tk-prev-body').scrollTop = 0; tkPrevOlcek();
+  const k = TK; let html; TK = Object.assign(tkEmpty(), veri); try{ html = tkPrintHtml(); } finally { TK = k; }
+  tkPrevAc(html);
 }
-document.getElementById('tkPrevPdf').addEventListener('click', ()=>tkPdfKaydet(TK_PDF_VERI||TK));
+document.getElementById('tkPrevPdf').addEventListener('click', ()=>TK_PREV_TABLO ? TK_PREV_TABLO.pdf() : tkPdfKaydet(TK_PDF_VERI||TK));
+document.getElementById('tkPrevXls').addEventListener('click', ()=>{ if (TK_PREV_TABLO) TK_PREV_TABLO.xls(); });
 document.getElementById('tkPdf').addEventListener('click', ()=>tkPdfKaydet(TK));
 document.getElementById('tkPrint').addEventListener('click', ()=>{
   if (!TK.satirlar.length){ showToast('Önce sepete kalem ekleyin.', true); return; }
@@ -5487,6 +5504,18 @@ async function svLogoPng(){ // logo küçültülür, dosya büyümesin
   const im = new Image(); im.src = document.querySelector('.brand-logo').src; await im.decode(); const w = 520, h = Math.round(w*im.naturalHeight/im.naturalWidth), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im,0,0,w,h);
   const b = atob(c.toDataURL('image/png').split(',')[1]); return {veri:Uint8Array.from(b, x=>x.charCodeAt(0)), w, h};
 }
+function xlsxPaket(ad, stil, sayfa, logo, gw, basSatir){
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', bas = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', rel = l=>`${bas}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([id,t,h])=>`<Relationship Id="${id}" Type="${R}/${t}" Target="${h}"/>`).join('')}</Relationships>`;
+  const ciz = `${bas}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>60000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>60000</xdr:rowOff></xdr:from><xdr:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="${R}" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+  return svZip([
+    ['[Content_Types].xml', `${bas}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>`],
+    ['_rels/.rels', rel([['rId1','officeDocument','xl/workbook.xml']])],
+    ['xl/workbook.xml', `${bas}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="${ad}" sheetId="1" r:id="rId1"/></sheets>${basSatir?`<definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'${ad}'!$${basSatir}:$${basSatir}</definedName></definedNames>`:''}</workbook>`],
+    ['xl/_rels/workbook.xml.rels', rel([['rId1','worksheet','worksheets/sheet1.xml'],['rId2','styles','styles.xml']])],
+    ['xl/styles.xml', stil], ['xl/worksheets/sheet1.xml', sayfa], ['xl/worksheets/_rels/sheet1.xml.rels', rel([['rId1','drawing','../drawings/drawing1.xml']])],
+    ['xl/drawings/drawing1.xml', ciz], ['xl/drawings/_rels/drawing1.xml.rels', rel([['rId1','image','../media/image1.png']])], ['xl/media/image1.png', logo.veri],
+  ]);
+}
 async function svXlsx(){
   const v = svFormVeri(), logo = await svLogoPng(), X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const S = {kalin:1, baslik:2, alici:3, th:4, orta:5, sol:6, sayi:7, brut:8, tarih:9, top:10, topS:11, no:12}, sat = [], bir = [];
@@ -5507,16 +5536,119 @@ async function svXlsx(){
   const sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${[7,58,9,8,9,8,9,9,9,13,16,16].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}"${yuk[i]?` ht="${yuk[i]}" customHeight="1"`:' ht="20" customHeight="1"'}>${K.split('').map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>`;
   const f = (sz,b)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><name val="Calibri"/><family val="2"/></font>`, ke = s=>`<border><left style="${s}"/><right style="${s}"/><top style="${s}"/><bottom style="${s}"/><diagonal/></border>`, xf = (n,fo,bo,al)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="0" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1">${al}</xf>`, or = '<alignment horizontal="center" vertical="center" wrapText="1"/>', so = '<alignment horizontal="left" vertical="center"/>';
   const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="4">${f(11)}${f(12,1)}${f(18,1)}${f(14,1)}</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${ke('thin')}${ke('medium')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,0,'')}${xf(0,1,0,so)}${xf(0,2,0,or)}${xf(0,3,2,or)}${xf(0,1,1,or)}${xf(0,0,1,or)}${xf(0,0,1,so)}${xf(0,0,1,or)}${xf(0,1,1,or)}${xf(164,1,0,or)}${xf(0,1,0,so)}${xf(0,1,0,or)}${xf(0,1,1,or)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', bas = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', rel = l=>`${bas}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([id,t,h])=>`<Relationship Id="${id}" Type="${R}/${t}" Target="${h}"/>`).join('')}</Relationships>`, gw = 190;
-  const ciz = `${bas}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>60000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>60000</xdr:rowOff></xdr:from><xdr:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="${R}" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${gw*9525}" cy="${Math.round(gw*logo.h/logo.w)*9525}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
-  return svZip([
-    ['[Content_Types].xml', `${bas}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>`],
-    ['_rels/.rels', rel([['rId1','officeDocument','xl/workbook.xml']])],
-    ['xl/workbook.xml', `${bas}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="PACKING LIST" sheetId="1" r:id="rId1"/></sheets></workbook>`],
-    ['xl/_rels/workbook.xml.rels', rel([['rId1','worksheet','worksheets/sheet1.xml'],['rId2','styles','styles.xml']])],
-    ['xl/styles.xml', stil], ['xl/worksheets/sheet1.xml', sayfa], ['xl/worksheets/_rels/sheet1.xml.rels', rel([['rId1','drawing','../drawings/drawing1.xml']])],
-    ['xl/drawings/drawing1.xml', ciz], ['xl/drawings/_rels/drawing1.xml.rels', rel([['rId1','image','../media/image1.png']])], ['xl/media/image1.png', logo.veri],
-  ]);
+  return xlsxPaket('PACKING LIST', stil, sayfa, logo, 190);
+}
+
+// ====== TABLO TEKLİF (patron 2026-12-22): Soğuk Oda hesabı, patronun hastane teklif şablonunda ======
+// Burada fiyat hesaplanmaz: her satır calcProject sonucundan (projectState.lastResult) gelir. Müşteri, proje ve şart yazıları teklifte (TK) durur.
+const TB_ASIM = 45, TB_PARA = new Set(['oda','birim','grupT','kur','top']); // 45 €/m: hastane teklifindeki tesisat aşım fiyatı
+const tbSay = v=>(+v||0).toLocaleString('tr-TR',{minimumFractionDigits:2, maximumFractionDigits:2}), tbPara = v=>tbSay(v)+' €';
+function tbKapi(r){
+  if (!(r.doorCount>0)) return 'Kapı yok';
+  const d = getRoomDoorDims(r), sade = r.doorFamily==='flipflap' || r.doorFamily==='custom', t = r.doorFamily==='custom' ? 'Özel kapı' : (DOOR_FAMILY_LABELS[r.doorFamily]||'').replace(/ Kapı$/,'');
+  return [sade ? t : `${r.doorResistance==='with_r'?'Isıtıcılı':'Isıtıcısız'} ${t.toLocaleLowerCase('tr')}`, `${d.w}x${d.h}`, sade ? '' : (r.doorFrame==='alu'?'alüminyum kasa':'PVC kasa')].filter(Boolean).join('\n');
+}
+function tbVeri(){
+  calcProject(); const pr = projectState.lastResult, eksik = [], R = [], ek = [], tam = r=>r.L>0 && r.D>0 && r.H>0;
+  if (!pr) return null;
+  pr.roomResults.forEach(({room:r, r:p, cool:c, coolNet:cn, kurulum:ku})=>{
+    if (!tam(r)){ eksik.push(`${r.name}: ölçüsü yazılmadı, tabloya girmedi`); return; }
+    if (panelFiyatYok(r)) eksik.push(`${r.name}: ${r.thickness} mm panel fiyatı listede yok`);
+    if (r.doorCount>0 && !(getRoomDoorPrice(r)>0)) eksik.push(`${r.name}: kapının fiyatı yok`);
+    if (c && c.on && !cn) eksik.push(`${r.name}: soğutma seçilemedi, fiyata girmedi`);
+    const oda = tkRound(p.total*pr.factor + p.accLaborNet + p.doorPriceNet + p.pvcPrice + p.pressureValvePrice + p.ledPrice + p.panicButtonPrice + p.sirenPrice + p.railPriceEUR);
+    const x = {ad:r.name, olcu:[r.L,r.D,r.H].map(v=>String(v).replace('.',',')).join('x'), tip:'Poly-Poly', kal:+r.thickness, der:coolZoneFor(r)==='NEG'?'-18':'0/+5', adet:1, kapi:tbKapi(r), kapiAdet:r.doorCount||0, oda, model:'', hp:'', kw:'', grup:'', birim:'', grupT:'', kur:ku?ku.total:''};
+    if (cn){ const nG = cn.merkezi ? 1 : c.nG||1, nE = c.nE/nG, ev = c.evap ? `Evap. ${nE>1?nE+' × ':''}${c.evap.evap}${c.evap.qty>1?' ×'+c.evap.qty:''}` : '';
+      if (cn.merkezi) Object.assign(x, {model:`Merkezi sisteme bağlı\n${ev}`, grupT:tkRound(cn.total)});
+      else { const b = tkRound(cn.total/nG); Object.assign(x, {model:`${COOL_BRAND_LABEL[c.unit.brand]} ${c.unit.comp}\n${ev}`, hp:c.unit.hp, kw:Math.round(c.unit.cap/100)/10, grup:nG, birim:b, grupT:tkRound(b*nG)}); } }
+    x.top = tkRound(x.oda+(+x.grupT||0)+(+x.kur||0)); R.push(x);
+  });
+  (pr.merkezi||[]).forEach(m=>{ const z = m.zone==='NEG'?'negatif':'pozitif'; if (!m.pick){ eksik.push(`Merkezi sistem (${z}): listede uygun model yok, fiyata girmedi`); return; }
+    const f = tkRound(m.net), k = m.kurulum ? m.kurulum.total : ''; ek.push({ad:`${m.pick.g.g==='scroll'?'Scroll':'Harici kondenserli'} merkezi sistem (${z}) · ${m.pick.r[0]} · ${fmtNum(m.pick.cap/1000,1)} kW`, adet:1, fiyat:f, grupT:f, kur:k, top:tkRound(f+(+k||0))}); });
+  const ara = tkRound([...R,...ek].reduce((t,x)=>t+x.top, 0)), oran = pr.yurtIci ? pr.kdvOrani : 0, kdv = tkRound(ara*oran/100), kur = [...R,...ek].some(x=>x.kur>0);
+  const S = [['ad','SOĞUK ODA ADI',34,128],['olcu','ODA ÖLÇÜLERİ\n(CM)',15,88],['tip','PANEL\nTİPİ',11,56],['kal','PANEL\nKALINLIĞI\n(MM)',11,46],['der','ODA\nDERECESİ\n(°C)',11,44],['adet','ADET',7,30],['kapi','KAPI',20,100],['kapiAdet','KAPI\nADETİ',8,32],['oda','ODA\nFİYATI',14,58],
+    ['model','SOĞUTMA GRUBU\nMODELİ\n(EVAPORATÖR DAHİL)',25,124],['hp','KOMPRESÖR\nGÜCÜ (HP)',13,56],['kw','KAPASİTE\n(KW)',11,48],['grup','GRUP\nADEDİ',8,32],['birim','SOĞUTMA GRUBU\nBİRİM FİYAT',18,58],['grupT','SOĞUTMA GRUBU\nTOPLAM',18,58],...(kur?[['kur','TESİSAT\nMONTAJ',14,58]]:[]),['top','TOPLAM',20,62]].map(([k,ad,en,px])=>({k,ad,en,px}));
+  return {S, R, ek, kur, ara, oran, kdv, genel:tkRound(ara+kdv), eksik, odalar:pr.roomResults.map(x=>x.room).filter(tam), tes:pr.roomResults.reduce((t,x)=>t+(x.kurulum?x.kurulum.tesisatM:0), 0), sogutma:R.some(x=>x.grupT)};
+}
+// Oda fiyatının içindeki aksesuarlar; hepsinde yoksa odanın adı da yazılır
+function tbDahil(o){
+  const x = [['ledVar','LED aydınlatma'],['pvcVar','PVC şerit perde'],['pressureValveVar','basınç dengeleme ventili'],['panicButtonVar','acil stop butonu'],['sirenVar','acil durum sireni']].map(([k,ad])=>{ const l = o.filter(r=>r[k]); return !l.length ? '' : l.length===o.length ? ad : `${ad} (${l.map(r=>r.name).join(', ')})`; }).filter(Boolean);
+  return x.length ? 'Oda fiyatına dahil: '+x.join(', ') : '';
+}
+// Şart yazıları hastane teklifinden; montaj ve zemin seçimine göre değişir. Önizlemede üstüne yazılırsa teklifte öyle kalır.
+function tbSart(k, v, oto){
+  const e = !oto && (TK.tabloSart||{})[k]; if (e) return e.y;
+  const o = v.odalar, m = o.filter(r=>r.montajVar), hep = m.length===o.length, z = o.filter(r=>r.zeminVar).length;
+  if (k==='odeme') return '%50 sipariş ile birlikte, %50 teslimattan bir hafta önce';
+  if (k==='kapsam') return [hep ? 'Teklifte yazılı tüm ürünlerin tedariki, üretimi, montajı ve çalışır vaziyette teslim edilmesi' : 'Teklifte yazılı tüm ürünlerin tedariki ve üretimi', !hep && m.length ? `Montajı dahil olan odalar: ${m.map(r=>r.name).join(', ')}` : '',
+    `Ürünlerin ${m.length?'montaj ve ':''}üretim hatalarına karşı 2 yıl garantisi (kullanım hataları, yetkisiz müdahale ve doğal afetler hariç)`, 'Tüm ürünler için 10 yıl yedek parça bulundurma garantisi, projeleri (dosya ve dijital ortamda) ve kullanım eğitimi',
+    v.tes ? `Teklife ${fmtNum(v.tes,0)} metre tesisat dahildir. Aşılırsa fazla her metre ${TB_ASIM} € olarak hesaplanır.` : '', tbDahil(o), z===o.length ? 'Soğuk odalar zeminli olarak hesaplanmıştır.' : z ? `Zemin paneli olmayan odalar: ${o.filter(r=>!r.zeminVar).map(r=>r.name).join(', ')}` : ''].filter(Boolean).join('\n');
+  return [hep ? '' : m.length ? 'Diğer odaların montajı ve devreye alınması' : `Montaj${v.sogutma?', tesisat, freon gaz':''} ve devreye alma`, 'Nakliye', z ? '' : 'Zemin paneli', 'Elektrik beslemesi ve gerekli olabilecek demir konstrüksiyon işleri', 'İnşai tip zemin izolasyonu', 'Soğuk odaların dışında kalan drenaj hatları ve ana gidere bağlanması',
+    'Zemin betonu ve tüm inşaat işleri (kırma, dökme, enkaz kaldırma ve karot ile delme)', 'Demir konstrüksiyon ve platform işleri', 'Vinç, manlift ve forklift kiralama bedeli'].filter(Boolean).join('\n');
+}
+function tbTarih(){ return new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function tbHtml(v, yaz){ // yaz: önizlemede yazılar değiştirilebilir
+  const {S,R,ek} = v, n = S.length, br = x=>escHtml(x).replace(/\n/g,'<br>'), p2 = x=>x===''?'':tbSay(x), logo = document.querySelector('.brand-logo').src, hc = (k,x)=>TB_PARA.has(k) ? p2(x) : typeof x==='number' ? fmtNum(x, x%1?2:0).replace(/(,\d)0$/,'$1') : br(x);
+  const iG = S.findIndex(x=>x.k==='grup'), madde = x=>x.split('\n').filter(y=>y.trim()).map(y=>`<li>${escHtml(y)}</li>`).join(''), dz = k=>yaz ? ` contenteditable="true" spellcheck="false" data-tb="${k}"` : '', bilgi = [['musteri','Firma'],['ilgili','Yetkili'],['iletisim','İletişim']].filter(([k])=>yaz || k==='musteri' || TK[k]);
+  return `<div class="svf toc"><div class="svf-ust"><img src="${logo}" alt=""><div class="toc-b"><b>SOĞUK ODA FİYAT TEKLİFİ</b>${yaz||TK.proje?`<p${dz('proje')} data-bos="Proje adı">${escHtml(TK.proje||'')}</p>`:''}</div><div class="toc-m">${bilgi.map(([k,a])=>`<p><i>${a}</i><span${dz(k)} data-bos="${a} yazın">${escHtml(TK[k]||'')}</span></p>`).join('')}<p><i>Tarih</i><span>${tbTarih()}</span></p></div></div>
+    <table class="toc-t"><colgroup>${S.map(s=>`<col style="width:${(s.px*100/S.reduce((t,x)=>t+x.px,0)).toFixed(2)}%">`).join('')}</colgroup><thead><tr>${S.map(s=>`<th>${br(s.ad)}</th>`).join('')}</tr></thead><tbody>
+    ${R.map(r=>`<tr>${S.map(s=>`<td class="${s.k==='ad'?'m':TB_PARA.has(s.k)?'p':''}${s.k==='olcu'?'o':''}${s.k==='top'?' k':''}">${hc(s.k, r[s.k])}</td>`).join('')}</tr>`).join('')}
+    ${ek.map(e=>`<tr><td class="m" colspan="${iG}">${escHtml(e.ad)}</td><td>${e.adet}</td><td class="p">${p2(e.fiyat)}</td><td class="p">${p2(e.grupT)}</td>${v.kur?`<td class="p">${p2(e.kur)}</td>`:''}<td class="p k">${p2(e.top)}</td></tr>`).join('')}
+    <tr class="t"><td colspan="${n-2}">TOPLAM</td><td class="p" colspan="2">${tbPara(v.ara)}</td></tr>${v.oran?`<tr class="t"><td colspan="${n-2}">KDV %${fmtNum(v.oran,0)}</td><td class="p" colspan="2">${tbPara(v.kdv)}</td></tr>`:''}<tr class="t g"><td colspan="${n-2}">GENEL TOPLAM${v.oran?'':' (KDV YOK, İHRACAT)'}</td><td class="p" colspan="2">${tbPara(v.genel)}</td></tr></tbody></table>
+    ${yaz||tbSart('odeme',v)?`<div class="toc-s"><p><b>Ödeme şekli:</b> <span${dz('odeme')} data-bos="Ödeme şeklini yazın">${escHtml(tbSart('odeme',v))}</span></p></div>`:''}${[['kapsam','Fiyat teklifinin kapsamı'],['disi','Kapsam dışında kalan işler']].map(([k,a])=>yaz||tbSart(k,v)?`<div class="toc-s"><p class="b">${a}</p><ul${dz(k)}>${madde(tbSart(k,v))}</ul></div>`:'').join('')}</div>`;
+}
+// Uzun tablo sayfalara bölünür, her sayfada başlık satırı tekrar eder; toplamlar birlikte kalır (yükseklik: A4 yatay)
+function tbSayfala(kok){
+  const t = kok.querySelector('.toc-t'), H = 1034*194/281, bas = t.tHead, sat = [...t.tBodies[0].rows], boy = sat.map(r=>r.getBoundingClientRect().height), hb = bas.getBoundingClientRect().height, iT = sat.findIndex(r=>r.classList.contains('t')), topB = boy.slice(iT).reduce((a,b)=>a+b,0);
+  let son = t, y = t.getBoundingClientRect().top-kok.getBoundingClientRect().top+hb;
+  sat.forEach((r,i)=>{ const gerek = i===iT ? topB : boy[i]; if (i<=iT && y+gerek>H-6 && son.tBodies[0].rows.length){ const y2 = t.cloneNode(false); y2.append(t.querySelector('colgroup').cloneNode(true), bas.cloneNode(true), document.createElement('tbody')); y2.classList.add('bol'); son.after(y2); if (son===t) sat.slice(i).forEach(x=>x.remove()); son = y2; y = hb; } if (son!==t) son.tBodies[0].append(r); y += boy[i]; });
+}
+function tbDosyaAd(uz){ return [TK.musteri||TK.proje, 'Soğuk oda teklifi', tbTarih()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+uz; }
+let TB_V = null;
+function tbAc(){
+  const v = TB_V = tbVeri(); if (!v || !v.R.length){ showToast('Önce oda ölçülerini yazın.', true); return; }
+  const elle = Object.entries(TK.tabloSart||{}), eski = elle.some(([k,e])=>e.o!==tbSart(k,v,true));
+  tkPrevAc(tbHtml(v, true), {
+    pdf:()=>{ tbYaziAl(); pdfCikar(tbHtml(v), tbDosyaAd('.pdf'), 'landscape', tbSayfala); },
+    xls:async ()=>{ tbYaziAl(); try{ const ad = tbDosyaAd('.xlsx'); tkPdfIndir(await tbXlsx(v), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } },
+    not:(v.eksik.length?`<p class="kr">${v.eksik.map(escHtml).join('<br>')}</p>`:'')+(eski?'<p class="kr">Şart yazılarını elle değiştirmiştin, sonra odalar değişti. Yazıları kontrol et.</p>':'')+`<p>Firma, proje ve şart yazılarının üstüne tıklayıp değiştirebilirsin.${elle.length?' <button type="button" class="lnk" data-tb-hazir>Hazır yazılara dön</button>':''}</p>`});
+}
+function tbOku(e){ return e.innerText.replace(/\u00a0/g,' ').split('\n').map(y=>y.trim()).filter(Boolean).join(e.tagName==='UL'?'\n':' '); }
+function tbYaziAl(el){ // önizlemede değişen yazılar teklife yazılır (o: o anki hazır yazı, sonradan değişirse uyarılır)
+  (el ? [el] : [...document.querySelectorAll('#tkPaper [data-tb]')]).forEach(e=>{ const k = e.dataset.tb, x = tbOku(e);
+    if (['musteri','proje','ilgili','iletisim'].includes(k)) TK[k] = x;
+    else if (TB_V && e.dataset.tbIlk!=null && e.dataset.tbIlk!==x){ (TK.tabloSart = TK.tabloSart||{})[k] = {y:x, o:tbSart(k,TB_V,true)}; e.dataset.tbIlk = x; } });
+  tkSave();
+}
+document.getElementById('tkPaper').addEventListener('focusin', e=>{ const t = e.target.closest('[data-tb]'); if (t && t.dataset.tbIlk==null) t.dataset.tbIlk = tbOku(t); });
+document.getElementById('tkPaper').addEventListener('focusout', e=>{ const t = e.target.closest('[data-tb]'); if (t) tbYaziAl(t); });
+document.getElementById('tkPaper').addEventListener('keydown', e=>{ const t = e.target.closest('[data-tb]'); if (t && t.tagName!=='UL' && e.key==='Enter'){ e.preventDefault(); t.blur(); } });
+document.getElementById('tkPaper').addEventListener('paste', e=>{ if (!e.target.closest('[data-tb]')) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData||window.clipboardData).getData('text/plain')); });
+document.getElementById('tkPrevNot').addEventListener('click', e=>{ if (!e.target.closest('[data-tb-hazir]')) return; delete TK.tabloSart; tkSave(); tbAc(); });
+document.querySelectorAll('[data-tablo-teklif]').forEach(b=>b.addEventListener('click', tbAc));
+
+async function tbXlsx(v){
+  const {S:K,R,ek,kur} = v, logo = await svLogoPng(), H = K.map((_,i)=>String.fromCharCode(65+i)), kol = k=>H[K.findIndex(x=>x.k===k)], son = H[H.length-1], sat = [], bir = [], yuk = {};
+  const X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const st = {et:1, al:2, bas:3, th:4, orta:5, sol:6, para:7, paraK:8, top:9, topP:10, h:11, md:12};
+  const yaz = (r,c,x,s)=>{ (sat[r] = sat[r]||{})[c] = x==null||x==='' ? `<c r="${c}${r}" s="${s}"/>` : typeof x==='number' ? `<c r="${c}${r}" s="${s}"><v>${x}</v></c>` : x.f ? `<c r="${c}${r}" s="${s}"><f>${X(x.f)}</f><v>${x.v}</v></c>` : `<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(x)}</t></is></c>`; };
+  const gen = (r,s,x,a,b)=>{ const i0 = H.indexOf(a||'A'), i1 = H.indexOf(b||son); for (let i=i0;i<=i1;i++) yaz(r, H[i], i===i0?x:'', s); if (i1>i0) bir.push(`${H[i0]}${r}:${H[i1]}${r}`); };
+  let r = 5; [['FİRMA ADI',TK.musteri],['YETKİLİ KİŞİ',TK.ilgili],['İLETİŞİM',TK.iletisim],['TARİH',tbTarih()],['PROJE ADI',TK.proje]].forEach(([a,x])=>{ yaz(r,'A',a,st.et); gen(r,st.al,x||'','B','H'); r++; });
+  r++; gen(r,st.bas,'SOĞUK ODA FİYAT TEKLİFİ'); yuk[r] = 30; r++;
+  K.forEach((s,i)=>yaz(r,H[i],s.ad,st.th)); yuk[r] = 62; const rTh = r; r++;
+  const ilk = r, topF = ()=>`${kol('grupT')}${r}${kur?`+${kol('kur')}${r}`:''}`;
+  R.forEach(x=>{ K.forEach((s,i)=>{ let y = x[s.k], sty = s.k==='ad'?st.sol:TB_PARA.has(s.k)?st.para:st.orta;
+      if (s.k==='grupT' && x.birim!=='') y = {f:`${kol('birim')}${r}*${kol('grup')}${r}`, v:x.grupT};
+      if (s.k==='top'){ sty = st.paraK; y = {f:`${kol('adet')}${r}*(${kol('oda')}${r}+${topF()})`, v:x.top}; }
+      yaz(r,H[i],y,sty); }); yuk[r] = Math.max(46, 15*Math.ceil(x.ad.length/32)+8); r++; });
+  ek.forEach(e=>{ const g = kol('grup'); gen(r,st.sol,e.ad,'A',H[H.indexOf(g)-1]); yaz(r,g,e.adet,st.orta); yaz(r,kol('birim'),e.fiyat,st.para); yaz(r,kol('grupT'),{f:`${kol('birim')}${r}*${g}${r}`,v:e.grupT},st.para); if (kur) yaz(r,kol('kur'),e.kur,st.para); yaz(r,son,{f:topF(),v:e.top},st.paraK); yuk[r] = 24; r++; });
+  const bit = r-1, on = H[H.length-2], topS = (a,x)=>{ gen(r,st.top,a,'A',on); yaz(r,son,x,st.topP); yuk[r] = 26; r++; }, rT = r;
+  topS('TOPLAM', {f:`SUM(${son}${ilk}:${son}${bit})`, v:v.ara}); if (v.oran) topS(`KDV %${fmtNum(v.oran,0)}`, {f:`ROUND(${son}${rT}*${v.oran/100},2)`, v:v.kdv}); topS(v.oran?'GENEL TOPLAM':'GENEL TOPLAM (KDV YOK, İHRACAT)', {f:v.oran?`${son}${rT}+${son}${rT+1}`:`${son}${rT}`, v:v.genel});
+  r++; if (tbSart('odeme',v)){ gen(r,st.h,'ÖDEME ŞEKLİ: '+tbSart('odeme',v)); r++; } [['Fiyat Teklifinin Kapsamı','kapsam'],['Kapsam Dışında Kalan İşler','disi']].forEach(([a,k])=>{ if (!tbSart(k,v)) return; gen(r,st.h,a); r++; tbSart(k,v).split('\n').filter(x=>x.trim()).forEach(x=>{ gen(r,st.md,x); yuk[r] = 19*Math.ceil(x.length/190); r++; }); });
+  const sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${K.map((s,i)=>`<col min="${i+1}" max="${i+1}" width="${s.en}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}" ht="${yuk[i]||19}" customHeight="1">${H.map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>`;
+  const f = (sz,b,c)=>`<font>${b?'<b/>':''}<sz val="${sz}"/>${c?`<color rgb="FF${c}"/>`:''}<name val="Calibri"/><family val="2"/></font>`, xf = (n,fo,fi,bo,al)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`, al = (h,w)=>`<alignment horizontal="${h}" vertical="center"${w?' wrapText="1"':''}/>`, fill = c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00&quot; €&quot;"/></numFmts><fonts count="5">${f(11)}${f(11,1)}${f(16,1,'134D80')}${f(10,1,'FFFFFF')}${f(12,1)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('134D80')}${fill('EEF3F8')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,0,0,'')}${xf(0,1,3,1,al('left'))}${xf(0,0,0,1,al('left'))}${xf(0,2,0,0,al('center'))}${xf(0,3,2,1,al('center',1))}${xf(0,0,0,1,al('center',1))}${xf(0,0,0,1,al('left',1))}${xf(164,0,0,1,al('right'))}${xf(164,1,0,1,al('right'))}${xf(0,4,3,1,al('right'))}${xf(164,4,3,1,al('right'))}${xf(0,1,0,0,al('left'))}${xf(0,0,0,0,al('left',1))}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return xlsxPaket('TEKLİF', stil, sayfa, logo, 170, rTh);
 }
 
 // ====== SAYFALAR: ana sayfa + modüller (#/ , #/soguk-oda , #/projeler , #/yonetici) ======
@@ -5715,7 +5847,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '781765cbab92aadb';
+const APP_SURUM = '14c7d109c3046f21';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
