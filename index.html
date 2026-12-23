@@ -707,7 +707,7 @@ body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-mu
   .so-side .lt.grand span{display:none}
   .so-side .lt.grand b{font-size:15px!important;white-space:nowrap}
   [data-view="soguk-oda"] .so-side .side-card .btn-primary,[data-view="soguk-oda"] .so-side .side-card .btn-tk{flex:none;width:auto;height:36px;margin:0;padding:0 8px;font-size:12px;grid-column:auto}
-  [data-view="soguk-oda"] .so-side #btnGoSave,[data-view="soguk-oda"] .so-side .tb-dug{display:none}
+  [data-view="soguk-oda"] .so-side #btnGoSave,.so-side .tb-dug i{display:none}
   #soDokum .tb-dokum{display:inline-block;margin:12px 0 0 12px}
   .so-side .dl-ozet-yer{margin:0;background:#fff;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px))}
   .so-side .dl-ozet:not(.acik){position:static}
@@ -1049,16 +1049,23 @@ body.o3-acik{overflow:hidden}
   .o3-arti{width:40px;height:40px}
   .kt button{font-size:11.5px}
 }
-.toc{font-size:9.5px;font-feature-settings:'calt' 0}.toc .toc-b{flex:1}.toc .toc-b b{font-size:17px;color:#134d80}.toc .toc-b p{font-size:13px;font-weight:600}.toc-m p{font-size:11px!important}.toc-m i{font-style:normal;display:inline-block;width:56px;color:#64748b}
-.toc table.toc-t{table-layout:fixed;margin-top:12px}.toc .toc-t th,.toc .toc-t td{padding:4px 3px;overflow-wrap:anywhere;line-height:1.25}.toc .toc-t th{background:#134d80;color:#fff;font-size:7.6px;border-color:#134d80;overflow-wrap:normal}.toc .toc-t td.p{text-align:right;white-space:nowrap}.toc .toc-t td.k{font-weight:700}.toc .toc-t td.o{text-align:center}
-.toc .toc-t tr.t td{text-align:right;font-weight:700;font-size:11px;background:#eef3f8;padding:5px 6px}.toc .toc-t tr.g td{font-size:13px;color:#134d80}.toc .toc-t.bol{page-break-before:always;margin-top:0}
-.toc-s{font-size:11px;page-break-inside:avoid;margin-top:10px}.toc-s p{margin:0 0 4px}.toc-s p.b{font-weight:700;margin-top:8px}.toc-s ul{margin:0;padding-left:16px}.toc-s li{margin:1px 0}
+.toc{font-size:10.5px;line-height:1.35;font-feature-settings:'calt' 0}.toc-ust{display:flex;align-items:center;gap:20px;border-bottom:2px solid #134d80;padding:0 0 8px}.toc-ust img{height:42px}.toc .toc-b{flex:1;text-align:center}.toc .toc-b b{display:block;font-size:17px;color:#134d80}.toc .toc-b p{margin:1px auto 0;font-size:12.5px;font-weight:600}.toc-m{width:112px;text-align:right;font-size:11px;color:#51657a}
+.toc-bl{padding-top:12px}.toc-iki{display:flex;gap:14px;align-items:stretch}.toc-iki>*{flex:1 1 0;min-width:0;box-sizing:border-box}.toc-uc{display:flex;gap:18px}.toc-uc>div{flex:1 1 0;min-width:0}.toc-uc p.b,.toc-k>b{display:block;margin:0 0 4px;font-size:12px;font-weight:700;color:#134d80}.toc ul{margin:0;padding-left:14px}.toc li{margin:1.5px 0}
+.toc-k{border:1px solid #c9d6e4;border-radius:6px;padding:8px 12px}.toc-k p{display:flex;margin:2.5px 0;font-size:11px}.toc-k p i{font-style:normal;flex:0 0 112px;color:#51657a}.toc-k p span{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}.toc-k.fatura p,.toc-k.onay p{min-height:17px}.toc-k.onay{padding-bottom:26px}
+.toc-ne>div{display:flex;gap:12px}.toc-ne ul{flex:1 1 0;min-width:0;list-style:none;padding:0;font-size:11px}.toc-ne li{position:relative;padding-left:16px;margin:3px 0}.toc-ne li::before{position:absolute;left:0;top:0;font-weight:700}.toc-ne .var li::before{content:'✓';color:#1b7f4b}.toc-ne .yok li::before{content:'✕';color:#a34a12}.toc-ne .yok li::after{content:' (hariç)';color:#51657a}
+.toc table{width:100%;border-collapse:collapse}.toc th,.toc td{border:0;border-bottom:1px solid #dbe4ed;padding:4.5px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.toc th{background:#134d80;color:#fff;font-size:9px;font-weight:600;vertical-align:middle;overflow-wrap:normal}.toc th.p,.toc td.p{text-align:right}.toc td.p{white-space:nowrap}.toc td.k{font-weight:700}.toc .toc-t{table-layout:fixed}.toc td small{display:block;font-size:9.5px;color:#5b6f83}
+.toc .toc-oz{align-self:flex-start;font-size:11.5px}.toc .toc-oz td{padding:5px 10px}.toc .toc-oz .a td{font-weight:700;background:#eef3f8}.toc .toc-oz .g td{background:#134d80;color:#fff;font-size:14px;font-weight:700;border:0}
+.toc .toc-d td{padding:var(--sk,3px) 7px;line-height:1.3}.toc .toc-d i{font-style:normal;color:#5b6f83;margin-left:5px}.toc .toc-d .b td{background:#dfe9f3;color:#134d80;font-size:11.5px;font-weight:700}.toc .toc-d .g td{background:#134d80;color:#fff;font-size:12px;font-weight:700}
+.toc.pdf{width:1060px}#tkPaper .toc-bl.yeni{margin-top:22px;border-top:2px dashed #b6c7da;padding-top:22px}
 .tk-paper.yatay{width:1122px;min-height:760px}
-.toc-gs{display:flex;flex-wrap:wrap;gap:10px 12px;padding-top:10px;page-break-inside:avoid;font-size:11px}.toc-gs p{margin:0}.toc-gs>p.b{flex:0 0 100%;font-weight:700}.toc-gs>p.b i{font-style:normal;font-weight:400;color:#64748b;margin-left:6px}
-.tg{flex:0 0 100%;box-sizing:border-box;border:1px solid #c9d6e4;border-radius:6px;padding:6px}.tg.yarim{flex-basis:calc(50% - 6px)}.tg p{font-weight:600;color:#134d80;margin-bottom:4px}.tg-r{display:flex;gap:6px}.tg-r img{width:calc(50% - 3px);display:block}
+.toc-gs{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11px}.toc-gs p{margin:0}.toc-gs>p.b{flex:0 0 100%;font-size:12px;font-weight:700;color:#134d80}.toc-gs>p.b i{font-style:normal;font-weight:400;color:#51657a;margin-left:6px}
+.tg{flex:0 0 100%;box-sizing:border-box;border:1px solid #c9d6e4;border-radius:6px;padding:6px}.tg.yarim{flex-basis:calc(50% - 6px)}.tg p{font-weight:600;color:#134d80;margin-bottom:4px}.tg-r{display:flex;gap:6px;justify-content:center}.tg-r img{width:calc(50% - 3px);display:block}.tg:not(.yarim) .tg-r img{width:41%}.tg.yarim .tg-r img{width:46.5%}
+.tb-ek-s{display:grid;grid-template-columns:minmax(0,1fr) 76px 84px 116px 104px 34px;gap:6px;align-items:center;margin:6px 0}.tb-ek-s input,.tb-ek-s select{height:36px;padding:0 9px;border:1px solid #c5d2e0;border-radius:8px;background:#fff;color:#132a43;font:500 14px 'Inter',sans-serif;min-width:0;width:100%;margin:0;box-sizing:border-box}.tb-ek-s :is(input,select):focus{outline:2px solid #1d6fb8;outline-offset:-1px}.tb-ek-s output{text-align:right;font-weight:600;white-space:nowrap}.tb-ek-s output.eks{color:#b45309;font-weight:500;font-size:12px}.tb-ek-s button{height:34px;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tb-ek-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tb-ek-b span{color:#64748b}
+@media(max-width:640px){.tb-ek-s{grid-template-columns:repeat(3,minmax(0,1fr)) 34px}.tb-ek-s [data-tbe="ad"]{grid-column:1/-1}.tb-ek-s output{grid-column:1/-1;grid-row:3;text-align:left}}
 .tk-prev-not{max-width:1122px;margin:0 auto 10px;padding:8px 14px;border-radius:10px;background:#fff;font-size:13px;color:#334155}.tk-prev-not p{margin:2px 0}.tk-prev-not .kr{color:#b45309;font-weight:600}
-#tkPaper [data-tb]{outline:1px dashed #b6c7da;outline-offset:2px;border-radius:3px;cursor:text;min-width:120px}#tkPaper span[data-tb]{display:inline-block}#tkPaper p[data-tb]{width:fit-content}.toc .toc-b b{display:block}#tkPaper [data-tb]:focus{outline:2px solid #1d6fb8;background:#f3f8fd}#tkPaper [data-tb]:empty::before{content:attr(data-bos);color:#94a3b8;font-weight:400}
-[data-view="soguk-oda"] .side-card .tb-dug{grid-column:1/-1}
+#tkPaper [data-tb]{outline:1px dashed #b6c7da;outline-offset:2px;border-radius:3px;cursor:text;min-width:120px}#tkPaper span[data-tb]{display:inline-block}#tkPaper p[data-tb]{width:fit-content}#tkPaper .toc-k span[data-tb]{flex:1 1 auto}#tkPaper [data-tb]:focus{outline:2px solid #1d6fb8;background:#f3f8fd}#tkPaper [data-tb]:empty::before{content:attr(data-bos);color:#94a3b8;font-weight:400}
+[data-view="soguk-oda"] .side-card .tb-dug{grid-column:1/-1}.tb-dug i{font-style:normal}
+@media(max-width:560px){[data-view="soguk-oda"]{padding-bottom:172px!important}[data-view="soguk-oda"] .so-side .side-card{flex-wrap:wrap}[data-view="soguk-oda"] .so-side .side-card .tb-dug{flex:1 1 100%}.so-side .tb-dug i{display:inline}}
 .tb-dokum{display:none}
 
 body.auth-locked .wrap{display:none}
@@ -1287,7 +1294,7 @@ body.auth-locked #authOverlay{display:flex}
     <button class="btn-ghost" id="btnCalcProject" type="button">Döküm</button>
     <button class="btn-ghost" id="btnGoSave" type="button">Kaydet</button>
     <button class="btn-tk" id="btnTkRooms" type="button">+ Teklife ekle</button>
-    <button class="btn-ghost tb-dug" type="button" data-tablo-teklif>Tablo teklif (PDF / Excel)</button>
+    <button class="btn-ghost tb-dug" type="button" data-tablo-teklif>Tablo teklif<i> (PDF / Excel)</i></button>
   </div>
   <div class="dl-ozet-yer" data-oz-yer="soguk-oda"></div>
 </aside>
@@ -4906,7 +4913,7 @@ function tkPrintHtml(){
 }
 // Önizleme A4 genişliğinde çizilir; telefonda sayfaya sığacak kadar küçültülür (PDF ile aynı görünür)
 let TK_PDF_VERI = null;
-function tkPrevOlcek(){ const p = document.getElementById('tkPaper'), b = document.querySelector('.tk-prev-body'); if (!p || !b || document.getElementById('tkPrev').hidden) return; p.style.zoom = Math.min(1, (b.clientWidth - 12) / (p.classList.contains('yatay') ? 1122 : 794)); }
+function tkPrevOlcek(){ const p = document.getElementById('tkPaper'), b = document.querySelector('.tk-prev-body'); if (!p || !b || document.getElementById('tkPrev').hidden) return; const c = getComputedStyle(b); p.style.zoom = Math.min(1, (b.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) / (p.classList.contains('yatay') ? 1122 : 794)); }
 // html önizlemesi; tablo verilirse (soğuk oda tablo teklifi) yatay sayfadır, PDF ve Excel düğmeleri onu çalıştırır
 let TK_PREV_TABLO = null;
 function tkPrevAc(html, tablo){
@@ -4944,10 +4951,13 @@ async function pdfCikar(html, ad, yon, hazirla){
     kap = document.createElement('div'); kap.className = 'tk-pdf-kap'+(yon==='landscape'?' yatay':''); kap.innerHTML = html; document.body.appendChild(kap);
     await Promise.all([...kap.querySelectorAll('img')].map(i=>i.complete ? 0 : new Promise(y=>{ i.onload = i.onerror = y; })));
     if (hazirla) hazirla(kap.firstElementChild);
-    const kg = kap.firstElementChild.getBoundingClientRect(), olcek = /iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent)) ? Math.min(2, Math.sqrt(16e6/(kg.width*kg.height*1.3))) : 2; // iPhone çok uzun sayfayı boş çizer
-    const blob = await html2pdf().set({ margin:yon==='landscape'?[8,8,8,8]:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:olcek, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0,
+    const kg = kap.firstElementChild.getBoundingClientRect(), olcek = /iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent)) ? Math.min(2, Math.sqrt(16e6/(kg.width*(kap.querySelector('.toc-sf')||kap.firstElementChild).getBoundingClientRect().height*1.3))) : 2; // iPhone çok uzun sayfayı boş çizer
+    const ayar = { margin:yon==='landscape'?[8,8,8,8]:[10,10,12,10], image:{type:'jpeg', quality:0.92}, html2canvas:{scale:olcek, useCORS:true, backgroundColor:'#ffffff', logging:false, scrollX:0, scrollY:0, ignoreElements:e=>e.parentNode===document.body && !e.classList.contains('html2pdf__overlay'),
              onclone:d=>{ d.body.classList.remove('tk-prev-open'); const o = d.getElementById('tkPrev'); if (o) o.hidden = true; }}, // önizleme açıkken PDF boş çıkmasın
-      jsPDF:{unit:'mm', format:'a4', orientation:yon||'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info','.svf-t','.svf tbody','.sv-kasa']} }).from(kap.firstElementChild).outputPdf('blob');
+      jsPDF:{unit:'mm', format:'a4', orientation:yon||'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['tr','.pf-tot','.pf-notes','.pf-info','.svf-t','.svf tbody','.sv-kasa']} };
+    const sf = [...kap.querySelectorAll('.toc-sf')]; let is = html2pdf().set(ayar).from(sf[0]||kap.firstElementChild).toPdf(); // sayfalara bölünmüş teklifte her sayfa ayrı basılır: üst başlık kaymaz, uzun teklifte telefon belleği yetmez diye bulanık çıkmaz
+    sf.slice(1).forEach(x=>{ is = is.get('pdf').then(pdf=>{ pdf.addPage(); }).set(ayar).from(x).toContainer().toCanvas().toPdf(); });
+    const blob = await is.outputPdf('blob');
     const dosya = new File([blob], ad, {type:'application/pdf'});
     const mobil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
     if (mobil && navigator.canShare && navigator.canShare({files:[dosya]})){
@@ -5662,13 +5672,20 @@ async function svXlsx(){
 
 // ====== TABLO TEKLİF (patron 2026-12-22): Soğuk Oda hesabı, patronun hastane teklif şablonunda ======
 // Burada fiyat hesaplanmaz: her satır calcProject sonucundan (projectState.lastResult) gelir. Müşteri, proje ve şart yazıları teklifte (TK) durur.
-const TB_ASIM = 45, TB_PARA = new Set(['oda','birim','grupT','kur','top']); // 45 €/m: hastane teklifindeki tesisat aşım fiyatı
+const TB_ASIM = 45, TB_PARA = new Set(['oda','grupT','kur','top']); // 45 €/m: hastane teklifindeki tesisat aşım fiyatı
 const tbSay = v=>(+v||0).toLocaleString('tr-TR',{minimumFractionDigits:2, maximumFractionDigits:2}), tbPara = v=>tbSay(v)+' €';
+function tbKapiTur(r){
+  const sade = r.doorFamily==='flipflap' || r.doorFamily==='custom', t = r.doorFamily==='custom' ? 'Özel' : (DOOR_FAMILY_LABELS[r.doorFamily]||'').replace(/ Kapı$/,'');
+  return {tur:sade ? t : `${r.doorResistance==='with_r'?'Isıtıcılı':'Isıtıcısız'} ${t.toLocaleLowerCase('tr')}`, kasa:sade ? '' : r.doorFrame==='alu'?'alüminyum kasa':'PVC kasa', sade};
+}
 function tbKapi(r){
   if (!(r.doorCount>0)) return 'Kapı yok';
-  const d = getRoomDoorDims(r), sade = r.doorFamily==='flipflap' || r.doorFamily==='custom', t = r.doorFamily==='custom' ? 'Özel kapı' : (DOOR_FAMILY_LABELS[r.doorFamily]||'').replace(/ Kapı$/,'');
-  return [sade ? t : `${r.doorResistance==='with_r'?'Isıtıcılı':'Isıtıcısız'} ${t.toLocaleLowerCase('tr')}`, `${d.w}x${d.h}`, sade ? '' : (r.doorFrame==='alu'?'alüminyum kasa':'PVC kasa')].filter(Boolean).join('\n');
+  const d = getRoomDoorDims(r), k = tbKapiTur(r); return `${r.doorCount} adet ${d.w} × ${d.h}\n${[k.tur, k.kasa].filter(Boolean).join(', ')}`;
 }
+// Elle yazılan ek satırlar (nakliye, seksiyonel kapı…): fiyatı yazılmayan satır teklife girmez
+function tbElle(){ return (TK.tabloEk||[]).filter(e=>String(e.ad||'').trim() && +e.mik>0 && +e.fiyat>0).map(e=>({ad:e.ad.trim(), br:e.br||'adet', mik:+e.mik, birim:+e.fiyat, tut:tkRound(e.mik*e.fiyat)})); }
+function tbEkAd(l){ const n = l.filter(e=>tbVarMi({elle:[e]},['nakliye'])).length; return !n ? 'Ek işler' : n===l.length ? 'Nakliye' : 'Nakliye ve ek işler'; }
+function tbVarMi(v, soz){ return v.elle.some(e=>soz.some(s=>e.ad.toLocaleLowerCase('tr').includes(s))); }
 function tbVeri(){
   calcProject(); const pr = projectState.lastResult, eksik = [], R = [], ek = [], tam = r=>r.L>0 && r.D>0 && r.H>0;
   if (!pr) return null;
@@ -5677,71 +5694,152 @@ function tbVeri(){
     if (panelFiyatYok(r)) eksik.push(`${r.name}: ${r.thickness} mm panel fiyatı listede yok`);
     if (r.doorCount>0 && !(getRoomDoorPrice(r)>0)) eksik.push(`${r.name}: kapının fiyatı yok`);
     if (c && c.on && !cn) eksik.push(`${r.name}: soğutma seçilemedi, fiyata girmedi`);
-    const oda = tkRound(p.total*pr.factor + p.accLaborNet + p.doorPriceNet + p.pvcPrice + p.pressureValvePrice + p.ledPrice + p.panicButtonPrice + p.sirenPrice + p.railPriceEUR);
-    const x = {ad:r.name, olcu:[r.L,r.D,r.H].map(v=>String(v).replace('.',',')).join('x'), tip:'Poly-Poly', kal:+r.thickness, der:coolZoneFor(r)==='NEG'?'-18':'0/+5', adet:1, kapi:tbKapi(r), kapiAdet:r.doorCount||0, oda, model:'', hp:'', kw:'', grup:'', birim:'', grupT:'', kur:ku?ku.total:''};
-    if (cn){ const nG = cn.merkezi ? 1 : c.nG||1, nE = c.nE/nG, ev = c.evap ? `Evap. ${nE>1?nE+' × ':''}${c.evap.evap}${c.evap.qty>1?' ×'+c.evap.qty:''}` : '';
-      if (cn.merkezi) Object.assign(x, {model:`Merkezi sisteme bağlı\n${ev}`, grupT:tkRound(cn.total)});
-      else { const b = tkRound(cn.total/nG); Object.assign(x, {model:`${COOL_BRAND_LABEL[c.unit.brand]} ${c.unit.comp}\n${ev}`, hp:c.unit.hp, kw:Math.round(c.unit.cap/100)/10, grup:nG, birim:b, grupT:tkRound(b*nG)}); } }
+    const oda = tkRound(p.total*pr.factor + p.accLaborNet + p.doorPriceNet + p.pvcPrice + p.pressureValvePrice + p.ledPrice + p.panicButtonPrice + p.sirenPrice + p.railPriceEUR), neg = coolZoneFor(r)==='NEG';
+    const x = {ad:r.name, olcu:[r.L,r.D,r.H].map(v=>String(v).replace('.',',')).join(' × '), derece:neg?'−18 °C':'0 / +5 °C', panel:`${+r.thickness} mm\npoly-poly${r.zeminVar?'':', zeminsiz'}`, kapi:tbKapi(r), oda, sog:'Soğutma yok', guc:'', grup:'', grupT:'', kur:ku?ku.total:''};
+    if (cn){ const nG = cn.merkezi ? 1 : c.nG||1, kac = n=>n>1?n+' × ':'', ev = c.evap ? `Evap. ${kac(c.nE)}${c.evap.evap}${c.evap.qty>1?' ×'+c.evap.qty:''}` : '';
+      x.grupT = tkRound(cn.total); if (cn.merkezi) x.sog = `Merkezi sisteme bağlı\n${ev}`;
+      else Object.assign(x, {sog:`${kac(nG)}${COOL_BRAND_LABEL[c.unit.brand]} ${c.unit.comp}\n${ev}`, guc:`${kac(nG)}${fmtNum(c.unit.hp,1)} HP\n${kac(nG)}${fmtNum(c.unit.cap/1000,1)} kW`, grup:nG}); }
     x.top = tkRound(x.oda+(+x.grupT||0)+(+x.kur||0)); R.push(x);
   });
   (pr.merkezi||[]).forEach(m=>{ const z = m.zone==='NEG'?'negatif':'pozitif'; if (!m.pick){ eksik.push(`Merkezi sistem (${z}): listede uygun model yok, fiyata girmedi`); return; }
-    const f = tkRound(m.net), k = m.kurulum ? m.kurulum.total : ''; ek.push({ad:`${m.pick.g.g==='scroll'?'Scroll':'Harici kondenserli'} merkezi sistem (${z}) · ${m.pick.r[0]} · ${fmtNum(m.pick.cap/1000,1)} kW`, adet:1, fiyat:f, grupT:f, kur:k, top:tkRound(f+(+k||0))}); });
-  const ara = tkRound([...R,...ek].reduce((t,x)=>t+x.top, 0)), oran = pr.yurtIci ? pr.kdvOrani : 0, kdv = tkRound(ara*oran/100), kur = [...R,...ek].some(x=>x.kur>0);
-  const S = [['ad','SOĞUK ODA ADI',34,128],['olcu','ODA ÖLÇÜLERİ\n(CM)',15,88],['tip','PANEL\nTİPİ',11,56],['kal','PANEL\nKALINLIĞI\n(MM)',11,46],['der','ODA\nDERECESİ\n(°C)',11,44],['adet','ADET',7,30],['kapi','KAPI',20,100],['kapiAdet','KAPI\nADETİ',8,32],['oda','ODA\nFİYATI',14,58],
-    ['model','SOĞUTMA GRUBU\nMODELİ\n(EVAPORATÖR DAHİL)',25,124],['hp','KOMPRESÖR\nGÜCÜ (HP)',13,56],['kw','KAPASİTE\n(KW)',11,48],['grup','GRUP\nADEDİ',8,32],['birim','SOĞUTMA GRUBU\nBİRİM FİYAT',18,58],['grupT','SOĞUTMA GRUBU\nTOPLAM',18,58],...(kur?[['kur','TESİSAT\nMONTAJ',14,58]]:[]),['top','TOPLAM',20,62]].map(([k,ad,en,px])=>({k,ad,en,px}));
-  return {S, R, ek, kur, ara, oran, kdv, genel:tkRound(ara+kdv), eksik, odalar:pr.roomResults.map(x=>x.room).filter(tam), tes:pr.roomResults.reduce((t,x)=>t+(x.kurulum?x.kurulum.tesisatM:0), 0), sogutma:R.some(x=>x.grupT)};
+    const f = tkRound(m.net), k = m.kurulum ? m.kurulum.total : ''; ek.push({ad:`${tbMerkeziAd(m)} · ${fmtNum(m.pick.cap/1000,1)} kW`, grupT:f, kur:k, top:tkRound(f+(+k||0))}); });
+  const elle = tbElle(), hesap = tkRound([...R,...ek].reduce((t,x)=>t+x.top, 0)), ara = tkRound(hesap+elle.reduce((t,x)=>t+x.tut, 0)), oran = pr.yurtIci ? pr.kdvOrani : 0, kdv = tkRound(ara*oran/100), kur = [...R,...ek].some(x=>x.kur>0);
+  const S = [['ad','ODA',26,122],['olcu','ÖLÇÜ (CM)',18,112],['derece','SICAKLIK',13,70],['panel','PANEL',17,84],['kapi','KAPI',29,156],['sog','SOĞUTMA GRUBU\nVE EVAPORATÖR',34,150],['guc','GÜÇ',12,58],['oda','ODA, KAPI,\nAKSESUAR (€)',17,82],['grupT','SOĞUTMA (€)',17,76],...(kur?[['kur','SOĞUTMA MONTAJI\nVE TESİSAT (€)',21,110]]:[]),['top','TOPLAM (€)',18,82]].map(([k,ad,en,px])=>({k,ad,en,px}));
+  const rr = pr.roomResults.filter(x=>tam(x.room)), B = tbBolum(pr, rr, elle, hesap, eksik);
+  return {S, R, ek, elle, B, kur, ara, oran, kdv, genel:tkRound(ara+kdv), eksik, odalar:rr.map(x=>x.room), yurtIci:pr.yurtIci, tes:rr.reduce((t,x)=>t+(x.kurulum?x.kurulum.tesisatM:0), 0),
+    sogutma:rr.some(x=>x.coolNet), sogMon:[...rr.filter(x=>x.kurulum).map(x=>x.room.name), ...(pr.merkezi||[]).filter(m=>m.pick && m.kurulum).flatMap(m=>m.rooms)], sogOda:rr.filter(x=>x.coolNet).map(x=>x.room.name), merkeziMon:(pr.merkezi||[]).some(m=>m.pick)};
 }
+function tbMerkeziAd(m){ return `${m.pick.g.g==='scroll'?'Scroll':'Harici kondenserli'} merkezi sistem (${m.zone==='NEG'?'negatif':'pozitif'}) · ${m.pick.r[0]}`; }
+// Kalem kalem döküm. Tutarlar calcProject sonucundan gelir, burada yeni fiyat hesaplanmaz; aynı cins kalemler tek satırda toplanır.
+function tbBolum(pr, rr, elle, hesap, eksik){
+  const B = {p:[],k:[],a:[],s:[],m:[]}, f = pr.factor, tl = x=>x>0;
+  const ekle = (b,sira,ad,br,mik,tut,x={})=>{ if (!tl(mik)) return; let e = B[b].find(q=>q.sira===sira && q.ad===ad && q.alt===(x.alt||'')); if (!e) B[b].push(e = {sira, ad, br, alt:x.alt||'', mik:0, tut:0, boy:{}, oda:[]});
+    e.mik += mik; e.tut += tut; (x.boy||[]).forEach(([cm,n])=>{ const c = Math.round(cm*10)/10; e.boy[c] = (e.boy[c]||0)+n; }); if (x.oda && !e.oda.includes(x.oda)) e.oda.push(x.oda); };
+  rr.forEach(({room:r, r:p, cool:c, coolNet:cn, kurulum:ku})=>{
+    const t = parseInt(r.thickness,10), oda = r.name, d = getRoomDoorDims(r), k = tbKapiTur(r);
+    ekle('p', t*10,   `Duvar paneli, poly-poly ${t} mm`, 'm²', p.wallAreaM2, p.wallPrice*f, {boy:[[r.H, p.wallCount]]});
+    if (p.seritAdet) ekle('p', t*10+1, `Ortak duvar üstü şerit, poly-poly ${t} mm`, 'm²', p.seritM2, p.seritPrice*f, {boy:p.serit.map(s=>[s.boyM*100, s.adet])});
+    ekle('p', t*10+2, `Tavan paneli, poly-poly ${t} mm`, 'm²', p.ceilingAreaM2, p.ceilingPrice*f, {boy:[[p.ceilingSegmentLenM*100, p.panelCount*p.ceilingSegments]]});
+    if (p.zeminVar) ekle('p', t*10+3, `Zemin paneli, poly-poly ${t} mm`, 'm²', p.floorAreaM2, p.floorPrice*f, {boy:[[p.panelLenFloorM*100, p.panelCount]]});
+    if (p.doorCount>0) ekle('k', 0, [`${k.tur} kapı, ${d.w} × ${d.h} cm net geçiş`, k.sade ? '' : `${parseInt(r.doorThick,10)||t} mm`, k.kasa].filter(Boolean).join(', '), 'adet', p.doorCount, p.doorPriceNet);
+    ekle('a', t, `Panel birleşim profilleri (U, L, iç ve dış köşe), ${t} mm`, 'metre', p.accessoryM, p.accessoryNet);
+    ekle('a', 1000, 'Tavan askı rayı', 'metre', p.railLengthM, p.railPriceEUR); ekle('a', 1001, 'PVC şerit perde', 'm²', p.pvcAreaM2, p.pvcPrice); ekle('a', 1002, 'LED aydınlatma', 'adet', p.ledCount, p.ledPrice);
+    ekle('a', 1003, 'Basınç dengeleme ventili', 'adet', p.pressureValveCount, p.pressureValvePrice); ekle('a', 1004, 'Acil stop butonu', 'adet', p.panicButtonCount, p.panicButtonPrice); ekle('a', 1005, 'Acil durum sireni', 'adet', p.sirenCount, p.sirenPrice);
+    if (cn){ const nG = c.nG||1, u = c.unit, ev = c.evap;
+      if (!cn.merkezi) ekle('s', 0, `Soğutma grubu ${u.model}`, 'adet', nG, cn.unit, {oda, alt:`${COOL_BRAND_LABEL[u.brand]} ${u.comp} kompresör, ${fmtNum(u.hp,1)} HP, ${fmtNum(u.cap,0)} W (${String(u.capLabel).replace(/-/g,'−')} °C)`});
+      if (ev) ekle('s', 2, `Evaporatör ${ev.evap}${ev.qty>1?' ×'+ev.qty:''}`, 'adet', c.nE||1, cn.evap, {oda, alt:`${fmtNum(ev.cap,0)} W, genleşme valfi dahil`});
+      (cn.opts||[]).forEach(o=>ekle('s', 3, o.label, 'adet', nG, o.price)); if (cn.panel>0) ekle('s', 4, 'Dijital kontrol paneli', 'adet', cn.merkezi?1:nG, cn.panel); }
+    if (p.laborPrice>0) ekle('m', t, `Panel ve kapı montaj işçiliği, ${t} mm panel`, 'm²', p.laborM2, p.laborPrice);
+    if (ku){ ekle('m', 1000, 'Soğutma grubu montajı ve devreye alma', 'adet', ku.nG, ku.montaj); ekle('m', 1001, 'Tesisat (bakır boru, izolasyon, kablo)', 'metre', ku.tesisatM, ku.tesisat); ekle('m', 1002, 'Freon gaz (R404A)', 'tüp', ku.nG, ku.freon); }
+  });
+  (pr.merkezi||[]).filter(m=>m.pick).forEach(m=>{ ekle('s', 1, tbMerkeziAd(m), 'adet', 1, m.net, {alt:`${fmtNum(m.pick.cap,0)} W`}); if (m.kurulum){ ekle('m', 1000, 'Merkezi sistem montajı ve devreye alma', 'adet', 1, m.kurulum.montaj); ekle('m', 1002, 'Freon gaz (R404A)', 'tüp', 1, m.kurulum.freon); } });
+  const cok = rr.length>1, hep = Object.values(B).flat(); hep.forEach(e=>{ e.tut = tkRound(e.tut); });
+  { const fark = tkRound(hesap-hep.reduce((t,e)=>t+e.tut, 0)), b = (B.p.length?B.p:hep).reduce((a,e)=>!a || e.tut>a.tut ? e : a, null); if (Math.abs(fark)>0.02*hep.length+0.05*rr.length) eksik.push(`Döküm oda toplamından ${tbPara(fark)} farklı çıktı. Teklifi göndermeden haber ver.`); else if (b) b.tut = tkRound(b.tut+fark); } // kuruş yuvarlaması en büyük panel satırında
+  return [['Paneller',B.p],['Kapılar',B.k],['Aksesuarlar',B.a],['Soğutma',B.s],['Montaj ve tesisat',B.m],[tbEkAd(elle),elle]].filter(([,l])=>l.length).map(([ad,l],i)=>({no:i+1, ad, t:tkRound(l.reduce((t,e)=>t+e.tut, 0)),
+    l:(l===elle ? l : l.sort((a,b)=>a.sira-b.sira)).map(e=>({ad:e.ad, br:e.br, mik:e.mik, tut:e.tut, birim:e.birim||e.tut/e.mik, not:[e.boy ? tbBoy(e.boy) : '', e.alt, cok && e.oda && e.oda.length ? (e.oda.length>1 && e.oda.join(', ').length>40 ? e.oda.length+' oda' : e.oda.join(', ')) : ''].filter(Boolean).join(' · ')}))}));
+}
+function tbBoy(o){ const l = Object.entries(o).map(([cm,n])=>[+cm,n]).sort((a,b)=>a[0]-b[0]); return l.length>4 ? `${l.reduce((t,x)=>t+x[1],0)} adet, ${fmtNum(l[0][0],0)}–${fmtNum(l[l.length-1][0],0)} cm arası ${l.length} boy` : l.map(([cm,n])=>`${n} adet × ${fmtNum(cm,1)} cm`).join(', '); }
 // Oda fiyatının içindeki aksesuarlar; hepsinde yoksa odanın adı da yazılır
-function tbDahil(o){
-  const x = [['ledVar','LED aydınlatma'],['pvcVar','PVC şerit perde'],['pressureValveVar','basınç dengeleme ventili'],['panicButtonVar','acil stop butonu'],['sirenVar','acil durum sireni']].map(([k,ad])=>{ const l = o.filter(r=>r[k]); return !l.length ? '' : l.length===o.length ? ad : `${ad} (${l.map(r=>r.name).join(', ')})`; }).filter(Boolean);
-  return x.length ? 'Oda fiyatına dahil: '+x.join(', ') : '';
+function tbDahilL(o){
+  return [['ledVar','LED aydınlatma'],['pvcVar','PVC şerit perde'],['pressureValveVar','basınç dengeleme ventili'],['panicButtonVar','acil stop butonu'],['sirenVar','acil durum sireni']].map(([k,ad])=>{ const l = o.filter(r=>r[k]); return !l.length ? '' : l.length===o.length ? ad : `${ad} (${l.map(r=>r.name).join(', ')})`; }).filter(Boolean);
 }
-// Şart yazıları hastane teklifinden; montaj ve zemin seçimine göre değişir. Önizlemede üstüne yazılırsa teklifte öyle kalır.
+// Şart yazıları patronun tekliflerinden; montaj, zemin ve ek satırlara göre değişir. Önizlemede üstüne yazılırsa teklifte öyle kalır.
 function tbSart(k, v, oto){
   const e = !oto && (TK.tabloSart||{})[k]; if (e) return e.y;
-  const o = v.odalar, m = o.filter(r=>r.montajVar), hep = m.length===o.length, z = o.filter(r=>r.zeminVar).length;
+  const o = v.odalar, m = o.filter(r=>r.montajVar), hep = m.length===o.length, zl = o.filter(r=>r.zeminVar), z = zl.length, ac = tbDahilL(o), nak = tbVarMi(v,['nakliye']), vinc = tbVarMi(v,['vinç','forklift','manlift']), bas = s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+  const kim = (l,hepsi)=>l.length===hepsi.length ? '' : ` (${l.join(', ')})`, sogHaric = v.sogutma && !v.sogMon.length, merkTes = v.merkeziMon && v.sogMon.length;
+  const L = l=>l.filter(Boolean).join('\n');
   if (k==='odeme') return '%50 sipariş ile birlikte, %50 teslimattan bir hafta önce';
-  if (k==='kapsam') return [hep ? 'Teklifte yazılı tüm ürünlerin tedariki, üretimi, montajı ve çalışır vaziyette teslim edilmesi' : 'Teklifte yazılı tüm ürünlerin tedariki ve üretimi', !hep && m.length ? `Montajı dahil olan odalar: ${m.map(r=>r.name).join(', ')}` : '',
+  if (k==='gecerli') return `15 gün (${tbTarih(15)} tarihine kadar)`;
+  if (k==='dahil') return L([m.length ? 'Panel ve kapı montajı'+kim(m.map(r=>r.name), o) : '', v.sogMon.length ? 'Soğutma montajı ve devreye alma'+kim(v.sogMon, v.sogOda) : '', v.tes ? `${fmtNum(v.tes,0)} metre tesisat` : '', v.sogMon.length ? 'Freon gaz' : '', z ? 'Zemin paneli'+kim(zl.map(r=>r.name), o) : '', ...ac.map(bas), ...v.elle.map(e=>e.ad)]);
+  if (k==='haric') return L([hep ? '' : m.length ? 'Diğer odaların montajı' : 'Montaj ve devreye alma', sogHaric ? (m.length ? 'Soğutma montajı, tesisat ve freon gaz' : 'Tesisat ve freon gaz') : '', merkTes ? 'Merkezi sistemin tesisatı' : '', z ? '' : 'Zemin paneli', nak ? '' : 'Nakliye', vinc ? '' : 'Vinç ve forklift', 'Elektrik beslemesi', 'İnşaat ve zemin betonu']);
+  if (k==='genel') return L(['Yetersiz elektrik beslemesi ve yanlış kullanımdan doğan arızalar garanti dışındadır.', hep ? 'Montajı Şenol Soğutma tarafından yapılmayan ürünler garanti kapsamına girmez.' : '', 'Yalnız Şenol marka ürünlerin servisi Şenol Soğutma\'ya aittir.',
+    v.yurtIci ? 'Ürünler streç ile sarılı, açık paket gönderilir. Kapalı sandık istenirse ayrıca fiyatlandırılır.' : '', v.yurtIci ? 'Döviz fiyatlar, teslim tarihindeki TCMB efektif satış kuru üzerinden TL\'ye çevrilerek fatura edilir.' : '']);
+  if (k==='kapsam') return L([hep ? 'Teklifte yazılı tüm ürünlerin tedariki, üretimi, montajı ve çalışır vaziyette teslim edilmesi' : 'Teklifte yazılı tüm ürünlerin tedariki ve üretimi', !hep && m.length ? `Montajı dahil olan odalar: ${m.map(r=>r.name).join(', ')}` : '',
     `Ürünlerin ${m.length?'montaj ve ':''}üretim hatalarına karşı 2 yıl garantisi (kullanım hataları, yetkisiz müdahale ve doğal afetler hariç)`, 'Tüm ürünler için 10 yıl yedek parça bulundurma garantisi, projeleri (dosya ve dijital ortamda) ve kullanım eğitimi',
-    v.tes ? `Teklife ${fmtNum(v.tes,0)} metre tesisat dahildir. Aşılırsa fazla her metre ${TB_ASIM} € olarak hesaplanır.` : '', tbDahil(o), z===o.length ? 'Soğuk odalar zeminli olarak hesaplanmıştır.' : z ? `Zemin paneli olmayan odalar: ${o.filter(r=>!r.zeminVar).map(r=>r.name).join(', ')}` : ''].filter(Boolean).join('\n');
-  return [hep ? '' : m.length ? 'Diğer odaların montajı ve devreye alınması' : `Montaj${v.sogutma?', tesisat, freon gaz':''} ve devreye alma`, 'Nakliye', z ? '' : 'Zemin paneli', 'Elektrik beslemesi ve gerekli olabilecek demir konstrüksiyon işleri', 'İnşai tip zemin izolasyonu', 'Soğuk odaların dışında kalan drenaj hatları ve ana gidere bağlanması',
-    'Zemin betonu ve tüm inşaat işleri (kırma, dökme, enkaz kaldırma ve karot ile delme)', 'Demir konstrüksiyon ve platform işleri', 'Vinç, manlift ve forklift kiralama bedeli'].filter(Boolean).join('\n');
+    v.tes ? `Teklife ${fmtNum(v.tes,0)} metre tesisat dahildir. Aşılırsa fazla her metre ${TB_ASIM} € olarak hesaplanır.` : '', ac.length ? 'Oda fiyatına dahil: '+ac.join(', ') : '', v.elle.length ? 'Ayrıca dahil: '+v.elle.map(e=>e.ad).join(', ') : '', z===o.length ? 'Soğuk odalar zeminli olarak hesaplanmıştır.' : z ? `Zemin paneli olmayan odalar: ${o.filter(r=>!r.zeminVar).map(r=>r.name).join(', ')}` : '']);
+  return L([hep ? '' : m.length ? 'Diğer odaların montajı ve devreye alınması' : `Montaj${v.sogutma?', tesisat, freon gaz':''} ve devreye alma`, m.length && sogHaric ? 'Soğutma montajı, tesisat ve freon gaz' : '', merkTes ? 'Merkezi sistemin tesisatı (metresi proje planından çıkarılır)' : '', nak ? '' : 'Nakliye', z ? '' : 'Zemin paneli', 'Elektrik beslemesi ve gerekli olabilecek demir konstrüksiyon işleri', 'İnşai tip zemin izolasyonu', 'Soğuk odaların dışında kalan drenaj hatları ve ana gidere bağlanması',
+    'Zemin betonu ve tüm inşaat işleri (kırma, dökme, enkaz kaldırma ve karot ile delme)', 'Demir konstrüksiyon ve platform işleri', vinc ? '' : 'Vinç, manlift ve forklift kiralama bedeli']);
 }
-function tbTarih(){ return new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function tbTarih(gun){ const d = new Date(); if (gun) d.setDate(d.getDate()+gun); return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+// Teklifi hazırlayan: bir kere yazılır, bu cihazda sonraki tekliflere de gelir
+const TB_SATICI = 'teklif:satici', TB_YAZI = ['musteri','proje','ilgili','iletisim','teslim','fAdres','fDaire','fNo'];
+function tbDeger(k, v){
+  if (TB_YAZI.includes(k)) return TK[k]||'';
+  if (k==='saticiAd' || k==='saticiTel'){ if (TK[k]!=null) return TK[k]; let h = {}; try{ h = JSON.parse(localStorage.getItem(TB_SATICI))||{}; }catch(e){} if (h[k]) return h[k]; const w = document.getElementById('whoName'), ad = w ? w.textContent.trim() : ''; return k==='saticiAd' && !ad.includes('@') ? ad : ''; }
+  return tbSart(k, v);
+}
+const TB_KUTU = {musteri:['Müşteri',[['musteri','Firma'],['ilgili','Yetkili'],['iletisim','Telefon / e-posta'],['teslim','Teslim adresi']]], hazir:['Teklifi hazırlayan',[['saticiAd','İlgili kişi'],['saticiTel','Telefon / e-posta'],['gecerli','Geçerlilik'],['odeme','Ödeme şekli']]], fatura:['Fatura bilgileri',[['fAdres','Fatura adresi'],['fDaire','Vergi dairesi'],['fNo','Vergi / T.C. no']]], onay:['Müşteri onayı',[['','Onaylayan yetkili'],['','Tarih'],['','Kaşe, imza']]]};
+const TB_LISTE = [['kapsam','Fiyat teklifinin kapsamı'],['disi','Kapsam dışında kalan işler'],['genel','Genel şartlar']];
 function tbHtml(v, yaz){ // yaz: önizlemede yazılar değiştirilebilir
-  const {S,R,ek} = v, n = S.length, br = x=>escHtml(x).replace(/\n/g,'<br>'), p2 = x=>x===''?'':tbSay(x), logo = document.querySelector('.brand-logo').src, hc = (k,x)=>TB_PARA.has(k) ? p2(x) : typeof x==='number' ? fmtNum(x, x%1?2:0).replace(/(,\d)0$/,'$1') : br(x);
-  const iG = S.findIndex(x=>x.k==='grup'), madde = x=>x.split('\n').filter(y=>y.trim()).map(y=>`<li>${escHtml(y)}</li>`).join(''), dz = k=>yaz ? ` contenteditable="true" spellcheck="false" data-tb="${k}"` : '', bilgi = [['musteri','Firma'],['ilgili','Yetkili'],['iletisim','İletişim']].filter(([k])=>yaz || k==='musteri' || TK[k]);
-  return `<div class="svf toc"><div class="svf-ust"><img src="${logo}" alt=""><div class="toc-b"><b>SOĞUK ODA FİYAT TEKLİFİ</b>${yaz||TK.proje?`<p${dz('proje')} data-bos="Proje adı">${escHtml(TK.proje||'')}</p>`:''}</div><div class="toc-m">${bilgi.map(([k,a])=>`<p><i>${a}</i><span${dz(k)} data-bos="${a} yazın">${escHtml(TK[k]||'')}</span></p>`).join('')}<p><i>Tarih</i><span>${tbTarih()}</span></p></div></div>
-    <table class="toc-t"><colgroup>${S.map(s=>`<col style="width:${(s.px*100/S.reduce((t,x)=>t+x.px,0)).toFixed(2)}%">`).join('')}</colgroup><thead><tr>${S.map(s=>`<th>${br(s.ad)}</th>`).join('')}</tr></thead><tbody>
-    ${R.map(r=>`<tr>${S.map(s=>`<td class="${s.k==='ad'?'m':TB_PARA.has(s.k)?'p':''}${s.k==='olcu'?'o':''}${s.k==='top'?' k':''}">${hc(s.k, r[s.k])}</td>`).join('')}</tr>`).join('')}
-    ${ek.map(e=>`<tr><td class="m" colspan="${iG}">${escHtml(e.ad)}</td><td>${e.adet}</td><td class="p">${p2(e.fiyat)}</td><td class="p">${p2(e.grupT)}</td>${v.kur?`<td class="p">${p2(e.kur)}</td>`:''}<td class="p k">${p2(e.top)}</td></tr>`).join('')}
-    <tr class="t"><td colspan="${n-2}">TOPLAM</td><td class="p" colspan="2">${tbPara(v.ara)}</td></tr>${v.oran?`<tr class="t"><td colspan="${n-2}">KDV %${fmtNum(v.oran,0)}</td><td class="p" colspan="2">${tbPara(v.kdv)}</td></tr>`:''}<tr class="t g"><td colspan="${n-2}">GENEL TOPLAM${v.oran?'':' (KDV YOK, İHRACAT)'}</td><td class="p" colspan="2">${tbPara(v.genel)}</td></tr></tbody></table>
-    ${yaz||tbSart('odeme',v)?`<div class="toc-s"><p><b>Ödeme şekli:</b> <span${dz('odeme')} data-bos="Ödeme şeklini yazın">${escHtml(tbSart('odeme',v))}</span></p></div>`:''}${tgHtml(v)}${[['kapsam','Fiyat teklifinin kapsamı'],['disi','Kapsam dışında kalan işler']].map(([k,a])=>yaz||tbSart(k,v)?`<div class="toc-s"><p class="b">${a}</p><ul${dz(k)}>${madde(tbSart(k,v))}</ul></div>`:'').join('')}</div>`;
+  const {S,R,ek,B} = v, n = S.length, logo = document.querySelector('.brand-logo').src, p2 = x=>x===''?'':tbSay(x), iO = S.findIndex(x=>x.k==='oda');
+  const iki = x=>{ const [a,...b] = String(x).split('\n'); return escHtml(a)+(b.length?`<small>${b.map(escHtml).join('<br>')}</small>`:''); }, madde = x=>x.split('\n').filter(y=>y.trim()).map(y=>`<li>${escHtml(y)}</li>`).join(''), dz = k=>yaz && k ? ` contenteditable="true" spellcheck="false" data-tb="${k}"` : '';
+  const kutu = (ad, bosta)=>{ const [b,l] = TB_KUTU[ad]; return `<div class="toc-k ${ad}"><b>${b}</b>${l.map(([k,a])=>{ const x = k ? tbDeger(k,v) : ''; return yaz || x || bosta ? `<p><i>${a}</i><span${dz(k)} data-bos="${a} yazın">${escHtml(x)}</span></p>` : ''; }).join('')}</div>`; };
+  const g = tgHtml(v), sart = TB_LISTE.filter(([k])=>yaz || tbSart(k,v)), liste = (k,c)=>yaz || tbSart(k,v) ? `<ul class="${c}"${dz(k)}>${madde(tbSart(k,v))}</ul>` : '';
+  return `<div class="svf toc"><div class="toc-ust"><img src="${logo}" alt=""><div class="toc-b"><b>SOĞUK ODA FİYAT TEKLİFİ</b>${yaz||TK.proje?`<p${dz('proje')} data-bos="Proje adı">${escHtml(TK.proje||'')}</p>`:''}</div><div class="toc-m">${tbTarih()}<br><span class="toc-no"></span></div></div>
+    <div class="toc-bl toc-iki">${kutu('musteri')}${kutu('hazir')}</div>
+    <div class="toc-bl"><table class="toc-t"><colgroup>${S.map(s=>`<col style="width:${(s.px*100/S.reduce((t,x)=>t+x.px,0)).toFixed(2)}%">`).join('')}</colgroup><thead><tr>${S.map(s=>`<th${TB_PARA.has(s.k)||s.k==='guc'?' class="p"':''}>${escHtml(s.ad).replace(/\n/g,'<br>')}</th>`).join('')}</tr></thead><tbody>
+    ${R.map(r=>`<tr>${S.map(s=>`<td class="${s.k==='ad'?'k':''}${TB_PARA.has(s.k)||s.k==='guc'?'p':''}${s.k==='top'?' k':''}">${TB_PARA.has(s.k) ? p2(r[s.k]) : iki(r[s.k])}</td>`).join('')}</tr>`).join('')}
+    ${ek.map(e=>`<tr><td class="k" colspan="${iO+1}">${escHtml(e.ad)}</td><td class="p">${p2(e.grupT)}</td>${v.kur?`<td class="p">${p2(e.kur)}</td>`:''}<td class="p k">${p2(e.top)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="toc-bl toc-iki"><div class="toc-k toc-ne"><b>Fiyata ne dahil?</b><div>${liste('dahil','var')}${liste('haric','yok')}</div></div>
+    <table class="toc-oz"><tbody>${B.map(b=>`<tr><td>${b.no}. ${b.ad}</td><td class="p">${tbPara(b.t)}</td></tr>`).join('')}<tr class="a"><td>TOPLAM</td><td class="p">${tbPara(v.ara)}</td></tr>${v.oran?`<tr><td>KDV %${fmtNum(v.oran,0)}</td><td class="p">${tbPara(v.kdv)}</td></tr>`:''}<tr class="g"><td>GENEL TOPLAM${v.oran?'':' (KDV YOK, İHRACAT)'}</td><td class="p">${tbPara(v.genel)}</td></tr></tbody></table></div>
+    <div class="toc-bl yeni"><table class="toc-d"><colgroup><col><col style="width:9%"><col style="width:7%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th>FİYAT DÖKÜMÜ</th><th class="p">MİKTAR</th><th>BİRİM</th><th class="p">BİRİM FİYAT (€)</th><th class="p">TUTAR (€)</th></tr></thead><tbody>
+    ${B.map(b=>`<tr class="b"><td colspan="4">${b.no}. ${b.ad}</td><td class="p">${tbPara(b.t)}</td></tr>${b.l.map(x=>`<tr><td>${escHtml(x.ad)}${x.not?` <i>${escHtml(x.not)}</i>`:''}</td><td class="p">${x.br==='m²'?tbSay(x.mik):fmtNum(x.mik,2)}</td><td>${escHtml(x.br)}</td><td class="p">${x.tut?tbSay(x.birim):''}</td><td class="p k">${x.tut?tbSay(x.tut):''}</td></tr>`).join('')}`).join('')}<tr class="g"><td colspan="4">TOPLAM${v.oran?' (KDV HARİÇ)':''}</td><td class="p">${tbPara(v.ara)}</td></tr></tbody></table></div>
+    ${g}${sart.length?`<div class="toc-bl toc-uc${g?'':' yeni'}">${sart.map(([k,a])=>`<div><p class="b">${a}</p><ul${dz(k)}>${madde(tbSart(k,v))}</ul></div>`).join('')}</div>`:''}
+    <div class="toc-bl toc-iki">${kutu('fatura',1)}${kutu('onay',1)}</div></div>`;
 }
-// Uzun tablo sayfalara bölünür, her sayfada başlık satırı tekrar eder; toplamlar birlikte kalır (yükseklik: A4 yatay)
+// PDF sayfaları: her sayfada başlık ve sayfa numarası, uzun tablo satır satır bölünür (başlığı tekrar eder), diğer bloklar bölünmez. Yükseklik: A4 yatay
 function tbSayfala(kok){
-  const t = kok.querySelector('.toc-t'), H = 1034*194/281, bas = t.tHead, sat = [...t.tBodies[0].rows], boy = sat.map(r=>r.getBoundingClientRect().height), hb = bas.getBoundingClientRect().height, iT = sat.findIndex(r=>r.classList.contains('t')), topB = boy.slice(iT).reduce((a,b)=>a+b,0);
-  let son = t, y = t.getBoundingClientRect().top-kok.getBoundingClientRect().top+hb;
-  sat.forEach((r,i)=>{ const gerek = i===iT ? topB : boy[i]; if (i<=iT && y+gerek>H-6 && son.tBodies[0].rows.length){ const y2 = t.cloneNode(false); y2.append(t.querySelector('colgroup').cloneNode(true), bas.cloneNode(true), document.createElement('tbody')); y2.classList.add('bol'); son.after(y2); if (son===t) sat.slice(i).forEach(x=>x.remove()); son = y2; y = hb; } if (son!==t) son.tBodies[0].append(r); y += boy[i]; });
+  kok.classList.add('pdf'); const H = 726, ust = kok.querySelector('.toc-ust'), ub = ust.offsetHeight, dk = kok.querySelector('.toc-d'); // A4 yatay, 8 mm boşlukla 733 px
+  if (dk) for (const sk of [3,2.4,1.9,1.4,3]){ dk.style.setProperty('--sk', sk+'px'); if (dk.parentElement.offsetHeight+ub<=H) break; } // az farkla taşan döküm, satır arası daralarak tek sayfada kalır
+  const bl = [...kok.querySelectorAll('.toc-bl')], boy = bl.map(b=>{ const t = b.querySelector('.toc-t, .toc-d'); return {h:b.offsetHeight, t, hb:t?t.tHead.offsetHeight+(b.offsetHeight-t.offsetHeight):0, s:t?[...t.tBodies[0].rows].map(r=>r.offsetHeight):[]}; });
+  let p = null, y = 0; const sf = [], yeni = ()=>{ p = document.createElement('div'); p.className = 'svf toc pdf toc-sf'; p.append(ust.cloneNode(true)); sf.push(p); y = ub; };
+  bl.forEach((b,i)=>{ const {h,t,hb,s} = boy[i]; if (!p || b.classList.contains('yeni')) yeni();
+    if (y+h<=H){ p.append(b); y += h; return; }
+    if (!t){ const o = p.lastElementChild, oh = i ? boy[i-1].h : 0, birlikte = i===bl.length-1 && o.classList.contains('toc-uc') && p.children.length>2 && ub+oh+h<=H; if (y>ub) yeni(); if (birlikte){ p.append(o); y += oh; } p.append(b); y += h; return; } // onay kutusu sayfada tek başına kalmasın, şartlarla birlikte geçer
+    const sat = [...t.tBodies[0].rows]; let td = null; // bölüm başlığı altındaki ilk satırla, toplam üstündeki satırla kalır
+    sat.forEach((r,j)=>{ const gerek = r.classList.contains('b') ? s[j]+(s[j+1]||0) : s[j]+(sat[j+1] && sat[j+1].classList.contains('g') ? s[j+1] : 0);
+      if (!td || y+gerek>H){ if (y+gerek+(td?0:hb)>H && y>ub) yeni(); const k = b.cloneNode(false), t2 = t.cloneNode(false); k.classList.remove('yeni'); td = document.createElement('tbody'); t2.append(t.querySelector('colgroup').cloneNode(true), t.tHead.cloneNode(true), td); k.append(t2); p.append(k); y += hb; }
+      td.append(r); y += s[j]; }); });
+  kok.replaceChildren(...sf); sf.forEach((x,i)=>{ x.querySelector('.toc-no').textContent = `Sayfa ${i+1} / ${sf.length}`; });
 }
 function tbDosyaAd(uz){ return [TK.musteri||TK.proje, 'Soğuk oda teklifi', tbTarih()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+uz; }
-let TB_V = null;
+let TB_V = null, TB_EK_T = null;
 async function tbAc(){
   const v = TB_V = tbVeri(); if (!v || !v.R.length){ showToast('Önce oda ölçülerini yazın.', true); return; }
   if (v.R.length>4){ showToast('Tablo ve çizimler hazırlanıyor…'); await new Promise(y=>setTimeout(y,40)); }
   v.gorsel = await tbGorsel(); if (TB_V!==v) return;
-  const elle = Object.entries(TK.tabloSart||{}), eski = elle.some(([k,e])=>e.o!==tbSart(k,v,true));
   tkPrevAc(tbHtml(v, true), {
-    pdf:()=>{ tbYaziAl(); pdfCikar(tbHtml(v), tbDosyaAd('.pdf'), 'landscape', tbSayfala); },
-    xls:async ()=>{ tbYaziAl(); try{ const ad = tbDosyaAd('.xlsx'); tkPdfIndir(await tbXlsx(v), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } },
-    not:([...v.eksik,...v.gorsel.not].length?`<p class="kr">${[...v.eksik,...v.gorsel.not].map(escHtml).join('<br>')}</p>`:'')+(eski?'<p class="kr">Şart yazılarını elle değiştirmiştin, sonra odalar değişti. Yazıları kontrol et.</p>':'')+`<p>Firma, proje ve şart yazılarının üstüne tıklayıp değiştirebilirsin.${elle.length?' <button type="button" class="lnk" data-tb-hazir>Hazır yazılara dön</button>':''}</p>`});
+    pdf:()=>{ tbYaziAl(); tbYenile(); pdfCikar(tbHtml(TB_V), tbDosyaAd('.pdf'), 'landscape', tbSayfala); },
+    xls:async ()=>{ tbYaziAl(); tbYenile(); try{ const ad = tbDosyaAd('.xlsx'); tkPdfIndir(await tbXlsx(TB_V), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } },
+    not:'<div id="tbUyari"></div><div id="tbEk"></div>'});
+  tbUyariCiz(); tbEkCiz();
 }
+function tbYenile(){ clearTimeout(TB_EK_T); TB_EK_T = null; const g = TB_V.gorsel; TB_V = tbVeri(); TB_V.gorsel = g; document.getElementById('tkPaper').innerHTML = tbHtml(TB_V, true); tbUyariCiz(); }
+function tbUyariCiz(){
+  const u = document.getElementById('tbUyari'); if (!u || !TB_V) return; const v = TB_V, s = TK.tabloSart||{}, elle = Object.keys(s), eski = elle.some(k=>k!=='gecerli' && s[k].o!==tbSart(k,v,true)), var1 = l=>l.some(k=>s[k]);
+  const h = ([...v.eksik,...v.gorsel.not].length?`<p class="kr">${[...v.eksik,...v.gorsel.not].map(escHtml).join('<br>')}</p>`:'')+(eski?'<p class="kr">Şart yazılarını elle değiştirmiştin, sonra odalar ya da ek satırlar değişti. Yazıları kontrol et.</p>':'')+(var1(['kapsam','disi'])!==var1(['dahil','haric'])?'<p class="kr">Kapsamı elle değiştirdin. Baştaki “Fiyata ne dahil?” listesi ile sondaki kapsam aynı şeyi söylüyor mu, kontrol et.</p>':'')
+    +`<p>Firma, proje ve şart yazılarının üstüne tıklayıp değiştirebilirsin.${elle.length?' <button type="button" class="lnk" data-tb-hazir>Hazır yazılara dön</button>':''}</p>`;
+  if (u.dataset.h!==h){ u.dataset.h = h; u.innerHTML = h; }
+}
+function tbEkCiz(odak){
+  const k = document.getElementById('tbEk'), l = TK.tabloEk||[]; if (!k) return;
+  k.innerHTML = `${l.map((e,i)=>`<div class="tb-ek-s" data-i="${i}"><input type="text" data-tbe="ad" value="${escHtml(e.ad||'')}" placeholder="Ne ekleniyor?" aria-label="Ek satırın adı"><input type="number" data-tbe="mik" inputmode="decimal" min="0" step="any" value="${e.mik??1}" aria-label="Miktar"><select data-tbe="br" aria-label="Birim">${['adet','metre','m²','sefer','takım'].map(b=>`<option${b===(e.br||'adet')?' selected':''}>${b}</option>`).join('')}</select><input type="number" data-tbe="fiyat" inputmode="decimal" min="0" step="any" value="${e.fiyat??''}" placeholder="Birim fiyat €" aria-label="Birim fiyat, euro"><output></output><button type="button" data-tbe-sil aria-label="Satırı sil" title="Satırı sil">✕</button></div>`).join('')}<div class="tb-ek-b"><button type="button" class="o3-b" data-tbe-ekle="Nakliye">+ Nakliye</button><button type="button" class="o3-b" data-tbe-ekle="">+ Başka satır</button>${l.length?'':'<span>Hesapta olmayan işi fiyatıyla teklife ekler.</span>'}</div>`;
+  tbEkTutar(); if (odak) k.querySelector(`[data-i="${odak[0]}"] [data-tbe="${odak[1]}"]`).focus();
+}
+function tbEkTutar(){ document.querySelectorAll('#tbEk [data-i]').forEach(s=>{ const e = TK.tabloEk[+s.dataset.i], tam = String(e.ad||'').trim() && e.mik>0 && e.fiyat>0; const o = s.querySelector('output'); o.textContent = tam ? tbPara(tkRound(e.mik*e.fiyat)) : 'Teklife girmedi'; o.classList.toggle('eks', !tam); o.title = tam ? '' : 'Adı, miktarı ve fiyatı yazılınca teklife girer'; }); }
+document.getElementById('tkPrevNot').addEventListener('input', e=>{ const s = e.target.closest('[data-i]'), f = e.target.dataset.tbe; if (!s || !f) return; const x = TK.tabloEk[+s.dataset.i], d = e.target.value; x[f] = f==='ad' || f==='br' ? d : d==='' ? '' : +d; tkSave(); tbEkTutar(); clearTimeout(TB_EK_T); TB_EK_T = setTimeout(()=>{ if (TK_PREV_TABLO && !document.getElementById('tkPrev').hidden) tbYenile(); }, 250); });
+document.getElementById('tkPrevNot').addEventListener('click', e=>{ const b = e.target.closest('[data-tbe-ekle],[data-tbe-sil]'); if (!b) return; const l = TK.tabloEk = TK.tabloEk||[];
+  if ('tbeSil' in b.dataset){ l.splice(+b.closest('[data-i]').dataset.i, 1); tbEkCiz(); } else { const ad = b.dataset.tbeEkle; l.push({ad, mik:1, br:'adet', fiyat:''}); tbEkCiz([l.length-1, ad?'fiyat':'ad']); }
+  tkSave(); tbYenile(); });
 function tbOku(e){ return e.innerText.replace(/\u00a0/g,' ').split('\n').map(y=>y.trim()).filter(Boolean).join(e.tagName==='UL'?'\n':' '); }
 function tbYaziAl(el){ // önizlemede değişen yazılar teklife yazılır (o: o anki hazır yazı, sonradan değişirse uyarılır)
   (el ? [el] : [...document.querySelectorAll('#tkPaper [data-tb]')]).forEach(e=>{ const k = e.dataset.tb, x = tbOku(e);
-    if (['musteri','proje','ilgili','iletisim'].includes(k)) TK[k] = x;
-    else if (TB_V && e.dataset.tbIlk!=null && e.dataset.tbIlk!==x){ (TK.tabloSart = TK.tabloSart||{})[k] = {y:x, o:tbSart(k,TB_V,true)}; e.dataset.tbIlk = x; } });
-  tkSave();
+    if (TB_YAZI.includes(k)) TK[k] = x;
+    else if (e.dataset.tbIlk==null || e.dataset.tbIlk===x || !TB_V) return;
+    else if (k==='saticiAd' || k==='saticiTel'){ TK[k] = e.dataset.tbIlk = x; try{ localStorage.setItem(TB_SATICI, JSON.stringify({...(JSON.parse(localStorage.getItem(TB_SATICI))||{}), [k]:x})); }catch(h){} }
+    else { (TK.tabloSart = TK.tabloSart||{})[k] = {y:x, o:tbSart(k,TB_V,true)}; e.dataset.tbIlk = x; } });
+  tkSave(); tbUyariCiz();
 }
 document.getElementById('tkPaper').addEventListener('focusin', e=>{ const t = e.target.closest('[data-tb]'); if (t && t.dataset.tbIlk==null) t.dataset.tbIlk = tbOku(t); });
 document.getElementById('tkPaper').addEventListener('focusout', e=>{ const t = e.target.closest('[data-tb]'); if (t) tbYaziAl(t); });
@@ -5773,7 +5871,7 @@ async function tbGorsel(){
 function tgHtml(v){
   const l = (v.gorsel && v.gorsel.liste)||[]; if (!l.length) return ''; const sat = [];
   l.forEach(g=>{ const s = sat[sat.length-1]; if (!g.genis && s && !s[0].genis && s.length<2) s.push(g); else sat.push([g]); });
-  return sat.map((s,i)=>`<div class="toc-gs">${i?'':'<p class="b">3D görünüm ve ölçülü plan <i>Ölçüler cm, dıştan dışa</i></p>'}${s.map(g=>`<div class="tg${g.genis?'':' yarim'}"><p>${escHtml(g.ad)}</p><div class="tg-r">${g.uc?`<img src="${g.uc}" alt="">`:''}<img src="${g.plan}" alt=""></div></div>`).join('')}</div>`).join('');
+  return sat.map((s,i)=>`<div class="toc-bl toc-gs${i?'':' yeni'}">${i?'':'<p class="b">3D görünüm ve ölçülü plan <i>Ölçüler cm, dıştan dışa</i></p>'}${s.map(g=>`<div class="tg${g.genis?'':' yarim'}"><p>${escHtml(g.ad)}</p><div class="tg-r">${g.uc?`<img src="${g.uc}" alt="">`:''}<img src="${g.plan}" alt=""></div></div>`).join('')}</div>`).join('');
 }
 // 3D: ekrandaki model ve bakış açısı kullanılır (İçi / Dışı seçimi de); üstten bakıştaysa hazır açı
 function o3Resimler(liste){
@@ -5864,24 +5962,31 @@ function tgPlan(rs, W, Y, S){
   return c;
 }
 
+// Excel, PDF ile aynı sırada. Toplamlar formüllü: dökümde miktar ya da birim fiyat değişince özet ve genel toplam da değişir.
 async function tbXlsx(v){
-  const {S:K,R,ek,kur} = v, logo = await svLogoPng(), H = K.map((_,i)=>String.fromCharCode(65+i)), kol = k=>H[K.findIndex(x=>x.k===k)], son = H[H.length-1], sat = [], bir = [], yuk = {};
+  const {S:K,R,ek,B} = v, logo = await svLogoPng(), H = K.map((_,i)=>String.fromCharCode(65+i)), n = K.length, kol = k=>H[K.findIndex(x=>x.k===k)], son = H[n-1], on = H[n-2], sat = [], bir = [], yuk = {};
   const X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const st = {et:1, al:2, bas:3, th:4, orta:5, sol:6, para:7, paraK:8, top:9, topP:10, h:11, md:12};
+  const al = (h,w)=>`<alignment horizontal="${h}" vertical="center"${w?' wrapText="1"':''}/>`, XF = [['bos',0,0,0,0,''],['et',0,1,3,1,al('left')],['al',0,0,0,1,al('left',1)],['bas',0,2,0,0,al('center')],['th',0,3,2,1,al('center',1)],['orta',0,0,0,1,al('center',1)],['sol',0,0,0,1,al('left',1)],['para',164,0,0,1,al('right')],['paraK',164,1,0,1,al('right')],['top',0,4,3,1,al('left')],['topP',164,4,3,1,al('right')],['h',0,5,0,0,al('left')],['md',0,0,0,0,al('left',1)],['bb',0,5,4,1,al('left')],['bbP',164,5,4,1,al('right')],['gen',0,6,2,1,al('left')],['genP',164,6,2,1,al('right')],['m2',4,0,0,1,al('right')],['say',0,0,0,1,al('right')],['solK',0,1,0,1,al('left',1)]], st = Object.fromEntries(XF.map((x,i)=>[x[0],i]));
   const yaz = (r,c,x,s)=>{ (sat[r] = sat[r]||{})[c] = x==null||x==='' ? `<c r="${c}${r}" s="${s}"/>` : typeof x==='number' ? `<c r="${c}${r}" s="${s}"><v>${x}</v></c>` : x.f ? `<c r="${c}${r}" s="${s}"><f>${X(x.f)}</f><v>${x.v}</v></c>` : `<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(x)}</t></is></c>`; };
   const gen = (r,s,x,a,b)=>{ const i0 = H.indexOf(a||'A'), i1 = H.indexOf(b||son); for (let i=i0;i<=i1;i++) yaz(r, H[i], i===i0?x:'', s); if (i1>i0) bir.push(`${H[i0]}${r}:${H[i1]}${r}`); };
-  let r = 5; [['FİRMA ADI',TK.musteri],['YETKİLİ KİŞİ',TK.ilgili],['İLETİŞİM',TK.iletisim],['TARİH',tbTarih()],['PROJE ADI',TK.proje]].forEach(([a,x])=>{ yaz(r,'A',a,st.et); gen(r,st.al,x||'','B','H'); r++; });
-  r++; gen(r,st.bas,'SOĞUK ODA FİYAT TEKLİFİ'); yuk[r] = 30; r++;
-  K.forEach((s,i)=>yaz(r,H[i],s.ad,st.th)); yuk[r] = 62; const rTh = r; r++;
-  const ilk = r, topF = ()=>`${kol('grupT')}${r}${kur?`+${kol('kur')}${r}`:''}`;
-  R.forEach(x=>{ K.forEach((s,i)=>{ let y = x[s.k], sty = s.k==='ad'?st.sol:TB_PARA.has(s.k)?st.para:st.orta;
-      if (s.k==='grupT' && x.birim!=='') y = {f:`${kol('birim')}${r}*${kol('grup')}${r}`, v:x.grupT};
-      if (s.k==='top'){ sty = st.paraK; y = {f:`${kol('adet')}${r}*(${kol('oda')}${r}+${topF()})`, v:x.top}; }
-      yaz(r,H[i],y,sty); }); yuk[r] = Math.max(46, 15*Math.ceil(x.ad.length/32)+8); r++; });
-  ek.forEach(e=>{ const g = kol('grup'); gen(r,st.sol,e.ad,'A',H[H.indexOf(g)-1]); yaz(r,g,e.adet,st.orta); yaz(r,kol('birim'),e.fiyat,st.para); yaz(r,kol('grupT'),{f:`${kol('birim')}${r}*${g}${r}`,v:e.grupT},st.para); if (kur) yaz(r,kol('kur'),e.kur,st.para); yaz(r,son,{f:topF(),v:e.top},st.paraK); yuk[r] = 24; r++; });
-  const bit = r-1, on = H[H.length-2], topS = (a,x)=>{ gen(r,st.top,a,'A',on); yaz(r,son,x,st.topP); yuk[r] = 26; r++; }, rT = r;
-  topS('TOPLAM', {f:`SUM(${son}${ilk}:${son}${bit})`, v:v.ara}); if (v.oran) topS(`KDV %${fmtNum(v.oran,0)}`, {f:`ROUND(${son}${rT}*${v.oran/100},2)`, v:v.kdv}); topS(v.oran?'GENEL TOPLAM':'GENEL TOPLAM (KDV YOK, İHRACAT)', {f:v.oran?`${son}${rT}+${son}${rT+1}`:`${son}${rT}`, v:v.genel});
-  r++; if (tbSart('odeme',v)){ gen(r,st.h,'ÖDEME ŞEKLİ: '+tbSart('odeme',v)); r++; }
+  const en = (a,b)=>K.slice(H.indexOf(a),H.indexOf(b)+1).reduce((t,x)=>t+x.en,0), sigdir = (r,x,a,b,az)=>{ yuk[r] = Math.max(yuk[r]||0, az||19, 15*String(x).split('\n').reduce((t,y)=>t+Math.max(1,Math.ceil(y.length/(en(a,b)*.95))),0)+4); };
+  gen(2,st.bas,'SOĞUK ODA FİYAT TEKLİFİ','B'); yuk[2] = 28;
+  const L1 = 'E', R0 = 'F', R1 = 'G'; let r = 5; // sol yarı A-E, sağ yarı F'den sona
+  [[['FİRMA ADI','musteri'],['TARİH',tbTarih()]],[['YETKİLİ KİŞİ','ilgili'],['TEKLİFİ HAZIRLAYAN','saticiAd']],[['TELEFON / E-POSTA','iletisim'],['TELEFON / E-POSTA','saticiTel']],[['TESLİM ADRESİ','teslim'],['GEÇERLİLİK','gecerli']],[['PROJE ADI','proje'],['ÖDEME ŞEKLİ','odeme']]].forEach(([a,b],i)=>{ const x = tbDeger(a[1],v), y = i ? tbDeger(b[1],v) : b[1]; yaz(r,'A',a[0],st.et); gen(r,st.al,x,'B',L1); sigdir(r,x,'B',L1); yaz(r,R0,b[0],st.et); gen(r,st.al,y,R1); sigdir(r,y,R1,son); r++; });
+  r++; K.forEach((s,i)=>yaz(r,H[i],s.ad,st.th)); yuk[r] = 34; r++;
+  const topF = ()=>`${kol('grupT')}${r}${v.kur?`+${kol('kur')}${r}`:''}`;
+  R.forEach(x=>{ K.forEach((s,i)=>{ yaz(r,H[i], s.k==='top' ? {f:`${kol('oda')}${r}+${topF()}`, v:x.top} : x[s.k], s.k==='ad'?st.solK:s.k==='top'?st.paraK:TB_PARA.has(s.k)?st.para:s.k==='sog'||s.k==='kapi'?st.sol:st.orta); if (!TB_PARA.has(s.k)) sigdir(r,x[s.k],H[i],H[i],34); }); r++; });
+  ek.forEach(e=>{ gen(r,st.solK,e.ad,'A',kol('oda')); yaz(r,kol('grupT'),e.grupT,st.para); if (v.kur) yaz(r,kol('kur'),e.kur,st.para); yaz(r,son,{f:topF(),v:e.top},st.paraK); yuk[r] = 22; r++; });
+  // özet: solda ne dahil, sağda bölüm toplamları (dökümden)
+  const sol = [...tbSart('dahil',v).split('\n').filter(Boolean).map(x=>'✓  '+x), ...tbSart('haric',v).split('\n').filter(Boolean).map(x=>'✕  '+x+' (hariç)')], rS = r+1, rD = rS+Math.max(sol.length+1, B.length+(v.oran?3:2))+1; let q = rD;
+  const D0 = H[n-5]; gen(q,st.th,'FİYAT DÖKÜMÜ','A',D0); ['MİKTAR','BİRİM','BİRİM FİYAT (€)','TUTAR (€)'].forEach((x,i)=>yaz(q,H[n-4+i],x,st.th)); yuk[q] = 24; q++;
+  const bas = B.map(b=>{ const r0 = q; gen(q,st.bb,`${b.no}. ${b.ad}`,'A',on); yaz(q,son,{f:`SUM(${son}${q+1}:${son}${q+b.l.length})`,v:b.t},st.bbP); yuk[q] = 21; q++;
+    b.l.forEach(x=>{ const m = Math.round(x.mik*1e4)/1e4, y = x.ad+(x.not?`  (${x.not})`:''); gen(q,st.sol,y,'A',D0); sigdir(q,y,'A',D0); yaz(q,H[n-4],m,x.br==='m²'?st.m2:st.say); yaz(q,H[n-3],x.br,st.orta); yaz(q,on,x.tut?x.tut/m:'',st.para); yaz(q,son,x.tut?{f:`ROUND(${H[n-4]}${q}*${on}${q},2)`,v:x.tut}:'',st.para); q++; }); return r0; });
+  gen(q,st.gen,`TOPLAM${v.oran?' (KDV HARİÇ)':''}`,'A',on); yaz(q,son,{f:bas.map(x=>son+x).join('+'),v:v.ara},st.genP); yuk[q] = 24; const bitD = q;
+  gen(rS,st.h,'FİYATA NE DAHİL?','A',L1); sol.forEach((x,i)=>{ gen(rS+1+i,st.md,x,'A',L1); sigdir(rS+1+i,x,'A',L1); });
+  let o = rS; const oz = (a,x,s,sp)=>{ gen(o,s,a,R0,on); yaz(o,son,x,sp); yuk[o] = Math.max(yuk[o]||0,21); o++; }; B.forEach((b,i)=>oz(`${b.no}. ${b.ad}`,{f:son+bas[i],v:b.t},st.al,st.para)); const rT = o;
+  oz('TOPLAM',{f:`SUM(${son}${rS}:${son}${rT-1})`,v:v.ara},st.top,st.topP); if (v.oran) oz(`KDV %${fmtNum(v.oran,0)}`,{f:`ROUND(${son}${rT}*${v.oran/100},2)`,v:v.kdv},st.al,st.para); oz(v.oran?'GENEL TOPLAM':'GENEL TOPLAM (KDV YOK, İHRACAT)',{f:v.oran?`${son}${rT}+${son}${rT+1}`:`${son}${rT}`,v:v.genel},st.gen,st.genP); yuk[o-1] = 24;
+  r = bitD+2; const rV = r;
   // çizimler: ayrı odalar satırda ikişer, bitişik odalar tek başına
   const resim = [], px = K.map(s=>Math.floor(s.en*7+5)), topPx = px.reduce((a,b)=>a+b,0), gl = (v.gorsel && v.gorsel.liste)||[], kolon = q=>{ let i = 0; while (i<px.length-1 && q>=px[i]) q -= px[i++]; return [i,q]; }, yari = kolon(topPx/2)[0], bas0 = px.slice(0,yari).reduce((a,b)=>a+b,0), dar = Math.min(bas0, topPx-bas0); // ikinci odanın başladığı kolon; resimler dar yarıya göre küçülür
   if (gl.length){ gen(r,st.h,'3D görünüm ve ölçülü plan (ölçüler cm, dıştan dışa)'); r++; }
@@ -5889,12 +5994,14 @@ async function tbXlsx(v){
     if (s[0].genis) gen(r,st.md,s[0].ad); else { gen(r,st.md,s[0].ad,'A',H[yari-1]); if (s[1]) gen(r,st.md,s[1].ad,H[yari],son); } r++;
     let ust = 0; for (let k=1;k<r;k++) ust += (yuk[k]||18)/.75; // satırın sayfadaki yeri: Mac / iPhone önizlemesi buna bakıyor
     s.forEach((g,j)=>[g.uc,g.plan].filter(Boolean).forEach((u,n)=>{ const sl = (j?bas0:0)+6+n*(gw+8), [col,colOff] = kolon(sl); resim.push({uc:kolon(sl+gw), x:sl, y:ust+18, veri:Uint8Array.from(atob(u.split(',')[1]), c=>c.charCodeAt(0)), uz:u.startsWith('data:image/jpeg')?'jpeg':'png', col, colOff, row:r-1, rowOff:4, w:gw, h:gh}); }));
-    yaz(r,'A','',0); yuk[r] = Math.min(409, (gh+12)*.75); r++; }
-  [['Fiyat Teklifinin Kapsamı','kapsam'],['Kapsam Dışında Kalan İşler','disi']].forEach(([a,k])=>{ if (!tbSart(k,v)) return; gen(r,st.h,a); r++; tbSart(k,v).split('\n').filter(x=>x.trim()).forEach(x=>{ gen(r,st.md,x); yuk[r] = 19*Math.ceil(x.length/190); r++; }); });
-  const sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${K.map((s,i)=>`<col min="${i+1}" max="${i+1}" width="${s.en}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}" ht="${yuk[i]||19}" customHeight="1">${H.map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>`;
-  const f = (sz,b,c)=>`<font>${b?'<b/>':''}<sz val="${sz}"/>${c?`<color rgb="FF${c}"/>`:''}<name val="Calibri"/><family val="2"/></font>`, xf = (n,fo,fi,bo,al)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`, al = (h,w)=>`<alignment horizontal="${h}" vertical="center"${w?' wrapText="1"':''}/>`, fill = c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
-  const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00&quot; €&quot;"/></numFmts><fonts count="5">${f(11)}${f(11,1)}${f(16,1,'134D80')}${f(10,1,'FFFFFF')}${f(12,1)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('134D80')}${fill('EEF3F8')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,0,0,'')}${xf(0,1,3,1,al('left'))}${xf(0,0,0,1,al('left'))}${xf(0,2,0,0,al('center'))}${xf(0,3,2,1,al('center',1))}${xf(0,0,0,1,al('center',1))}${xf(0,0,0,1,al('left',1))}${xf(164,0,0,1,al('right'))}${xf(164,1,0,1,al('right'))}${xf(0,4,3,1,al('right'))}${xf(164,4,3,1,al('right'))}${xf(0,1,0,0,al('left'))}${xf(0,0,0,0,al('left',1))}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  return xlsxPaket('TEKLİF', stil, sayfa, logo, 170, rTh, resim);
+    yaz(r,'A','',st.bos); yuk[r] = Math.min(409, (gh+12)*.75); r++; }
+  TB_LISTE.forEach(([k,a])=>{ if (!tbSart(k,v)) return; gen(r,st.h,a); r++; tbSart(k,v).split('\n').filter(x=>x.trim()).forEach(x=>{ gen(r,st.md,'•  '+x); sigdir(r,x,'A',son); r++; }); r++; });
+  gen(r,st.h,'Fatura bilgileri','A',L1); gen(r,st.h,'Müşteri onayı',R0); r++;
+  TB_KUTU.fatura[1].forEach(([k,a],i)=>{ const x = tbDeger(k,v); yaz(r,'A',a,st.et); gen(r,st.al,x,'B',L1); sigdir(r,x,'B',L1,i===2?40:22); yaz(r,R0,TB_KUTU.onay[1][i][1],st.et); gen(r,st.al,'',R1); r++; });
+  const sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${K.map((s,i)=>`<col min="${i+1}" max="${i+1}" width="${s.en}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}" ht="${yuk[i]||19}" customHeight="1">${H.map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><rowBreaks count="2" manualBreakCount="2"><brk id="${rD-1}" max="16383" man="1"/><brk id="${rV-1}" max="16383" man="1"/></rowBreaks><drawing r:id="rId1"/></worksheet>`;
+  const f = (sz,b,c)=>`<font>${b?'<b/>':''}<sz val="${sz}"/>${c?`<color rgb="FF${c}"/>`:''}<name val="Calibri"/><family val="2"/></font>`, fill = c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00&quot; €&quot;"/></numFmts><fonts count="7">${f(11)}${f(11,1)}${f(18,1,'134D80')}${f(10,1,'FFFFFF')}${f(12,1)}${f(12,1,'134D80')}${f(13,1,'FFFFFF')}</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('134D80')}${fill('EEF3F8')}${fill('DFE9F3')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(k=>`<${k} style="thin"><color rgb="FF9DB4CB"/></${k}>`).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${XF.length}">${XF.map(([,nf,fo,fi,bo,a])=>`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return xlsxPaket('TEKLİF', stil, sayfa, logo, 165, null, resim);
 }
 
 // ====== SAYFALAR: ana sayfa + modüller (#/ , #/soguk-oda , #/projeler , #/yonetici) ======
@@ -6093,7 +6200,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'fabcd21bad6401c8';
+const APP_SURUM = '936ae443f33b25da';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
