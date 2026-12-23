@@ -813,6 +813,10 @@ body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-mu
 .sv-kutu b{font-weight:600}.sv-kutu span{font-weight:400}
 .sv-kutu.tasinir{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.sv-kutu.suruklenen{z-index:3;cursor:grabbing;box-shadow:0 6px 18px rgba(19,42,67,.3)}.sv-kutu.carpisan{background:#fde2e0!important;border-color:#b42318!important}
 #svDuzenle.on{background:var(--accd);color:#fff;border-color:var(--accd)}
+.sv-top:empty{display:none}
+.sv-birak{display:grid;gap:6px;justify-items:center;width:100%;padding:34px 18px;border:2px dashed #b9c8d8;border-radius:14px;background:#f8fafc;color:#4a5b6e;font:14px 'Inter',sans-serif;cursor:pointer;text-align:center}.sv-birak b{font-size:16px;color:#132a43}
+.sv-birak:hover,.sv-birak:focus-visible,.sv-uzerinde .sv-birak{border-color:var(--acc);background:#eef5fb}.sv-uzerinde #svListe{outline:2px dashed var(--acc);outline-offset:6px;border-radius:10px}
+.sv-disi{margin:0 0 12px;font-size:13px;color:#4a5b6e}.sv-disi summary{cursor:pointer}.sv-disi>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eef2f6}.sv-disi>div:first-of-type{margin-top:8px}.sv-disi .lnk{flex:none;font-size:13px}
 .sv-dnot{margin:0;font-size:13px;color:#4a5b6e}
 .svf{font-family:'Inter',Arial,sans-serif;color:#132a43;font-size:12px;width:1034px}
 .svf-ust{display:flex;gap:22px;align-items:center}.svf-ust img{height:52px}.svf-ust b{font-size:15px}.svf-ust p{margin:2px 0 0;font-size:12px;color:#334a62}
@@ -1405,7 +1409,7 @@ body.auth-locked #authOverlay{display:flex}
 <div class="view cat-view" data-view="sevkiyat" hidden>
   <header class="mod-head">
     <button class="back-btn hdr-back" type="button" data-go="home" aria-label="Ana Sayfa">←<span> Ana Sayfa</span></button>
-    <div><h1>Sevkiyat</h1><p>Packing list ve araç yerleşimi · soğuk oda tekliften gelir, dolabı sen eklersin</p></div>
+    <div><h1>Sevkiyat</h1><p id="svNe">Packing list ve araç yerleşimi</p></div>
   </header>
   <section class="cat-sec" id="svBilgi">
     <div class="tk-grid">
@@ -1425,6 +1429,8 @@ body.auth-locked #authOverlay{display:flex}
     <div class="sv-top" id="svToplam"></div>
     <div class="tk-actions">
       <button class="btn-tk" type="button" id="svDolap">+ Dolap ekle</button>
+      <button class="btn-ghost" type="button" id="svPdfSec">Teklif PDF'i yükle</button><input type="file" id="svPdfDosya" accept="application/pdf,.pdf" hidden>
+      <button class="btn-ghost" type="button" id="svGetir">Kayıtlı tekliften getir</button>
       <button class="btn-ghost" type="button" id="svEkle">+ Paket ekle</button>
       <button class="lnk tk-clear" type="button" id="svTemizle" hidden>Listeyi temizle</button><span class="sp"></span>
       <button class="btn-ghost" type="button" id="svKaydetBtn">Kaydet</button>
@@ -4197,7 +4203,10 @@ const TK_KEY = 'teklif:taslak';
 function tkEmpty(){ return {musteri:'', ilgili:'', iletisim:'', proje:'', not:'', kdv:true, satirlar:[]}; }
 function tkLoad(){ try{ const v = JSON.parse(localStorage.getItem(TK_KEY)); if (v && Array.isArray(v.satirlar)) return Object.assign(tkEmpty(), v); }catch(e){} return tkEmpty(); }
 let TK = tkLoad();
-function tkSave(){ try{ localStorage.setItem(TK_KEY, JSON.stringify(TK)); }catch(e){} tkBadge(); dlOzetCiz(); odaToplamAd(); soMusCiz(); odaTaslakYaz(); }
+// Sevkiyat ana sayfadan açılınca kendi listesiyle çalışır (patron 2026-12-23: açık teklifin soğuk odası listeye kendiliğinden geliyordu).
+// SV_TEKLIF doluysa TK o an bağımsız packing list'tir; ekrandaki teklif SV_TEKLIF'te bekler, sayfadan çıkınca geri gelir.
+const SV_TASLAK = 'sevk:taslak'; let SV_TEKLIF = null, SV_LISTE = null;
+function tkSave(){ try{ localStorage.setItem(SV_TEKLIF ? SV_TASLAK : TK_KEY, JSON.stringify(TK)); }catch(e){} if (SV_TEKLIF) return; tkBadge(); dlOzetCiz(); odaToplamAd(); soMusCiz(); odaTaslakYaz(); }
 function tkBadge(){ const n = TK.satirlar.length + (Array.isArray(TK.moduller) ? TK.moduller.length : 0); document.querySelectorAll('[data-tkcount]').forEach(el=>{ el.textContent = n; el.hidden = !n; }); }
 function tkRound(v){ return Math.round((+v||0)*100)/100; }
 // kategori iskontoları (varsayılan; satırda değiştirilebilir). Liste fiyatı olan satırda fiyat = liste × iskonto, elle yazılırsa 'manuel'
@@ -5125,7 +5134,7 @@ function odaPaket(rooms){ const v = id=>document.getElementById(id).value;
 function odaPaketYaz(){ TK.odalar = Object.assign(odaPaket(projectState.rooms.filter(odaTam)), JSON.parse(JSON.stringify({imza:ODA_EKLI.imza, satir:ODA_EKLI.satir, idler:ODA_EKLI.idler}))); }
 // Ekrandaki oda teklife eklenmeden de bu cihazda saklanır (patron 2026-12-23): sayfa yenilenirse ya da telefon sekmeyi kapatırsa kaldığı yerden açılır. Panel fiyatı saklanmaz.
 const ODA_TASLAK = 'oda:taslak'; let ODA_TASLAK_SON = null; // null: açılış bitmedi, henüz yazma
-function odaTaslakHal(){ return projectState.rooms.some(r=>+r.L || +r.D || +r.H) ? JSON.stringify(Object.assign({kayit:TK.kayitId||''}, odaPaket(projectState.rooms))) : ''; }
+function odaTaslakHal(){ return projectState.rooms.some(r=>+r.L || +r.D || +r.H) ? JSON.stringify(Object.assign({kayit:(SV_TEKLIF||TK).kayitId||''}, odaPaket(projectState.rooms))) : ''; }
 function odaTaslakYaz(){
   if (ODA_TASLAK_SON===null) return; const t = odaTaslakHal(); if (t===ODA_TASLAK_SON) return; ODA_TASLAK_SON = t;
   try{ if (t) localStorage.setItem(ODA_TASLAK, t); else localStorage.removeItem(ODA_TASLAK); }catch(e){}
@@ -5453,13 +5462,18 @@ tkBadge();
 
 // ====== SEVKİYAT: packing list ve araç yerleşimi (patron 2026-12-21) ======
 // Ambalaj payı patronun örneklerinden: sandık = Luna (+14/+10/+29) ile Vesta (+25/+8/+25) ortalaması; naylon = eski konteyner çizimlerindeki +5 cm. Ekrandan değiştirilebilir.
-const SV_AMB = {sandik:{ad:'Ahşap sandık', pay:[20,9,27]}, naylon:{ad:'Naylon', pay:[5,5,5]}};
+// Dikey kabin (patron 2026-12-23): 73-76 cm derinlik ambalajlı hâlde araca enine 3 adet sığar, Apella OP 375 yan panelleri üstünde 385x75x200 yüklenir → naylonda yalnız derinliğe 2 cm.
+const SV_AMB = {naylon:{ad:'Naylon', pay:[5,5,5]}, sandik:{ad:'Ahşap sandık', pay:[20,9,27]}, palet:{ad:'Palet', pay:[20,7,27]}};
+const SV_PAYLAR = {dikey:['Naylon, dikey kabin',[0,2,0]], naylon:['Naylon, diğer',SV_AMB.naylon.pay], sandik:['Ahşap sandık',SV_AMB.sandik.pay]};
+const SV_DIKEY_H = 180; // bu yükseklikten uzun dolap dikey kabindir
+// Yan paneller dolaba monteli gider: her yan boya 5 cm. Fiyat listesinde remote boylar yansız (375), fişe tak boylar yan dahil (385) yazılıdır.
+const SV_YAN_CM = 5, SV_YANSIZ_BOY = [95,125,156,187,234,250,281,312,375,390];
 const SV_ARAC = {
   k20:{ad:"20' konteyner", L:590, W:235, H:239, kapi:228},
   k40:{ad:"40' HC konteyner", L:1203, W:235, H:269, kapi:258},
   tir:{ad:'Tır', L:1360, W:245, H:270, kapi:null},
 };
-// Oda panelleri D'Larus örneğindeki gibi yatık istiflenir: sandık 120 cm enli, en çok 210 cm yüksek; ilk sandıkta kapı ve aksesuar için 66 cm yer kalır
+// Soğuk oda kurulu gitmez: paneller palet üzerinde yatık, üst üste gider (patron 2026-12-23). D'Larus örneği: palet 120 cm enli, en çok 210 cm yüksek; ilk palette kapı ve aksesuar için 66 cm yer kalır
 const SV_PANEL = {en:120, enYuksek:210, ilkPay:66};
 const SV_GRUP_OLCU = [100,80,150], SV_GRUP_HP = 5; // D'Larus: soğutma grubu + evaporatör sandığı; 5 HP üstünde ölçü elle yazılır
 const SV_FIRMA = {
@@ -5477,14 +5491,198 @@ function svTeklifSatir(){ // dolap projesi sepete aktarılmamışsa satırlar ko
   if (!tkMods().length) return TK.satirlar;
   const k = TK; TK = JSON.parse(JSON.stringify(k)); try{ return tkPdfVerisi().satirlar; } finally { TK = k; tkSave(); }
 }
-function svSatirlar(){ return svTeklifSatir().filter(l=>l.tip!=='hizmet' && !/bedeli$|^montaj|^nakliye|^tesisat|^freon/i.test(String(l.ad||'').trim()) && String(l.ad||'').trim()); }
+const svUrunMu = l=>l.tip!=='hizmet' && !/bedeli$|^montaj|^nakliye|^tesisat|^freon/i.test(String(l.ad||'').trim()) && !!String(l.ad||'').trim();
+function svSatirlar(){ return SV_TEKLIF ? (svVeri().kaynak||{}).satirlar||[] : svTeklifSatir().filter(svUrunMu); }
 function svImza(){ return JSON.stringify(svSatirlar().map(l=>[l.tip||'', l.ad, +l.miktar||0])); }
+// ---- bağımsız liste ----
+function svAyir(){ // teklif kenara çekilir, liste gelir
+  if (SV_TEKLIF) return; const T = TK;
+  if (!SV_LISTE){ SV_LISTE = tkEmpty(); try{ const v = JSON.parse(localStorage.getItem(SV_TASLAK)); if (v && Array.isArray(v.satirlar)) Object.assign(SV_LISTE, v); }catch(e){} }
+  const eski = !T.satirlar.length && !(T.moduller||[]).length && svEkVar() && !svDolu(SV_LISTE); // eski sürümde dolap listesi teklif taslağında duruyordu: buraya taşınır
+  if (eski){ SV_LISTE = T; TK = tkEmpty(); tkSave(); }
+  SV_TEKLIF = TK; TK = SV_LISTE; tkSave();
+}
+function svBirak(){ if (!SV_TEKLIF) return; tkSave(); SV_LISTE = TK; TK = SV_TEKLIF; SV_TEKLIF = null; tkSave(); }
+const svDolu = t=>!!(t && t.sevk && (t.sevk.paketler||[]).length);
+const svImzaL = t=>JSON.stringify([t.musteri||'', t.sevk ? [t.sevk.paketler, t.sevk.alici, t.sevk.adres, t.sevk.yer] : null]);
+function svTemizMi(t){ return !svDolu(t) || t.kayitImza===svImzaL(t); } // kaydedilmemiş değişiklik yok
+const SV_MOD = 'sevk:mod'; // 'teklif': liste ekrandaki teklife bağlı; boşsa bağımsız
+function svModYaz(m){ try{ localStorage.setItem(SV_MOD, m); }catch(e){} }
+function svGiris(){ let m = ''; try{ m = localStorage.getItem(SV_MOD)||''; }catch(e){} const T = SV_TEKLIF||TK;
+  if (m==='teklif' && (T.satirlar.length || (T.moduller||[]).length)) svBirak(); else svAyir(); }
+function svYeniListe(){ const f = svVeri().firma, d = svVeri().dil; TK = SV_LISTE = tkEmpty(); Object.assign(svVeri(), {firma:f, dil:d}); SV_ACIK = ''; SV_DUZEN = false; tkSave(); }
+async function svDevamSor(){ // ana sayfadan girince kayıtlı bir liste açıksa: devam mı, yeni mi?
+  if (!SV_TEKLIF || !TK.kayitId || document.getElementById('tkSorKutu')) return;
+  if (await tkSor(`"${svVeri().alici||TK.musteri||TK.proje||''}" listesi açık`, 'Yeni liste başlatırsan bu kayıt Teklifler sayfasında durur.'+(svTemizMi(TK)?'':' Kaydetmediğin değişiklikler gider.'), [{v:'yeni',ad:'Yeni liste başlat',ana:true},{v:'devam',ad:'Bu listeye devam et'}], true)==='yeni'){ svYeniListe(); renderSevkiyat(); }
+}
+async function svListeAc(veri, id){ // Teklifler sayfasındaki kayıtlı packing list; ekrandaki teklife dokunmaz
+  svAyir(); const T = TK; svBirak();
+  if (!svTemizMi(T) && !await tkSor('Sevkiyatta kaydedilmemiş bir liste var', `${T.sevk.alici||T.musteri?`"${T.sevk.alici||T.musteri}" listesindeki`:'Listedeki'} değişiklikler kaydedilmedi. Bunu açarsan gider.`, [{v:'e',ad:'Yine de aç',ana:true}])) return;
+  SV_LISTE = Object.assign(tkEmpty(), JSON.parse(JSON.stringify(veri)), {kayitId:id}); SV_LISTE.kayitImza = svImzaL(SV_LISTE);
+  try{ localStorage.setItem(SV_TASLAK, JSON.stringify(SV_LISTE)); }catch(e){} go('sevkiyat', true);
+}
+// "Tekliften getir": seçilen teklifin ürünleri kopyalanır, teklif değişmez
+let svKayitliTeklifler = async ()=>[]; // girişli sürümde auth.js doldurur: [{ad, veri, tarih}]
+function svTeklifKopya(veri){ const k = TK; TK = Object.assign(tkEmpty(), JSON.parse(JSON.stringify(veri))); try{ return svTeklifSatir().filter(svUrunMu).map(l=>({tip:l.tip||'', ad:l.ad, miktar:l.miktar, aciklama:l.aciklama||'', ...(l.odaPk?{odaPk:l.odaPk}:{})})); } finally { TK = k; tkSave(); } }
+function svGetir(ad, veri){ return svKaynakKoy({ad, satirlar:svTeklifKopya(veri)}, veri.musteri); }
+async function svTeklifSec(){
+  if (document.getElementById('svTeklifKutu')) return;
+  const oz = v=>{ const l = svTeklifKopya(v); return l.length ? svKisa(l[0].ad)+(l.length>1?` + ${l.length-1} kalem`:'') : ''; }, L = [];
+  const acik = SV_TEKLIF; if (acik && oz(acik)) L.push({ad:[acik.musteri,acik.proje].filter(Boolean).join(' · ')||'Ekrandaki teklif', alt:'Ekranda açık · '+oz(acik), veri:acik});
+  const d = document.createElement('div'); d.className = 'tk-adet-o'; d.id = 'svTeklifKutu';
+  d.innerHTML = '<div class="tk-adet-k sv-dk" role="dialog" aria-modal="true" aria-label="Tekliften getir"><b>Hangi teklifin ürünleri gelsin?</b><input type="search" id="svTkAra" placeholder="Müşteri ara" autocomplete="off" aria-label="Müşteri ara"><div class="sv-dk-l"><small>Teklifler geliyor…</small></div><button class="btn-ghost" type="button" data-tks-kapat>Vazgeç</button></div>';
+  const duz = x=>String(x||'').toLocaleLowerCase('tr'), ciz = ()=>{ const a = duz(d.querySelector('#svTkAra').value).trim(), l = L.filter(x=>!a || duz(x.ad+' '+x.alt).includes(a)); d.querySelector('.sv-dk-l').innerHTML = l.length ? l.map(x=>`<button type="button" class="sv-dk-u" data-tks="${L.indexOf(x)}">${escHtml(x.ad)}<small>${escHtml(x.alt)}</small></button>`).join('') : `<small>${L.length?'Bu adla teklif yok.':'Ürünü olan teklif yok. Önce Soğuk Oda sayfasında teklif hazırla.'}</small>`; };
+  const kapat = ()=>d.remove(); d.addEventListener('input', ciz); d.addEventListener('keydown', e=>{ if (e.key==='Escape') kapat(); });
+  d.addEventListener('click', e=>{ const b = e.target.closest('[data-tks]'); if (b){ const x = L[+b.dataset.tks]; kapat(); svGetir(x.ad, x.veri); } else if (e.target===d || e.target.closest('[data-tks-kapat]')) kapat(); });
+  document.body.appendChild(d); d.querySelector('#svTkAra').focus();
+  (await svKayitliTeklifler()).forEach(x=>{ if (acik && x.id===acik.kayitId) return; const o = oz(x.veri); if (o) L.push({ad:x.ad, alt:[x.tarih,o].filter(Boolean).join(' · '), veri:x.veri}); }); if (d.isConnected) ciz();
+}
+// ---- Canias teklif PDF'i: yazılar tarayıcıda okunur, dosya hiçbir yere gönderilmez ----
+async function pdfAc(b){ // zlib
+  const r = new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))); return new Uint8Array(await r.arrayBuffer());
+}
+const pdfL1 = b=>{ let s = ''; for (let i=0;i<b.length;i+=32768) s += String.fromCharCode.apply(null, b.subarray(i, i+32768)); return s; };
+function pdfNesne(b){ // dosyadaki nesneler: no → {d: sözlük, bas, son}
+  const s = pdfL1(b), m = new Map(), re = /(\d+)\s+\d+\s+obj\b/g; let x;
+  while ((x = re.exec(s))){
+    const i = re.lastIndex, e = s.indexOf('endobj', i), t = s.indexOf('stream', i);
+    if (t>=0 && (e<0 || t<e)){ const d = s.slice(i, t), bas = t+6+(s[t+6]==='\r'?1:0)+(s[t+6]==='\n'||(s[t+6]==='\r'&&s[t+7]==='\n')?1:0), L = d.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/), son = L ? bas+ +L[1] : s.indexOf('endstream', bas); m.set(+x[1], {d, bas, son}); re.lastIndex = Math.max(son, i); }
+    else { m.set(+x[1], {d:s.slice(i, e<0?undefined:e)}); if (e>0) re.lastIndex = e; }
+  }
+  return m;
+}
+async function pdfYazilar(tampon){ // [{s: sayfa, x, y, f: punto, k: kalın mı, t: yazı}]
+  const b = new Uint8Array(tampon), N = pdfNesne(b), ref = (d,ad)=>{ const m = d.match(new RegExp('/'+ad+'\\s+(\\d+)\\s+\\d+\\s+R')); return m ? N.get(+m[1]) : null; };
+  if (![...N.values()].length || /\/Encrypt\s/.test(pdfL1(b.subarray(Math.max(0,b.length-2048))))) return [];
+  const ic = async o=>{ let v = b.subarray(o.bas, o.son); if (!/FlateDecode/.test(o.d)) return v; try{ return await pdfAc(v); }catch(e){ return pdfAc(b.subarray(o.bas, o.son-(b[o.son-1]===10?1:0)-(b[o.son-2]===13?1:0))); } };
+  for (const o of [...N.values()]) if (o.bas && /\/ObjStm\b/.test(o.d)){ // başka programla yeniden kaydedilmiş PDF: nesneler sıkıştırılmış pakette
+    const ilk = +(o.d.match(/\/First\s+(\d+)/)||[])[1]||0; let c = ''; try{ c = pdfL1(await ic(o)); }catch(e){ continue; }
+    const say = (c.slice(0, ilk).match(/\d+/g)||[]).map(Number); for (let i=0;i+1<say.length;i+=2) if (!N.has(say[i])) N.set(say[i], {d:c.slice(ilk+say[i+1], i+3<say.length ? ilk+say[i+3] : undefined)});
+  }
+  const alt = (d,ad)=>{ const i = d.search(new RegExp('/'+ad+'\\s*<<')); if (i<0){ const r = ref(d,ad); return r ? r.d : ''; } let n = 0; for (let j=d.indexOf('<<',i); j<d.length-1; j++){ if (d[j]==='<'&&d[j+1]==='<'){ n++; j++; } else if (d[j]==='>'&&d[j+1]==='>'){ n--; j++; if (!n) return d.slice(i, j+1); } } return d.slice(i); };
+  const fontlar = new Map(), font = async no=>{ if (fontlar.has(no)) return fontlar.get(no);
+    const o = N.get(no)||{d:''}, F = {kalin:/\/BaseFont\s*\/[^\s\/]*Bold/i.test(o.d), iki:/\/Type0/.test(o.d), m:null}, tu = ref(o.d,'ToUnicode');
+    if (tu){ const c = pdfL1(await ic(tu)), U = h=>{ let t = ''; for (let i=0;i+3<h.length;i+=4) t += String.fromCharCode(parseInt(h.substr(i,4),16)); return t; }; F.m = new Map();
+      for (const k of c.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) for (const z of k[1].matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]+)>/gi)) F.m.set(parseInt(z[1],16), U(z[2]));
+      for (const k of c.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) for (const z of k[1].matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]+)>\s*(?:<([0-9a-f]+)>|\[([^\]]*)\])/gi)){ const a = parseInt(z[1],16), l = Math.min(parseInt(z[2],16), a+65535); if (z[3]){ const u = U(z[3]), son = u.charCodeAt(u.length-1); for (let i=a;i<=l;i++) F.m.set(i, u.slice(0,-1)+String.fromCharCode(son+i-a)); } else [...z[4].matchAll(/<([0-9a-f]+)>/gi)].forEach((q,i)=>F.m.set(a+i, U(q[1]))); } }
+    fontlar.set(no, F); return F; };
+  // sayfa sırası: Catalog → Pages → Kids
+  const sayfa = [], gez = (o,kay,der)=>{ if (!o || der>12) return; const r = alt(o.d,'Resources')||kay; if (/\/Type\s*\/Pages\b/.test(o.d)){ const k = o.d.match(/\/Kids\s*\[([^\]]*)\]/); if (k) for (const z of k[1].matchAll(/(\d+)\s+\d+\s+R/g)) gez(N.get(+z[1]), r, der+1); } else sayfa.push([o,r]); };
+  const kok = [...N.values()].find(o=>/\/Type\s*\/Catalog\b/.test(o.d)); if (kok) gez(ref(kok.d,'Pages'), '', 0);
+  const out = [];
+  for (let sn=0; sn<sayfa.length && sn<60; sn++){
+    const [o,kay] = sayfa[sn], F = {}, fd = alt(kay,'Font'); for (const z of fd.matchAll(/\/([^\s\/<>]+)\s+(\d+)\s+\d+\s+R/g)) F[z[1]] = await font(+z[2]);
+    const cm = o.d.match(/\/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)/); if (!cm) continue; let c = ''; for (const z of cm[1].matchAll(/(\d+)\s+\d+\s+R/g)){ const q = N.get(+z[1]); if (q && q.bas) c += pdfL1(await ic(q))+'\n'; }
+    pdfIcerik(c, F, sn+1, out);
+  }
+  return out;
+}
+function pdfIcerik(c, F, s, out){ // yazı komutları: Tf Td TD Tm T* TL Tj TJ ' " ve q Q cm
+  const n = c.length, st = []; let i = 0, y = [], M = [1,0,0,1,0,0], T = [1,0,0,1,0,0], TL = 0, f = null, fs = 0;
+  const carp = (a,b)=>[a[0]*b[0]+a[1]*b[2], a[0]*b[1]+a[1]*b[3], a[2]*b[0]+a[3]*b[2], a[2]*b[1]+a[3]*b[3], a[4]*b[0]+a[5]*b[2]+b[4], a[4]*b[1]+a[5]*b[3]+b[5]];
+  const coz = r=>{ if (!f) return r; if (f.iki){ let t = ''; for (let j=0;j+1<r.length;j+=2){ const k = r.charCodeAt(j)*256+r.charCodeAt(j+1); t += f.m && f.m.has(k) ? f.m.get(k) : ''; } return t; } return f.m ? [...r].map(k=>f.m.get(k.charCodeAt(0))||k).join('') : r; };
+  const yaz = r=>{ const t = coz(r); if (!t.trim()) return; const p = carp(T, M); out.push({s, x:Math.round(p[4]*10)/10, y:Math.round(p[5]*10)/10, f:Math.round(fs*Math.abs(p[3]||p[0])*10)/10, k:!!(f&&f.kalin), t:t.normalize('NFC')}); };
+  const kay = (a,b)=>{ T = carp([1,0,0,1,a,b], T); };
+  while (i<n){ const h = c[i];
+    if (h==='('){ let d = 1, r = ''; i++; while (i<n && d){ const k = c[i++]; if (k==='\\'){ const e = c[i++], o = {n:'\n',r:'\r',t:'\t',b:'\b',f:'\f'}[e]; if (o) r += o; else if (e>='0'&&e<='7'){ let q = e; while (q.length<3 && c[i]>='0' && c[i]<='7') q += c[i++]; r += String.fromCharCode(parseInt(q,8)&255); } else if (e==='\r'){ if (c[i]==='\n') i++; } else if (e!=='\n') r += e; } else if (k==='('){ d++; r += k; } else if (k===')'){ if (--d) r += k; } else r += k; } y.push({r}); continue; }
+    if (h==='<' && c[i+1]!=='<'){ const e = c.indexOf('>',i); const q = c.slice(i+1,e).replace(/\s/g,''); let r = ''; for (let j=0;j<q.length;j+=2) r += String.fromCharCode(parseInt((q.substr(j,2)+'0').slice(0,2),16)); y.push({r}); i = e+1; continue; }
+    if (h==='['){ y.push('['); i++; continue; }
+    if (h===']'){ const a = y.lastIndexOf('['); y.push({d:y.splice(a).slice(1)}); i++; continue; }
+    if (/[\s<>{}]/.test(h)){ i++; continue; }
+    let j = i+1; while (j<n && !/[\s()<>\[\]{}\/]/.test(c[j])) j++; const w = c.slice(i,j); i = j;
+    if (h==='/'){ y.push(w.slice(1)); continue; } if (/^[+-]?[\d.]+$/.test(w)){ y.push(parseFloat(w)); continue; }
+    const a = y; y = [];
+    if (w==='q') st.push(M); else if (w==='Q') M = st.pop()||M; else if (w==='cm') M = carp(a.slice(-6), M);
+    else if (w==='BT') T = [1,0,0,1,0,0]; else if (w==='Tf'){ f = F[a[0]]||null; fs = a[1]||0; } else if (w==='TL') TL = a[0]; else if (w==='Tm') T = a.slice(-6);
+    else if (w==='Td') kay(a[0],a[1]); else if (w==='TD'){ TL = -a[1]; kay(a[0],a[1]); } else if (w==='T*') kay(0,-TL);
+    else if (w==='Tj') yaz((a[0]||{}).r||''); else if (w==="'"||w==='"'){ kay(0,-TL); yaz((a[a.length-1]||{}).r||''); }
+    else if (w==='TJ') yaz(((a[0]||{}).d||[]).map(q=>typeof q==='object'?q.r:q<-200?(f&&f.iki?'':' '):'').join(''));
+  }
+}
+// Canias teklifi satırları: sol sütunda poz no, yanında kalın ürün adı, altında açıklama, sağda miktar
+function caSatirlar(Y){
+  const sayi = t=>parseFloat(t.replace(/\./g,'').replace(',','.')), out = [], sayfalar = [...new Set(Y.map(p=>p.s))]; let son = null, bolum = 0;
+  for (const s of sayfalar){
+    const l = Y.filter(p=>p.s===s).sort((a,b)=>b.y-a.y || a.x-b.x), mik = p=>p.x>365 && p.x<445 && p.t.trim().match(/^([\d.]+,\d+)\s+(?!EUR|USD|TRY|TL|GBP)(\S{1,6})$/);
+    const top = l.find(p=>p.x>365 && /^(Ara )?(Toplam|Total)/i.test(p.t.trim())), son0 = top ? top.y+6 : -1; // son satırın altı: toplam ve banka bilgileri okunmaz
+    const olay = [...l.filter(mik).map(p=>({p, y:p.y})), ...l.filter(p=>p.k && p.f>=12 && p.f<20 && p.x>45 && p.y>son0).map(p=>({b:p, y:p.y}))].sort((a,b)=>b.y-a.y);
+    const govde = l.filter(p=>p.x>=135 && p.x<200 && p.f<12 && p.y>son0); // ürün adı ve açıklama sütunu
+    const ust = olay.length ? olay[0].y+6 : son0; if (son) son.detay.push(...govde.filter(p=>p.y>ust && !p.k).map(p=>p.t.trim())); // önceki sayfadan sarkan açıklama
+    olay.forEach((o,i)=>{
+      if (o.b){ bolum++; son = null; return; }
+      const alt = i+1<olay.length ? olay[i+1].y+6 : son0, m = mik(o.p), poz = l.find(p=>p.x<45 && Math.abs(p.y-o.y)<5 && /^[A-Z]{1,2}\d{2}[A-Z]?$/.test(p.t.trim()));
+      const g = govde.filter(p=>p.y<=o.y+6 && p.y>alt), ad = [], detay = []; let y0 = null;
+      g.forEach(p=>{ if ((p.k || y0==null) && !detay.length && (y0==null || y0-p.y<14)){ ad.push(p.t.trim()); y0 = p.y; } else detay.push(p.t.trim()); });
+      const pos = poz ? poz.t.trim() : ''; son = {pos, ad:ad.join(' ').replace(/\s+/g,' ').replace(/^[\d.]{6,}\s*\/\s*/,'').trim(), adet:sayi(m[1]), birim:m[2], detay, bolum:pos.replace(/\d.*$/,'')+bolum}; if (son.ad) out.push(son);
+    });
+    if (top) son = null;
+  }
+  const etiket = Y.find(p=>p.s===1 && /^(Müşteri|Customer)$/i.test(p.t.trim())), deger = etiket && Y.filter(p=>p.s===1 && p.x>etiket.x+20 && p.x<300 && Math.abs(p.y-etiket.y)<4).sort((a,b)=>a.x-b.x)[0];
+  return {musteri:deger ? deger.t.trim() : '', satirlar:out};
+}
+// Satırlar ne olarak yüklenir: dolap, yan, panel, oda, soğutma, aksesuar; bedel ve fiyat farkı pakete girmez
+function caUrunler(satirlar){
+  const out = [], disi = [], oda = {}, cm = x=>Math.round(x)/10, sade = x=>String(x).toLocaleLowerCase('tr').replace(/[ışğüöç]/g, c=>'isguoc'['ışğüöç'.indexOf(c)]);
+  satirlar.forEach(r=>{
+    const ad = r.ad.replace(/(\d{2,3}(?:,\d)?\s*[x×]\s*\d{2,3}\s*[x×]\s*\d{2,3})(?![\d,]|\s*(?:cm|mm|[x×]))/i, '$1cm'), a = sade(ad), dt = r.detay.join('\n'), d = sade(dt), n = Math.max(1, Math.round(r.adet)), ekle = (tip, x)=>out.push(Object.assign({tip, ad, miktar:n, aciklama:'', grup:r.bolum}, x||{}));
+    if (/^(M|MT|M2|M²)$/i.test(r.birim) || /\bfarki?\b|difference|bedel|nakliye|montaj|tesisat|freon|giydirme|aydinlatma|dekor|\blight/.test(a)){ disi.push({ad, adet:n}); return; }
+    const mm = ad.match(/(\d+(?:,\d+)?)\s*[x×]\s*(\d+)\s*[x×]\s*(\d+)\s*mm/i), od = ()=>{ if (!oda[r.bolum]){ oda[r.bolum] = {paneller:[], kapilar:[]}; out.push({tip:'oda', ad:'Soğuk oda', miktar:1, aciklama:'', grup:r.bolum, odaPk:oda[r.bolum]}); } return oda[r.bolum]; };
+    const pt = /duvar\s*panel|wall\s*panel/.test(a) && !/\byan\b|side/.test(a) ? ['Duvar Paneli','Wall Panel'] : /tavan\s*panel|ceiling\s*panel/.test(a) ? ['Tavan Paneli','Ceiling Panel'] : /zemin\s*panel|floor\s*panel/.test(a) ? ['Zemin Paneli','Floor Panel'] : null;
+    if (pt && mm){ od().paneller.push({kal:parseFloat(mm[1].replace(',','.')), en:cm(+mm[2]), boy:cm(+mm[3]), adet:n, tr:pt[0], en2:pt[1]}); return; }
+    if (/\bpanel\b|panel duvar|panel tavan|panel zemin/.test(a) && !/\byan\b|side|kontrol/.test(a)){ // "Panel Duvar" satırı: adet ve ölçü açıklamada
+      const L = [...d.matchAll(/(\d+)\s*adet\s*(\d+)\s*[x×]\s*(\d+)\s*cm\s*(\d+)\s*mm/g)], t = /tavan|ceiling/.test(a) ? ['Tavan Paneli','Ceiling Panel'] : /zemin|floor/.test(a) ? ['Zemin Paneli','Floor Panel'] : ['Duvar Paneli','Wall Panel'];
+      if (L.length){ L.forEach(m=>od().paneller.push({kal:+m[4], en:+m[2], boy:+m[3], adet:+m[1]*n, tr:t[0], en2:t[1]})); return; } }
+    if (/kapi\b|\bdoor\b/.test(a) && mm){ const b = `${cm(+mm[2])}x${cm(+mm[3])}cm`; od().kapilar.push({tr:`${ad.replace(/\s*\d+\s*[x×].*$/,'')} ${b}`, en:`Cold Room Door ${b}`, adet:n, olcu:[cm(+mm[2]), cm(+mm[1]), cm(+mm[3])]}); return; }
+    if (/hijyen|oda aksesuar/.test(a)){ if (!out.some(l=>l.tip==='oda')) ekle('aksesuar'); return; } // oda varsa panellerle aynı palette gider
+    if (/evaporator/.test(a) && !/pano|defrost/.test(a)){ const e = (dt+'\n'+ad).match(/SN[A-Z]*-?[A-Z]*\d*-\d{3}/); ekle('sogutma', {ad:'Evaporatör + dijital panel', aciklama:e ? 'Evaporatör: '+e[0] : ''}); return; }
+    if (/sogutma grubu|condensing unit/.test(a)){ const g = dt.match(/\b((?:SG|DG|SGO)\w*-(\d{3})[\w-]*)/); ekle('sogutma', g ? {ad:`Soğutma grubu ${g[1]} ${String(+g[2]/10).replace('.',',')} HP`} : {}); return; }
+    if (/merkezi|central system/.test(a)){ ekle('sogutma'); return; }
+    if (/\byan\b|side\s*(wall|panel)/.test(a) && !svOlcuOku(ad)){ ekle('yan', {miktar:/takim|\bset\b/.test(a) ? n*2 : n}); return; }
+    if (/(soguk|deep\s*freeze|donuk|dondurucu|soklama)\s*(muhafaza\s*)?oda|soguk hava depo|cold\s*room/.test(a)){
+      const L = [...d.matchAll(/^(.*)oda olcu\S*\s*:?\s*(\d+)\s*[x×*]\s*(\d+)\s*[x×*]\s*(\d+)/gm)], tek = L.filter(m=>!/toplam/.test(m[1])), b = ad.match(/(\d+)\s*[x×]\s*(\d+)\s*[x×]\s*(\d+)\s*cm/i), o = tek.length ? tek.map(m=>m.slice(2,5)) : L.length ? [L[0].slice(2,5)] : b ? [b.slice(1,4)] : [];
+      if (o.length){ const kal = (d.match(/(\d+)\s*mm/)||[])[1]||'80', zemin = /zeminli/.test(a) || (!/zeminsiz/.test(a) && /zemin\s*pane/.test(d)), k = d.match(/(?:(\d+)\s*adet\s*)?(\d{2,3})\s*x\s*(\d{3})\d?\s*net/i), neg = /deep|donuk|dondurucu|-18|-2\d/.test(a);
+        o.forEach(q=>ekle('oda', {ad:`${neg?'Dondurucu oda':'Soğuk oda'} ${q.join('x')}cm`, aciklama:[`${kal} mm`, zemin?'zemin paneli':'', k?`${k[1]||1} adet ${k[2]}x${k[3]} net`:''].filter(Boolean).join('\n')})); return; } }
+    if (/selenoid|solenoid|panosu|kontrol paneli|pvc perde|valf|ventil|siren|\bvana/.test(a)){ ekle('aksesuar'); return; }
+    if (svOlcuOku(ad) && svOlcuOku(ad)[1]>=30){ ekle('dolap'); return; }
+    const u = ['genislik','derinlik','yukseklik'].map(k=>(d.match(new RegExp(k+'\\s*:?\\s*(\\d+(?:,\\d+)?)\\s*cm'))||[])[1]); // ölçü açıklamada
+    if (u.every(Boolean)){ ekle('dolap', {ad:`${ad} ${u.join('x')}cm`}); return; }
+    if (/dolab|dolap|tezgah|dondurucu|cooler|cabinet|freezer|reyon/.test(a)){ ekle('dolap'); return; }
+    disi.push({ad, adet:n});
+  });
+  return {satirlar:out, disi};
+}
+// Okunan ya da seçilen teklifin ürünleri listeye konur
+async function svKaynakKoy(K, alici){
+  const S = svVeri(), once = S.kaynak; let ek = false;
+  if (once && S.paketler.some(p=>!svElleMi(p))){ const c = await tkSor('Listede ürün var', `Listede "${once.ad}" ürünleri duruyor. Yeni gelenler ne olsun?`, [{v:'yeni',ad:'Yerine koy',ana:true},{v:'ekle',ad:'Üstüne ekle'}]); if (!c) return false; ek = c==='ekle'; }
+  if (String(alici||'').trim() && (!S.alici || (!ek && once && S.alici===once.alici))) S.alici = String(alici).trim();
+  if (ek){ S.paketler = [...S.paketler, ...svPaketle(K.satirlar)]; S.kaynak = {ad:once.ad+' + '+K.ad, alici:once.alici, satirlar:[...once.satirlar, ...K.satirlar], disi:[...(once.disi||[]), ...(K.disi||[])]}; S.imza = svImza(); delete S.yer; svPaletNo(); }
+  else { S.kaynak = Object.assign({alici:S.alici||''}, K); svUret(); }
+  SV_ACIK = ''; svYenile(); showToast(`"${K.ad}" ürünleri geldi.`); return true;
+}
+async function svPdfYukle(f){
+  if (!f) return; const hata = m=>showToast(m, true);
+  if (!/\.pdf$/i.test(f.name) && f.type!=='application/pdf'){ hata('PDF dosyası seç.'); return; }
+  if (typeof DecompressionStream==='undefined'){ hata('Bu tarayıcı PDF okuyamıyor, güncel Chrome ya da Safari ile aç.'); return; }
+  let c = null; try{ c = caSatirlar(await pdfYazilar(await f.arrayBuffer())); }catch(e){ console.warn('PDF okunamadı', e); }
+  const u = c ? caUrunler(c.satirlar) : {satirlar:[]};
+  if (!u.satirlar.length){ hata('Bu PDF\'te ürün satırı bulamadım. Canias\'tan alınan teklifin PDF\'ini seç.'); return; }
+  if (!SV_TEKLIF){ svModYaz(''); svAyir(); }
+  await svKaynakKoy({ad:f.name.replace(/\.pdf$/i,'').normalize('NFC'), satirlar:u.satirlar, disi:u.disi}, c.musteri);
+}
+function svOkunduHtml(){ // teklifte olup listeye girmeyen satırlar gizlenmez
+  const K = SV_TEKLIF && svVeri().kaynak, d = K && K.disi || []; if (!d.length) return '';
+  return `<details class="sv-disi"><summary>Teklifteki ${d.length} satır ayrı paket sayılmadı</summary>${d.map((x,i)=>`<div><span>${x.adet>1?x.adet+' × ':''}${escHtml(x.ad)}</span><button class="lnk" type="button" data-svdisi="${i}">Listeye ekle</button></div>`).join('')}</details>`;
+}
 function svVeri(){ // teklifin sevkiyat bilgisi; teklifle birlikte kaydedilir
-  if (!TK.sevk) TK.sevk = {firma:'ltd', adres:'', tarih:svBugun(), amb:'sandik', arac:'k40', dil:TK_ENG()?'en':'tr', paketler:[], imza:null};
+  if (!TK.sevk) TK.sevk = {firma:'ltd', adres:'', tarih:svBugun(), amb:'naylon', arac:'k40', dil:TK_ENG()?'en':'tr', paketler:[], imza:null};
   return TK.sevk;
 }
-function svPay(amb){ const p = (svVeri().pay||{})[amb]; return Array.isArray(p) ? p : SV_AMB[amb].pay; }
-function svOlcuOku(ad){ const m = String(ad||'').match(/(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*[x×]\s*(\d+(?:[.,]\d+)?))?\s*cm/i); return m ? [1,2,3].map(i=>m[i]?parseFloat(m[i].replace(',','.')):null) : null; }
+function svPay(tur){ const p = (svVeri().pay||{})[tur]; return Array.isArray(p) ? p : (SV_PAYLAR[tur]||[0,SV_AMB[tur].pay])[1]; }
+function svPayTur(p){ const h = p.net ? (p.net[2]!=null ? p.net[2] : SV_H.h[svSeri(p.kalem[0].tr)]) : 0; return p.amb==='naylon' && h>=SV_DIKEY_H ? 'dikey' : p.amb; }
+const svOlcuAd = p=>svAnahtar(p)+'|'+p.amb+(p.yan?'|yan'+p.yan:''); // yazılan ölçü bu adla hatırlanır
+function svOlcuOku(ad){ // köşe dolapta "150*150x110x125" → tabanı 150x150
+  const m = String(ad||'').match(/(\d+(?:[.,]\d+)?)\s*\*\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*\d+(?:[.,]\d+)?\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*cm/i) || String(ad||'').match(/(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*[x×]\s*(\d+(?:[.,]\d+)?))?\s*cm/i); return m ? [1,2,3].map(i=>m[i]?parseFloat(m[i].replace(',','.')):null) : null; }
 function svSeri(ad){ return String(ad||'').split(/\d/)[0].trim(); }
 function svKisa(ad){ const m = String(ad||'').match(/^(.*?\d\s*cm)\b/i); return m ? m[1] : String(ad||''); } // "Apella OP 250x73x200cm Dikey Kabin" → ölçüye kadar
 function svKalemAd(k){ return k.elle!=null ? k.elle : (svVeri().dil==='en' && k.en ? k.en : k.tr); }
@@ -5492,9 +5690,9 @@ function svAnahtar(p){ return p.kalem.map(k=>(k.elle!=null?k.elle:k.tr)+(k.adet>
 function svPaketAd(p){ const a = svKisa(svKalemAd(p.kalem[0]||{tr:''})); return p.baslik ? (svVeri().dil==='en' && p.baslikEn || p.baslik) : a + (p.kalem.length>1 ? ` + ${p.kalem.length-1} kalem` : ''); }
 function svOlculendir(p){ // paketli ölçü: elle yazılan > daha önce yazılan > ürün ölçüsü + ambalaj payı
   if (p.olcuElle) return p;
-  const h = SV_H.olcu[svAnahtar(p)+'|'+p.amb];
+  const h = SV_H.olcu[svOlcuAd(p)];
   if (h){ p.olcu = h.slice(); p.tahmin = ''; return p; }
-  if (p.net){ const pay = svPay(p.amb), n = p.net.slice(); if (n[2]==null){ const y = SV_H.h[svSeri(p.kalem[0].tr)]; if (y) n[2] = y; } p.olcu = n.map((x,i)=>x==null?null:Math.ceil(x+pay[i])); }
+  if (p.net){ const pay = svPay(svPayTur(p)), n = p.net.slice(); if (p.yan && n[0]) n[0] = Math.floor(n[0]+p.yan*SV_YAN_CM); if (n[2]==null){ const y = SV_H.h[svSeri(p.kalem[0].tr)]; if (y) n[2] = y; } p.olcu = n.map((x,i)=>x==null?null:Math.ceil(x+pay[i])); }
   return p;
 }
 function svPaket(tur, kalem, o){
@@ -5518,18 +5716,20 @@ function svOdaPk(r, kal, kapi){
 }
 function svOdaPaketleri(l, n){
   const d = svOdaDok(l); if (!d) return [svPaket('oda', [{tr:l.ad, en:tkEnMetin(l.ad), adet:1}], {adet:n, tahmin:'Ölçüyü yazın'})];
-  const cins = [['Duvar Paneli','Wall Panel',d.duvar],...(d.serit||[]).map(s=>['Duvar Paneli (şerit)','Wall Panel (strip)',s]),['Tavan Paneli','Ceiling Panel',d.tavan],...(d.zemin?[['Zemin Paneli','Floor Panel',d.zemin]]:[])]
-    .filter(c=>c[2][0]>0).map(c=>({tr:`${d.kal}mm 113x${c[2][1]}cm ${c[0]}`, en:`${d.kal}mm 113x${c[2][1]}cm ${c[1]}`, boy:c[2][1], kalan:c[2][0]})).sort((a,b)=>b.boy-a.boy);
-  const th = d.kal/10, out = [], taban = SV_AMB.sandik.pay[2], neg = /dondurucu/i.test(l.ad), oda = (svKisa(l.ad).match(/\d.*$/)||[''])[0].replace(/^.*?(\d+x\d+x\d+cm)$/,'$1');
+  const cins = d.paneller ? d.paneller.map(x=>({tr:`${x.kal}mm ${x.en}x${x.boy}cm ${x.tr}`, en:`${x.kal}mm ${x.en}x${x.boy}cm ${x.en2}`, boy:x.boy, kal:x.kal, kalan:x.adet*n})).sort((a,b)=>b.boy-a.boy) : [['Duvar Paneli','Wall Panel',d.duvar],...(d.serit||[]).map(s=>['Duvar Paneli (şerit)','Wall Panel (strip)',s]),['Tavan Paneli','Ceiling Panel',d.tavan],...(d.zemin?[['Zemin Paneli','Floor Panel',d.zemin]]:[])]
+    .filter(c=>c[2][0]>0).map(c=>({tr:`${d.kal}mm 113x${c[2][1]}cm ${c[0]}`, en:`${d.kal}mm 113x${c[2][1]}cm ${c[1]}`, boy:c[2][1], kal:d.kal, kalan:c[2][0]})).sort((a,b)=>b.boy-a.boy);
+  const kapilar = d.kapilar || (d.kapi && d.kapi[0]>0 ? [{tr:`Soğuk oda kapısı ${d.kapi[1]}x${d.kapi[2]}cm`, en:`Cold Room Door ${d.kapi[1]}x${d.kapi[2]}cm`, adet:d.kapi[0]}] : []);
+  if (!cins.length && d.kapilar) return kapilar.map(k=>svPaket('diger', [{tr:k.tr, en:k.en, adet:1}], {adet:k.adet, amb:'sandik', net:k.olcu||null, tahmin:'Sandık ölçüsü tahmini'}));
+  const out = [], en = d.paneller ? Math.max(...d.paneller.map(x=>x.en))+7 : SV_PANEL.en, taban = SV_AMB.palet.pay[2], neg = /dondurucu/i.test(l.ad), oda = (svKisa(l.ad).match(/\d.*$/)||[''])[0].replace(/^.*?(\d+x\d+x\d+cm)$/,'$1');
   while (cins.some(c=>c.kalan>0) && out.length<40){
-    const ilk = !out.length, ust = ilk ? SV_PANEL.ilkPay : taban, sig = Math.max(1, Math.floor((SV_PANEL.enYuksek-ust)/th)), kalem = []; let n2 = 0, boy = 0;
-    for (const c of cins){ const a = Math.min(c.kalan, sig-n2); if (a<=0) continue; kalem.push({tr:c.tr, en:c.en, adet:a}); c.kalan -= a; n2 += a; boy = Math.max(boy, c.boy); }
+    const ilk = !out.length, ust = ilk ? SV_PANEL.ilkPay : taban, kalem = [], kal = new Set(); let n2 = 0, boy = 0, yuk = 0;
+    for (const c of cins){ const th = c.kal/10, a = Math.min(c.kalan, Math.max(n2?0:1, Math.floor((SV_PANEL.enYuksek-ust-yuk)/th+1e-9))); if (a<=0) continue; kalem.push({tr:c.tr, en:c.en, adet:a}); kal.add(c.kal); c.kalan -= a; n2 += a; yuk += a*th; boy = Math.max(boy, c.boy); }
     if (ilk){
-      if (d.kapi && d.kapi[0]>0) kalem.push({tr:`Soğuk oda kapısı ${d.kapi[1]}x${d.kapi[2]}cm`, en:`Cold Room Door ${d.kapi[1]}x${d.kapi[2]}cm`, adet:d.kapi[0]});
+      kapilar.forEach(k=>kalem.push({tr:k.tr, en:k.en, adet:k.adet}));
       kalem.push({tr:'Aksesuar ve montaj malzemeleri', en:'Accessories and mounting materials', adet:1});
     }
-    out.push(svPaket('oda', kalem, {adet:n, amb:'sandik', olcu:[boy+SV_AMB.sandik.pay[0], SV_PANEL.en, Math.ceil(ust+n2*th)], tahmin:d.eski ? 'Eski kayıt: ortak duvar düşülmedi, panel adetlerini kontrol edin' : 'Sandık ölçüsü tahmini',
-      baslik:`${neg?'Dondurucu oda':'Soğuk oda'} ${oda} panelleri${out.length?' '+(out.length+1):''}`, baslikEn:`${neg?'Freezer room':'Cold room'} ${oda} panels${out.length?' '+(out.length+1):''}`}));
+    out.push(svPaket('oda', kalem, {adet:d.paneller?1:n, amb:'palet', olcu:[Math.ceil(boy)+SV_AMB.palet.pay[0], Math.ceil(en), Math.ceil(ust+yuk)], tahmin:d.eski ? (l.grup ? 'Oda ölçüsünden hesaplandı, panel adetlerini kontrol et' : 'Eski kayıt: ortak duvar düşülmedi, panel adetlerini kontrol edin') : 'Palet ölçüsü tahmini', panel:{kal:[...kal].join('+'), n:n2, oda:`${neg?'Dondurucu oda':'Soğuk oda'} ${oda}`.trim()},
+      baslik:'panel', baslikEn:'panel'}));
   }
   return out;
 }
@@ -5540,44 +5740,51 @@ function svEvapOlcu(ad){ // evaporatör kodundan yaklaşık gövde (3D çizimdek
 function svSogutmaPaketleri(l, n){
   const ac = String(l.aciklama||''), g = String(l.ad).match(/soğutma grubu\s*(?:\(dış ünite\)\s*)?(.*?)\s*([\d.,]+)\s*HP/i), e = ac.match(/^Evaporatör: (?:(\d+) adet )?([^·\n]+)/m) || ac.match(/^(?:(\d+) adet )?(SN[\w.-]+[^·\n]*)/m);
   const evAd = e ? e[2].trim() : '', nE = e ? +e[1]||1 : 0;
-  const evap = (adet, panel)=>{ const o = svEvapOlcu(evAd); return svPaket('sogutma', [{tr:`Evaporatör ${evAd}${panel?' + dijital kontrol paneli':''}`.replace(/\s+/g,' ').trim(), en:`Evaporator ${evAd}${panel?' + digital control panel':''}`.replace(/\s+/g,' ').trim(), adet:1}], {adet, net:o, tahmin:o?'Evaporatör ölçüsü tahmini':'Ölçüyü yazın'}); };
+  const evap = (adet, panel)=>{ const o = svEvapOlcu(evAd); return svPaket('sogutma', [{tr:`Evaporatör ${evAd}${panel?' + dijital kontrol paneli':''}`.replace(/\s+/g,' ').trim(), en:`Evaporator ${evAd}${panel?' + digital control panel':''}`.replace(/\s+/g,' ').trim(), adet:1}], {adet, amb:'sandik', net:o, tahmin:o?'Evaporatör ölçüsü tahmini':'Ölçüyü yazın'}); };
   if (/evaporatör \+ dijital panel/i.test(l.ad)) return [evap(n*Math.max(1,nE), true)];
   if (g){
     const hp = parseFloat(g[2].replace(',','.')), nG = +((String(l.ad).match(/(\d+) adet soğutma/i)||[])[1]||1), kucuk = hp<=SV_GRUP_HP;
     const kalem = [{tr:`Soğutma grubu ${g[1]} ${g[2]} HP`.replace(/\s+/g,' '), en:`Condensing unit ${g[1]} ${g[2]} HP`.replace(/\s+/g,' '), adet:1}], birlikte = nE===nG;
     const bas = birlikte && nE ? {baslik:kalem[0].tr+' + evaporatör', baslikEn:kalem[0].en+' + evaporator'} : {};
     if (birlikte && nE) kalem.push({tr:`Evaporatör ${evAd}`, en:`Evaporator ${evAd}`, adet:1});
-    const out = [svPaket('sogutma', kalem, {adet:n*nG, olcu:kucuk?SV_GRUP_OLCU.slice():[null,null,null], tahmin:kucuk?'Sandık ölçüsü tahmini':'Ölçüyü yazın', ...bas})];
+    const out = [svPaket('sogutma', kalem, {adet:n*nG, amb:'sandik', olcu:kucuk?SV_GRUP_OLCU.slice():[null,null,null], tahmin:kucuk?'Sandık ölçüsü tahmini':'Ölçüyü yazın', ...bas})];
     if (nE && !birlikte) out.push(evap(n*nE, false));
     return out;
   }
-  return [svPaket('sogutma', [{tr:svKisaMerkezi(l.ad), en:tkEnMetin(svKisaMerkezi(l.ad)), adet:1}], {adet:n, tahmin:'Ölçüyü yazın'})];
+  return [svPaket('sogutma', [{tr:svKisaMerkezi(l.ad), en:tkEnMetin(svKisaMerkezi(l.ad)), adet:1}], {adet:n, amb:'sandik', tahmin:'Ölçüyü yazın'})];
 }
 function svKisaMerkezi(ad){ return String(ad).replace(/\s*\((?:pozitif|negatif)\)/g,''); }
-function svYanOlcu(nY, yD, yH){ return nY && yD ? [Math.ceil((yH||200)+20), Math.min(120, Math.max(50, nY*6+10)), Math.ceil(yD+27)] : [120,80,80]; }
 // Sevkiyata elle eklenen paketler (dolap, yan, grup ya da yazılan paket): liste tekliften yeniden hazırlanınca kalır.
 // Teklif paketiyle birleştirilmişse birleşmeden önceki hâline döner: ekler = içine konan elle paketler, oz = kendi ilk hâli.
 const svElleMi = p=>p.tur==='elle' || !!p.ek;
 function svEkVar(){ return !!TK.sevk && (TK.sevk.paketler||[]).some(p=>svElleMi(p) || (p.ekler||[]).length); }
 function svKalan(p){ return [...(svElleMi(p) ? [p.oz||p] : []), ...(p.ekler||[])]; }
-function svUret(){
-  const S = svVeri(), out = [], yanlar = []; let son = null, yD = 0, yH = 0;
-  svSatirlar().forEach(l=>{
+function svUret(){ const S = svVeri(); S.paketler = [...svPaketle(svSatirlar()), ...(S.paketler||[]).flatMap(svKalan)]; S.imza = svImza(); delete S.yer; svPaletNo(); }
+function svPaketle(satirlar){
+  let out = []; const ek = [], gruplar = []; let grup = null, bitti = false;
+  satirlar.forEach(l=>{
     const n = Math.max(0, Math.round(+l.miktar||0)); if (!n) return;
-    if (l.tip==='yan' || l.tip==='aksesuar'){ yanlar.push({l, n}); if (l.tip==='yan' && son){ yD = Math.max(yD, son[1]||0); yH = Math.max(yH, son[2]||SV_H.h[svSeri(son.ad)]||0); } return; }
+    if (l.tip==='yan'){ if (grup){ grup.y.push([l, n]); bitti = true; } else ek.push({l, n}); return; }
+    if (l.tip==='aksesuar'){ ek.push({l, n}); return; }
     if (l.tip==='oda'){ out.push(...svOdaPaketleri(l, n)); return; }
     if (l.tip==='sogutma'){ out.push(...svSogutmaPaketleri(l, n)); return; }
-    const o = svOlcuOku(l.ad); if (l.tip==='dolap'){ son = o ? Object.assign(o.slice(), {ad:l.ad}) : null; }
-    out.push(svPaket(l.tip==='dolap'?'dolap':'diger', [{tr:l.ad, en:tkEnMetin(l.ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın'}));
+    const o = svOlcuOku(l.ad), p = svPaket(l.tip==='dolap'?'dolap':'diger', [{tr:l.ad, en:tkEnMetin(l.ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın'});
+    out.push(p); if (l.tip==='dolap'){ if (!grup || bitti || grup.no!==(l.grup||'')){ grup = {no:l.grup||'', d:[], y:[]}; gruplar.push(grup); bitti = false; } grup.d.push(p); }
   });
-  if (yanlar.length){ // yan paneller ve aksesuarlar ortak sandıkta: yan paneller uzun kenarı üstünde dik durur
-    const nY = yanlar.filter(y=>y.l.tip==='yan').reduce((t,y)=>t+y.n,0), top = new Map();
-    yanlar.forEach(y=>{ const a = String(y.l.ad), v = top.get(a); if (v) v.adet += y.n; else top.set(a, {tr:a, en:tkEnMetin(a), adet:y.n}); });
-    const p = svPaket('yan', [...top.values()], {amb:'sandik', olcu:svYanOlcu(nY, yD, yH), tahmin:'Sandık ölçüsü tahmini', baslik:nY?(yanlar.some(y=>y.l.tip!=='yan')?'Yan paneller ve aksesuarlar':'Yan paneller'):'Aksesuarlar', baslikEn:nY?'Side panels':'Accessories'});
-    const i = out.map(x=>x.tur).lastIndexOf('dolap'); out.splice(i+1, 0, p);
+  gruplar.forEach(g=>{ if (!g.y.length) return;
+    const dolap = g.d.flatMap(p=>Array.from({length:p.adet}, ()=>({p, y:0, ad:[]}))), N = dolap.length, adlar = g.y.flatMap(([l,n])=>Array(n).fill(svYanAd(l.ad))); let kalan = adlar.length;
+    for (let tur=0;tur<2&&kalan>0;tur++){ const tam = kalan>=N; for (let i=0;i<N&&kalan>0;i++){ const x = dolap[tam && N>2 ? i : i%2 ? N-1-(i-1)/2 : i/2]; x.y++; x.ad.push(adlar[adlar.length-kalan]); kalan--; } } // önce her dolaba 1, azsa uçlardan
+    if (kalan>0) ek.push({l:g.y[g.y.length-1][0], n:kalan});
+    g.d.forEach(p=>{ const say = new Map(); dolap.forEach(x=>{ if (x.p!==p) return; const a = x.y+'|'+[...new Set(x.ad)].join(' + '); say.set(a, (say.get(a)||0)+1); }); const cins = [...say.keys()].sort((a,b)=>b[0]-a[0]);
+      const yeni = cins.map((c,i)=>{ const y = +c[0], q = i ? svPaket(p.tur, JSON.parse(JSON.stringify(p.kalem)), {net:p.net, tahmin:p.net?'':'Ölçüyü yazın'}) : p; q.adet = say.get(c); if (y){ q.yan = y; q.yanAd = c.slice(2); } svOlculendir(q); return q; }); out.splice(out.indexOf(p), 1, ...yeni); });
+  });
+  if (ek.length){
+    const top = new Map(); ek.forEach(y=>{ const a = String(y.l.ad), v = top.get(a); if (v) v.adet += y.n; else top.set(a, {tr:a, en:tkEnMetin(a), adet:y.n}); });
+    const i = out.map(x=>x.tur).lastIndexOf('dolap'); out.splice(i+1, 0, svPaket('yan', [...top.values()], {amb:'sandik', olcu:[120,80,80], tahmin:'Sandık ölçüsü tahmini', baslik:'Aksesuarlar', baslikEn:'Accessories'}));
   }
-  S.paketler = [...out, ...(S.paketler||[]).flatMap(svKalan)]; S.imza = svImza(); delete S.yer;
+  return out;
 }
+function svPaletNo(){ const l = svVeri().paketler.filter(p=>p.panel && p.baslik); l.forEach((p,i)=>{ const no = l.length>1 ? ' '+(i+1) : ''; p.baslik = `${p.panel.kal} mm panel paleti${no}`; p.baslikEn = `${p.panel.kal} mm panel pallet${no}`; }); }
 function svHazirla(){ const S = svVeri(); if (S.imza==null) svUret(); return S; }
 function svTam(p){ return p.olcu.every(x=>x>0); }
 function svToplam(){
@@ -5588,9 +5795,9 @@ function svToplam(){
 
 // ---- araç yerleşimi: taban planı. Paketler kabin tarafından başlar, gerekirse 90° döner; dik ürün üst üste konmaz (işaretlenen paket konur) ----
 function svKutular(A){
-  const kutu = [], sigmaz = [];
-  svVeri().paketler.forEach((p,no)=>{
-    const [l,w,h] = p.olcu, ad = svPaketAd(p);
+  const kutu = [], sigmaz = [], S0 = svVeri();
+  S0.paketler.forEach((p,no)=>{
+    const [l,w,h] = p.olcu, ad = svPaketAd(p)+(p.panel ? (S0.dil==='en' ? ` (${p.panel.n} panels)` : ` (${p.panel.n} panel)`) : '');
     if (!svTam(p)){ sigmaz.push({ad, adet:p.adet, neden:'paketli ölçüsü yazılmadı'}); return; }
     const neden = h>A.H ? `yüksekliği ${h} cm, araç içi ${A.H} cm` : (A.kapi && h>A.kapi ? `yüksekliği ${h} cm, kapı ${A.kapi} cm` : (!((l<=A.L&&w<=A.W)||(w<=A.L&&l<=A.W)) ? `${l}x${w} cm araca sığmıyor` : ''));
     if (neden){ sigmaz.push({ad, adet:p.adet, neden}); return; }
@@ -5656,12 +5863,13 @@ function renderSevkiyat(){
   const S = svHazirla(), P = S.paketler, t = svToplam(), degisti = S.imza!==svImza();
   svEl('svFirma').innerHTML = Object.keys(SV_FIRMA).map(k=>`<option value="${k}"${S.firma===k?' selected':''}>${escHtml(SV_FIRMA[k].ad)}</option>`).join('');
   svEl('svAlici').value = S.alici!=null ? S.alici : (TK.musteri||''); svEl('svAdres').value = S.adres||''; svEl('svTarih').value = S.tarih||svBugun(); svEl('svDil').value = S.dil;
-  svEl('svAmb').innerHTML = Object.keys(SV_AMB).map(k=>`<option value="${k}"${S.amb===k?' selected':''}>${SV_AMB[k].ad}</option>`).join('');
-  svEl('svPay').innerHTML = Object.keys(SV_AMB).map(k=>`<div class="sv-pay-r"><b>${SV_AMB[k].ad}</b>${['Boy','En','Yükseklik'].map((ad,i)=>`<label>${ad} +<input inputmode="numeric" data-svpay="${k}|${i}" data-svo="pay|${k}|${i}" value="${svPay(k)[i]}"> cm</label>`).join('')}</div>`).join('');
-  svEl('svDegisti').innerHTML = degisti && P.length ? '<div class="tk-uy"><b>Teklif değişti</b><div class="tk-uy-r">Bu liste teklifin önceki hâline göre hazırlandı.</div><div class="tk-uy-d"><button class="btn-ghost" type="button" id="svTazele">Listeyi yenile</button></div></div>' : '';
+  svEl('svAmb').innerHTML = ['naylon','sandik'].map(k=>`<option value="${k}"${S.amb===k?' selected':''}>${SV_AMB[k].ad}</option>`).join('');
+  svEl('svPay').innerHTML = Object.keys(SV_PAYLAR).map(k=>`<div class="sv-pay-r"><b>${SV_PAYLAR[k][0]}</b>${['Boy','En','Yükseklik'].map((ad,i)=>`<label>${ad} +<input inputmode="numeric" data-svpay="${k}|${i}" data-svo="pay|${k}|${i}" value="${svPay(k)[i]}"> cm</label>`).join('')}</div>`).join('');
+  svEl('svDegisti').innerHTML = degisti && P.length ? '<div class="tk-uy"><b>Teklif değişti</b><div class="tk-uy-r">Bu liste teklifin önceki hâline göre hazırlandı.</div><div class="tk-uy-d"><button class="btn-ghost" type="button" id="svTazele">Listeyi yenile</button></div></div>' : svOkunduHtml();
   svEl('svListe').innerHTML = P.length ? `<div class="sv-r sv-bas"><span>No</span><span class="sv-bu">Ürün<i>İçinde</i></span><span>Paket</span><span>Paketli ölçü (cm)</span><span>Ürün kg</span><span>Ambalaj kg</span><span>Brüt kg</span></div>` + P.map((p,i)=>svSatirHtml(p,i,P)).join('')
-    : `<div class="empty-hist">Liste boş. Dolap için aşağıdaki "+ Dolap ekle"ye bas. Soğuk oda, teklife ekleyince buraya kendiliğinden gelir.</div>`;
-  svEl('svTemizle').hidden = !svEkVar();
+    : SV_TEKLIF ? `<button class="sv-birak" type="button" id="svBirakYer"><b>Canias teklifinin PDF'ini buraya bırak</b><span>ya da dokunup seç. Packing list ve araç yerleşimi tekliften hazırlanır.</span></button>` : `<div class="empty-hist">Liste boş. Dolap için "+ Dolap ekle"ye bas.</div>`;
+  svEl('svTemizle').hidden = SV_TEKLIF ? !(P.length || TK.kayitId) : !svEkVar(); svEl('svTemizle').textContent = SV_TEKLIF ? 'Yeni liste' : 'Listeyi temizle'; svEl('svGetir').hidden = svEl('svPdfSec').hidden = !SV_TEKLIF; svEl('svBastan').hidden = !!SV_TEKLIF;
+  svEl('svNe').textContent = SV_TEKLIF ? 'Packing list ve araç yerleşimi' : `Bu liste ${[TK.musteri,TK.proje].filter(Boolean).length ? `"${[TK.musteri,TK.proje].filter(Boolean).join(' · ')}" teklifine` : 'ekrandaki teklife'} bağlı`;
   svEl('svToplam').innerHTML = P.length ? `<span>Toplam paket <b>${t.paket}</b></span><span>Hacim <b>${fmtNum(t.m3,1)} m³</b></span><span>Ambalaj <b>${svKg(t.sandik)} kg</b></span><span>Brüt <b>${svKg(t.brut)} kg</b></span>${t.kgEksik||t.olcuEksik?`<span class="sv-eksik">${[t.olcuEksik?`${t.olcuEksik} satırda ölçü`:'', t.kgEksik?`${t.kgEksik} satırda ağırlık`:''].filter(Boolean).join(', ')} yazılmadı</span>`:''}` : '';
   svAracCiz();
 }
@@ -5669,11 +5877,12 @@ function svSatirHtml(p, i, P){
   const cok = p.kalem.length>1, diger = P.filter(x=>x!==p);
   return `<div class="sv-r" data-svp="${p.id}">
     <span class="sv-no" style="background:${SV_RENK[i%8][0]};color:${SV_RENK[i%8][1]}">${i+1}</span>
-    <div class="sv-u">${p.baslik&&cok?`<b>${escHtml(svPaketAd(p))}</b>`:''}
+    <div class="sv-u">${p.baslik&&(cok||p.panel)?`<b>${escHtml(svPaketAd(p))}</b>`:''}
       ${p.kalem.map((k,j)=>`<div class="sv-k"><input class="sv-ad" data-svf="ad|${j}" data-svo="${p.id}|ad|${j}" value="${escHtml(svKalemAd(k))}" aria-label="Ürün adı"><input class="sv-ka" inputmode="numeric" data-svf="ka|${j}" data-svo="${p.id}|ka|${j}" value="${k.adet}" aria-label="Paket içindeki adet" title="Paket içindeki adet">${cok&&SV_ACIK===p.id?`<button class="sv-x" type="button" data-svb="ayir|${j}" title="Ayrı pakete çıkar" aria-label="Ayrı pakete çıkar">↗</button>`:''}</div>`).join('')}
-      <div class="sv-alt">${SV_ACIK===p.id ? '' : `<span>${SV_AMB[p.amb].ad}${p.ust?', üst üste konur':''}</span>`}${p.tahmin&&(!p.olcuElle||!svTam(p))?`<span class="sv-not">${escHtml(p.tahmin)}</span>`:''}<button class="lnk" type="button" data-svb="ac" aria-expanded="${SV_ACIK===p.id}">${SV_ACIK===p.id?'Kapat':'Düzenle'}</button></div>
+      <div class="sv-alt">${SV_ACIK===p.id ? '' : `<span>${SV_AMB[p.amb].ad}${p.ust?', üst üste konur':''}${p.yan?` · ${p.yan} yan monteli (+${p.yan*SV_YAN_CM} cm)`:''}${p.panel?` · ${escHtml(p.panel.oda)} · ${p.panel.n} panel üst üste`:''}</span>`}${p.tahmin&&(!p.olcuElle||!svTam(p))?`<span class="sv-not">${escHtml(p.tahmin)}</span>`:''}<button class="lnk" type="button" data-svb="ac" aria-expanded="${SV_ACIK===p.id}">${SV_ACIK===p.id?'Kapat':'Düzenle'}</button></div>
       ${SV_ACIK===p.id?`<div class="sv-alt sv-ic"><select data-svf="amb" data-svo="${p.id}|amb" aria-label="Ambalaj">${Object.keys(SV_AMB).map(k=>`<option value="${k}"${p.amb===k?' selected':''}>${SV_AMB[k].ad}</option>`).join('')}</select>
         ${diger.length?`<select data-svf="koy" data-svo="${p.id}|koy" aria-label="Başka pakete koy"><option value="">Başka pakete koy…</option>${diger.map(x=>`<option value="${x.id}">${P.indexOf(x)+1} · ${escHtml(svPaketAd(x))}</option>`).join('')}</select>`:''}
+        ${p.net&&(p.tur==='dolap'||p.yan)?`<select data-svf="yan" data-svo="${p.id}|yan" aria-label="Yan panel">${[2,1,0].map(n=>`<option value="${n}"${(p.yan||0)===n?' selected':''}>${n?`${n} yan panel monteli (+${n*SV_YAN_CM} cm)`:'Yan panel eklenmesin'}</option>`).join('')}</select>`:''}
         <label class="sv-ust"><input type="checkbox" data-svf="ust"${p.ust?' checked':''}> üst üste konabilir</label>
         <button class="lnk" type="button" data-svb="kalem">+ Ürün ekle</button><button class="lnk tk-clear" type="button" data-svb="sil">Paketi sil</button></div>`:''}</div>
     <label class="sv-h"><i>Paket</i><input inputmode="numeric" data-svf="adet" data-svo="${p.id}|adet" value="${p.adet}" aria-label="Paket adedi"></label>
@@ -5752,9 +5961,10 @@ document.getElementById('svListe').addEventListener('change', e=>{
   if (tur==='adet') p.adet = Math.max(1, Math.min(200, parseInt(v,10)||1));
   if (tur==='amb'){ p.amb = v; if (p.net) p.olcuElle = false; svOlculendir(p); const g = SV_H.kgS[eski+'|'+v]; p.kgS = g!=null ? g : null; }
   if (tur==='ust') p.ust = e.target.checked;
+  if (tur==='yan'){ p.yan = +v; p.olcuElle = false; svOlculendir(p); }
   if (tur==='olcu'){
     const n = svSayi(v); p.olcu[j] = n ? Math.ceil(n) : null; p.olcuElle = true;
-    if (svTam(p)){ SV_H.olcu[eski+'|'+p.amb] = p.olcu.slice(); if (p.net && p.net[2]==null && p.tur==='dolap') SV_H.h[svSeri(p.kalem[0].tr)] = p.olcu[2]-svPay(p.amb)[2]; svHafizaYaz(); // aynı ürün sonraki listelerde ölçüsüyle gelir
+    if (svTam(p)){ SV_H.olcu[svOlcuAd(p)] = p.olcu.slice(); if (p.net && p.net[2]==null && p.tur==='dolap') SV_H.h[svSeri(p.kalem[0].tr)] = p.olcu[2]-svPay(p.amb)[2]; svHafizaYaz(); // aynı ürün sonraki listelerde ölçüsüyle gelir
       S.paketler.forEach(q=>{ if (q!==p && q.net && q.net[2]==null && !q.olcuElle) svOlculendir(q); }); }
   }
   if (tur==='kg'){ p.kg = svSayi(v); if (p.kg) SV_H.kg[eski] = p.kg; else delete SV_H.kg[eski]; svHafizaYaz(); }
@@ -5774,6 +5984,7 @@ function svBirlestir(p, h){ // p paketinin içindekiler h paketine girer
   S.paketler = S.paketler.filter(x=>x!==p); showToast(`${svPaketAd(h)} paketine kondu.`);
 }
 document.getElementById('svListe').addEventListener('click', e=>{
+  if (e.target.closest('#svBirakYer')){ svEl('svPdfDosya').click(); return; }
   const b = e.target.closest('[data-svb]'), r = e.target.closest('[data-svp]'); if (!b || !r) return;
   const S = svVeri(), i = S.paketler.findIndex(x=>x.id===r.dataset.svp), p = S.paketler[i], [is, j] = b.dataset.svb.split('|'); if (!p) return;
   if (is==='ac'){ SV_ACIK = SV_ACIK===p.id ? '' : p.id; renderSevkiyat(); return; }
@@ -5782,14 +5993,24 @@ document.getElementById('svListe').addEventListener('click', e=>{
   if (is==='ayir'){ const k = p.kalem.splice(+j, 1)[0], o = svOlcuOku(k.elle!=null?k.elle:k.tr), n = svPaket(p.tur, [k], {adet:p.adet, amb:p.amb, ek:!!p.ek && !p.oz && !(p.ekler||[]).length, net:p.tur==='oda'?null:o, tahmin:o&&p.tur!=='oda'?'':'Ölçüyü yazın'}); S.paketler.splice(i+1, 0, n); p.kg = null; if (p.kalem.length===1) delete p.baslik; }
   svYenile();
 });
+document.getElementById('svGetir').addEventListener('click', svTeklifSec);
+document.getElementById('svPdfSec').addEventListener('click', ()=>svEl('svPdfDosya').click());
+document.getElementById('svPdfDosya').addEventListener('change', e=>{ const f = e.target.files[0]; e.target.value = ''; svPdfYukle(f); });
+(()=>{ // PDF sayfanın her yerine bırakılabilir
+  const v = document.querySelector('.view[data-view="sevkiyat"]'), dosya = e=>[...((e.dataTransfer||{}).types||[])].includes('Files'); let n = 0; const isik = a=>v.classList.toggle('sv-uzerinde', a);
+  v.addEventListener('dragenter', e=>{ if (dosya(e)){ e.preventDefault(); n++; isik(true); } }); v.addEventListener('dragover', e=>{ if (dosya(e)) e.preventDefault(); });
+  v.addEventListener('dragleave', e=>{ if (dosya(e) && --n<=0){ n = 0; isik(false); } }); v.addEventListener('drop', e=>{ if (!dosya(e)) return; e.preventDefault(); n = 0; isik(false); svPdfYukle(e.dataTransfer.files[0]); });
+})();
 document.getElementById('svEkle').addEventListener('click', ()=>{ svVeri().paketler.push(svPaket('elle', [{tr:'', elle:'', adet:1}], {tahmin:'Ürün adını ölçüsüyle yaz, örnek: Vesta Açık 260x82x160cm Manav Dolabı'})); svYenile(); setTimeout(()=>{ const l = document.querySelectorAll('#svListe .sv-ad'); if (l.length) l[l.length-1].focus(); }, 20); });
-document.getElementById('svDegisti').addEventListener('click', e=>{ if (!e.target.closest('#svTazele')) return; svUret(); svYenile(); showToast('Paket listesi tekliften yenilendi.'); });
+document.getElementById('svDegisti').addEventListener('click', e=>{
+  const d = e.target.closest('[data-svdisi]'); if (d){ const K = svVeri().kaynak, x = K.disi.splice(+d.dataset.svdisi, 1)[0], o = svOlcuOku(x.ad); svVeri().paketler.push(svPaket('elle', [{tr:x.ad, en:tkEnMetin(x.ad), adet:1}], {adet:Math.max(1, Math.round(x.adet)), net:o, tahmin:o?'':'Ölçüyü yazın'})); svYenile(); return; }
+  if (!e.target.closest('#svTazele')) return; svUret(); svYenile(); showToast('Paket listesi tekliften yenilendi.'); });
 document.getElementById('svBastan').addEventListener('click', async ()=>{ if (svVeri().paketler.length && !await tkSor('Liste tekliften yeniden hazırlansın mı?', 'Paket birleştirmeleri ve ad değişiklikleri silinir. Yazdığın ölçü ve ağırlıklar hatırlanır, elle eklediğin paketler kalır.', [{v:'e',ad:'Yeniden hazırla',ana:true}])) return; svUret(); svYenile(); });
 document.getElementById('svBilgi').addEventListener('change', e=>{
   const S = svVeri(), id = e.target.id, v = e.target.value;
   if (id==='svFirma') S.firma = v; if (id==='svAlici') S.alici = v.trim(); if (id==='svAdres') S.adres = v.trim(); if (id==='svTarih') S.tarih = v||svBugun(); if (id==='svDil') S.dil = v;
   if (id==='svAmb'){ S.amb = v; S.paketler.forEach(p=>{ if (p.tur==='oda' || p.tur==='yan' || p.tur==='sogutma') return; p.amb = v; if (p.net) p.olcuElle = false; svOlculendir(p); const g = SV_H.kgS[svAnahtar(p)+'|'+v]; p.kgS = g!=null ? g : null; }); }
-  if (e.target.dataset.svpay){ const [k,i] = e.target.dataset.svpay.split('|'), n = parseFloat(v.replace(',','.')); S.pay = S.pay||{}; S.pay[k] = svPay(k).slice(); S.pay[k][+i] = n>=0 ? n : SV_AMB[k].pay[+i]; S.paketler.forEach(p=>{ if (p.net) svOlculendir(p); }); }
+  if (e.target.dataset.svpay){ const [k,i] = e.target.dataset.svpay.split('|'), n = parseFloat(v.replace(',','.')); S.pay = S.pay||{}; S.pay[k] = svPay(k).slice(); S.pay[k][+i] = n>=0 ? n : SV_PAYLAR[k][1][+i]; S.paketler.forEach(p=>{ if (p.net) svOlculendir(p); }); }
   svYenile();
 });
 document.getElementById('svAracSec').addEventListener('click', e=>{ const b = e.target.closest('[data-svarc]'); if (!b) return; svVeri().arac = b.dataset.svarc; svKaydet(); svAracCiz(); });
@@ -5797,10 +6018,12 @@ document.getElementById('svDuzenle').addEventListener('click', ()=>{ SV_DUZEN = 
 document.getElementById('svYenidenDiz').addEventListener('click', ()=>{ delete svVeri().yer; svKaydet(); svAracCiz(); });
 document.getElementById('svKaydetBtn').addEventListener('click', ()=>{
   const S = svVeri(); if (!S.paketler.length){ showToast('Önce paket ekle.', true); return; }
+  if (SV_TEKLIF && String(S.alici||'').trim()) TK.musteri = S.alici.trim();
   if (!String(TK.musteri||'').trim() && !String(TK.proje||'').trim()){ if (!S.alici){ showToast('Kaydetmek için alıcı firmayı yaz.', true); document.getElementById('svAlici').focus(); return; } TK.musteri = S.alici; }
   document.getElementById('tkKaydet').click();
 });
 document.getElementById('svTemizle').addEventListener('click', async ()=>{
+  if (SV_TEKLIF){ if (svDolu(TK) && !svTemizMi(TK) && !await tkSor('Yeni liste başlasın mı?', 'Ekrandaki liste temizlenir. Kaydettiğin listeler durur.', [{v:'e',ad:'Yeni liste',ana:true}])) return; svYeniListe(); svYenile(); return; }
   const teklif = TK.satirlar.length || tkMods().length;
   if (!await tkSor('Packing list temizlensin mi?', 'Eklediğin dolaplar ve paketler silinir.'+(teklif?' Teklifteki soğuk oda kalır.':' Kayıtlı listeler durur.'), [{v:'e',ad:'Temizle',ana:true}])) return;
   if (teklif){ svVeri().paketler = []; svUret(); } else { const f = svVeri().firma; TK = tkEmpty(); svVeri().firma = f; }
@@ -5821,22 +6044,16 @@ function svDolapSecenek(p){ // ürünün satırları: [{ad, boy:[{kod, col, m}]}
   const l = [...grup.values()]; l.forEach(g=>g.boy.sort((a,b)=>(a.m.L||0)-(b.m.L||0))); return l;
 }
 const svYanAd = ad=>ad.replace(/\s*takım\s*/i,' ').replace(/\s+-\s*$/,'').replace(/\s{2,}/g,' ').trim();
+function svYanSay(m, yo){ return m.motor && SV_YANSIZ_BOY.includes(Math.floor(m.L||0)) && (yo.length || m.motor==='RT') ? 2 : 0; } // boyu yansız yazılan dolaba 2 yan gelir
 function svGrupSec(m){ return m.motor==='RT' && m.wpm && m.L ? tkSplitPick(Math.round(m.wpm*m.L/100), m.zone) : null; } // dolap sayfasındaki öneriyle aynı seçim
 function svEkKoy(p){ // aynı ürün daha önce eklendiyse paket adedi artar
-  const P = svVeri().paketler, a = svAnahtar(p), v = P.find(x=>x.ek && !x.oz && !(x.ekler||[]).length && x.tur===p.tur && x.kalem.length===p.kalem.length && x.amb===p.amb && svAnahtar(x)===a);
+  const P = svVeri().paketler, a = svAnahtar(p), v = P.find(x=>x.ek && !x.oz && !(x.ekler||[]).length && x.tur===p.tur && x.kalem.length===p.kalem.length && x.amb===p.amb && (x.yan||0)===(p.yan||0) && svAnahtar(x)===a);
   if (v){ v.adet += p.adet; return; }
   const sira = {dolap:0, yan:1, sogutma:2}, i = P.findIndex(x=>x.tur==='elle' || (x.ek && sira[x.tur]>sira[p.tur])); if (i<0) P.push(p); else P.splice(i, 0, p);
 }
-function svDolapEkle(m, n, yan, nYan, grup){
+function svDolapEkle(m, n, yan, nYan, grup){ // nYan: her dolaba monteli yan panel (0-2)
   svHazirla(); const ad = m.baslik||m.ad, o = svOlcuOku(ad);
-  svEkKoy(svPaket('dolap', [{tr:ad, en:tkEnMetin(ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın', ek:true}));
-  if (yan && nYan>0){ // yan paneller tek sandıkta toplanır; içindeki değişince ölçü yeniden tahmin edilir, eski ağırlık silinir
-    const P = svVeri().paketler; let y = P.find(x=>x.ek && x.tur==='yan' && !x.oz && !(x.ekler||[]).length);
-    if (!y){ y = svPaket('yan', [], {amb:'sandik', ek:true, tahmin:'Sandık ölçüsü tahmini', baslik:'Yan paneller', baslikEn:'Side panels', yD:0, yH:0}); svEkKoy(y); }
-    const t = svYanAd(yan), k = y.kalem.find(x=>x.tr===t && x.elle==null); if (k) k.adet += nYan; else y.kalem.push({tr:t, en:tkEnMetin(t), adet:nYan});
-    y.yD = Math.max(y.yD||0, (o&&o[1])||0); y.yH = Math.max(y.yH||0, (o&&o[2])||SV_H.h[svSeri(ad)]||0); y.olcuElle = false; y.tahmin = 'Sandık ölçüsü tahmini';
-    y.olcu = svYanOlcu(y.kalem.reduce((a,x)=>a+x.adet,0), y.yD, y.yH); svOlculendir(y); const a = svAnahtar(y); y.kg = SV_H.kg[a]!=null ? SV_H.kg[a] : null; y.kgS = SV_H.kgS[a+'|'+y.amb]!=null ? SV_H.kgS[a+'|'+y.amb] : null;
-  }
+  svEkKoy(svPaket('dolap', [{tr:ad, en:tkEnMetin(ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın', ek:true, ...(nYan>0?{yan:nYan, yanAd:svYanAd(yan||'')}:{})}));
   if (grup) svSogutmaPaketleri({ad:`Soğutma grubu (dış ünite) ${COOL_BRAND_LABEL[grup.brand]} ${grup.hp} HP · ${grup.model}`, aciklama:''}, n).forEach(p=>{ p.ek = true; svEkKoy(p); });
   svYenile();
 }
@@ -5849,17 +6066,17 @@ function svDolapSec(){
     q('.sv-dk-l').innerHTML = l.length ? l.map(x=>`<button type="button" class="sv-dk-u" data-dk="${x.p.id}">${escHtml(x.p.name)}<small>${escHtml(x.p.sub||x.p.cat)}</small></button>`).join('') : '<small>Bu adla fiyat listesinde dolap yok. Kapatıp "+ Paket ekle" ile elle yazabilirsin.</small>'; };
   const ciz = ()=>{
     if (!sec){ d.innerHTML = `<div class="tk-adet-k sv-dk" role="dialog" aria-modal="true" aria-label="Dolap ekle"><b>Dolap ekle</b><div class="sv-dk-ok" role="status">${son?'✓ '+escHtml(son):''}</div><input type="search" id="svDkAra" placeholder="Model ara (ör. Apella HD, Rose)" autocomplete="off" aria-label="Model ara"><div class="sv-dk-l"></div><button class="btn-ghost" type="button" data-dk-bitti>${son?'Bitti':'Vazgeç'}</button></div>`; liste(); q('#svDkAra').focus(); return; }
-    const g = sec.s[gi], b = g.boy[bi], m = b.m, yo = m.motor==='RT' ? tkYanOpts(m.pid) : [], yd = tkYanDefault(m.pid), gr = svGrupSec(m);
+    const g = sec.s[gi], b = g.boy[bi], m = b.m, yt = tkYanOpts(m.pid), nY = svYanSay(m, yt), yo = nY ? (yt.length ? yt : [{ad:'Yan panel'}]) : [], yd = tkYanDefault(m.pid), gr = svGrupSec(m);
     d.innerHTML = `<div class="tk-adet-k sv-dk" role="dialog" aria-modal="true" aria-label="Dolap ekle"><b>${escHtml(sec.p.name)}</b><small>${escHtml(m.baslik||m.ad)}</small><div class="sv-dk-f">
       <label class="tam">Model<select id="svDkModel">${sec.s.map((x,i)=>`<option value="${i}"${i===gi?' selected':''}>${escHtml(x.ad)}</option>`).join('')}</select></label>
       <label>Boy<select id="svDkBoy">${g.boy.map((x,i)=>`<option value="${i}"${i===bi?' selected':''}>${escHtml(x.col)}</option>`).join('')}</select></label>
       <label>Kaç adet?<input class="sv-dk-n" id="svDkAdet" inputmode="numeric" value="1"></label>
-      ${yo.length ? `<label>Yan panel<select id="svDkYan"><option value="">Yok</option>${yo.map(x=>`<option value="${escHtml(x.ad)}"${x.ad===yd?' selected':''}>${escHtml(svYanAd(x.ad))}</option>`).join('')}</select></label><label>Yan panel adedi<input class="sv-dk-n" id="svDkYanN" inputmode="numeric" value="2"></label>` : ''}
+      ${yo.length ? `<label>Yan panel<select id="svDkYan">${yo.map(x=>`<option value="${escHtml(x.ad)}"${x.ad===yd?' selected':''}>${escHtml(svYanAd(x.ad))}</option>`).join('')}</select></label><label>Dolaba monteli<select id="svDkYanN"><option value="2">2 yan (+10 cm)</option><option value="1">1 yan (+5 cm)</option><option value="0">Yok</option></select></label>` : ''}
       ${gr ? `<label class="tam">Soğutma grubu<select id="svDkGrup"><option value="">Yok</option><option value="1">Her dolaba 1 adet · ${escHtml(COOL_BRAND_LABEL[gr.brand])} ${gr.hp} HP</option></select></label>` : ''}
       </div><div class="tk-adet-b"><button class="btn-ghost" type="button" data-dk-geri>← Geri</button><button class="btn-primary" type="button" data-dk-ekle>Listeye ekle</button></div></div>`;
   };
   const ekle = ()=>{ const m = sec.s[gi].boy[bi].m, n = adet('#svDkAdet',200); if (!n){ showToast('Adet yaz.', true); q('#svDkAdet').focus(); return; }
-    svDolapEkle(m, n, q('#svDkYan') ? q('#svDkYan').value : '', adet('#svDkYanN',400), q('#svDkGrup') && q('#svDkGrup').value ? svGrupSec(m) : null); son = `${n} adet ${svKisa(m.baslik||m.ad)} eklendi`; sec = null; ciz(); };
+    svDolapEkle(m, n, q('#svDkYan') ? q('#svDkYan').value : '', adet('#svDkYanN',2), q('#svDkGrup') && q('#svDkGrup').value ? svGrupSec(m) : null); son = `${n} adet ${svKisa(m.baslik||m.ad)} eklendi`; sec = null; ciz(); };
   d.addEventListener('input', e=>{ if (e.target.id==='svDkAra') liste(); });
   d.addEventListener('change', e=>{ if (e.target.id!=='svDkModel' && e.target.id!=='svDkBoy') return;
     const ts = ['svDkAdet','svDkYanN','svDkYan','svDkGrup'].map(k=>[k, (q('#'+k)||{}).value]), L = sec.s[gi].boy[bi].m.L; // yazılan adetler model ya da boy değişince kaybolmaz
@@ -5883,10 +6100,11 @@ async function svEksikSor(){
 function svDosyaAd(tur, uz){ const S = svVeri(), kim = (S.alici!=null?S.alici:TK.musteri)||TK.proje||''; return [kim, tur, (S.tarih||svBugun()).split('-').reverse().join('.')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+uz; }
 
 // ---- packing list çıktısı: patronun formundaki sütunlar. PDF ve Excel aynı veriden çıkar ----
+function svYanNot(p){ return svVeri().dil==='en' ? ` (${p.yan} side panel${p.yan>1?'s':''} mounted)` : ` (${p.yan} ${p.yanAd||'yan panel'} monteli)`; }
 function svFormVeri(){
   const S = svVeri(), t = svToplam();
   return {firma:SV_FIRMA[S.firma].satir, alici:(S.alici!=null?S.alici:TK.musteri)||'', adres:S.adres||'', tarih:S.tarih||svBugun(), t,
-    paket:S.paketler.map((p,i)=>({no:i+1, adet:p.adet, olcu:p.olcu, kg:p.kg, kgS:p.kgS, brut:p.kg>0?p.adet*(p.kg+(+p.kgS||0)):null, kalem:p.kalem.map(k=>({ad:svKalemAd(k)||'—', adet:k.adet}))}))};
+    paket:S.paketler.map((p,i)=>({no:i+1, adet:p.adet, olcu:p.olcu, kg:p.kg, kgS:p.kgS, brut:p.kg>0?p.adet*(p.kg+(+p.kgS||0)):null, kalem:p.kalem.map((k,j)=>({ad:(svKalemAd(k)||'—')+(p.yan&&!j ? svYanNot(p) : ''), adet:k.adet}))}))};
 }
 function svListeHtml(){
   const v = svFormVeri(), logo = document.querySelector('.brand-logo').src, kg = x=>x>0?svKg(x):'';
@@ -6323,6 +6541,7 @@ const OZ_SAYFA = AYAR.dolapSepet ? ['dolaplar','sogutma','soguk-oda'] : ['soguk-
 function showView(){
   { const oz = document.getElementById('dlOzet'); if (oz) oz.classList.remove('acik'); document.body.classList.remove('oz-acik'); }
   const v = currentView(); document.body.dataset.sayfa = v; soDokumAc(false);
+  if (v==='sevkiyat') svGiris(); else svBirak();
   document.querySelectorAll('.view').forEach(el=>{ el.hidden = el.dataset.view!==v; });
   window.scrollTo(0,0);
   if (v==='soguk-oda') liveCalc();
@@ -6338,7 +6557,8 @@ function showView(){
   if (v==='projeler') renderTeklifler();
   if (OZ_ACILSIN){ OZ_ACILSIN = false; if (v==='soguk-oda') ozAc(true); }
 }
-function go(v){
+function go(v, ayri){ // ayri: Sevkiyat ekrandaki teklife bağlanmadan kendi listesiyle açılır
+  if (v==='sevkiyat') svModYaz(ayri ? '' : 'teklif');
   if (v==='teklif' && AYAR.sepet && tkMods().length) tkModAktar(true);
   const h = v==='home' ? '#/' : '#/'+v;
   if (location.hash!==h) location.hash = h; else showView();
@@ -6346,7 +6566,7 @@ function go(v){
 window.addEventListener('hashchange', showView);
 document.addEventListener('click', e=>{
   const b = e.target.closest('[data-go]');
-  if (b){ e.preventDefault(); go(b.dataset.go); if (b.classList.contains('hcard') && b.dataset.go==='soguk-oda') teklifDevamSor(); return; }
+  if (b){ e.preventDefault(); const kart = b.classList.contains('hcard'); go(b.dataset.go, kart); if (kart && b.dataset.go==='soguk-oda') teklifDevamSor(); if (kart && b.dataset.go==='sevkiyat') setTimeout(svDevamSor, 0); return; }
 });
 document.getElementById('homeLogo').src = document.querySelector('.brand-logo').src;
 showView();
@@ -6357,9 +6577,10 @@ async function startApp(){
   setRefPriceCollapsed(true);
   renderSharedWallSection();
   renderProjectHistory();
-  odaYurtEsitle();
+  svBirak(); odaYurtEsitle();
   odaGeriAc(); // taslaktaki teklifin odaları gelir; yoksa tek boş oda ile başlar
   odaTaslakAc(); // teklife eklenmemiş ölçü ve değişiklikler
+  if (currentView()==='sevkiyat'){ svGiris(); renderSevkiyat(); }
   liveCalc();
 }
 
@@ -6498,7 +6719,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '6d92eb8938eaf8e5';
+const APP_SURUM = '28586eec4eb3bb9f';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -6706,31 +6927,34 @@ $a('tkKaydet').onclick = async ()=>{ if (tkKaydediyor) return; tkKaydediyor = tr
 async function tkKaydetYap(pdf){ // pdf: PDF alınırken sessiz kayıt {odaAtla, toplam}; sonucu 'kayitli' | 'adsiz' | 'hata' | false
   if (!(pdf && pdf.odaAtla) && !await odaKayitHazir()) return false; // soğuk oda sayfası: ekrandaki odalar teklife yazılır
   const yalnizPk = !TK.satirlar.length && !tkMods().length; // yalnız packing list (dolap sevkiyatı)
-  if (yalnizPk && !svEkVar()){ showToast('Önce oda ölçülerini yazın.', true); return false; }
+  if (yalnizPk && !svDolu(TK)){ showToast('Önce oda ölçülerini yazın.', true); return false; }
   const ad = [TK.musteri, TK.proje].map(x=>String(x||'').trim()).filter(Boolean).join(' · ');
   if (!ad && pdf) return 'adsiz';
   if (!ad){ showToast('Kaydetmek için müşteri veya proje adı yazın.', true); const oz = OZ_SAYFA.includes(currentView()), yer = !oz ? 'tkMusteri' : !AYAR.sepet && currentView()==='soguk-oda' && !document.body.classList.contains('oz-acik') ? 'soMusteri' : 'dlOzMusteri'; if (yer==='dlOzMusteri') ozAc(true); if ($a(yer)) $a(yer).focus(); return false; }
   if (tkMods().length) tkModAktar(true);
-  const veri = JSON.parse(JSON.stringify(TK)); delete veri.kayitId; delete veri.gonderim;
+  const T = TK, ayri = !!SV_TEKLIF; // kayıt sürerken başka sayfaya geçilirse kayıt no yanlış belgeye yazılmasın
+  const veri = JSON.parse(JSON.stringify(TK)); delete veri.kayitId; delete veri.gonderim; delete veri.kayitImza;
   const alan = {ad, toplam:pdf && pdf.toplam!=null ? pdf.toplam : tkTotals().genel, veri, guncelleme:new Date().toISOString()};
   // Kayıtlı teklifte müşteri ya da proje adı değiştiyse eskisinin üstüne yazmadan önce sorulur
-  if (TK.kayitId){
-    const e = await SB.from('teklifler').select('id,ad,veri,durum,guncelleme').eq('id', TK.kayitId);
+  if (T.kayitId){
+    const e = await SB.from('teklifler').select('id,ad,veri,durum,guncelleme').eq('id', T.kayitId);
     if (e.error){ showToast('Kaydedilemedi: '+e.error.message, true); if (OZ_SAYFA.includes(currentView())) tkGeriAl(); return 'hata'; }
-    const x = (e.data||[])[0], duz = v=>String(v||'').trim().toLocaleLowerCase('tr'), farkli = k=>duz(x.veri&&x.veri[k]) && duz(TK[k]) && duz(x.veri[k])!==duz(TK[k]);
-    if (!x) delete TK.kayitId; // kayıt silinmiş: yeni kayıt açılır
+    const x = (e.data||[])[0], duz = v=>String(v||'').trim().toLocaleLowerCase('tr'), farkli = k=>duz(x.veri&&x.veri[k]) && duz(T[k]) && duz(x.veri[k])!==duz(T[k]);
+    if (!x) delete T.kayitId; // kayıt silinmiş: yeni kayıt açılır
     else if (farkli('musteri') || farkli('proje')){
-      const c = await tkSor('Bu yeni bir teklif mi?', `Bu teklif "${x.ad}" adıyla kayıtlı. Şimdiki ad: "${ad}".`, [{v:'yeni',ad:'Yeni teklif olarak kaydet',ana:true},{v:'eski',ad:'Eski kaydı değiştir'}]);
+      const c = await tkSor(yalnizPk ? 'Bu yeni bir liste mi?' : 'Bu yeni bir teklif mi?', `Bu ${yalnizPk?'liste':'teklif'} "${x.ad}" adıyla kayıtlı. Şimdiki ad: "${ad}".`, [{v:'yeni',ad:yalnizPk ? 'Yeni liste olarak kaydet' : 'Yeni teklif olarak kaydet',ana:true},{v:'eski',ad:'Eski kaydı değiştir'}]);
       if (!c){ if (OZ_SAYFA.includes(currentView())) tkGeriAl(); return false; }
-      if (c==='yeni') delete TK.kayitId;
+      if (c==='yeni') delete T.kayitId;
     }
-    if (x && TK.kayitId && (x.veri && x.veri.gonderim || x.durum==='gonderildi')) veri.gonderim = x.veri && x.veri.gonderim || x.guncelleme; // kaç gündür cevap beklediği kaybolmasın
+    if (x && T.kayitId && (x.veri && x.veri.gonderim || x.durum==='gonderildi')) veri.gonderim = x.veri && x.veri.gonderim || x.guncelleme; // kaç gündür cevap beklediği kaybolmasın
   }
-  const eskiMi = !!TK.kayitId;
-  const r = TK.kayitId ? await SB.from('teklifler').update(alan).eq('id', TK.kayitId)
-    : await (async()=>{ const id = crypto.randomUUID(); const q = await SB.from('teklifler').insert({id, user_id:CUR.id, yazan:CUR.full_name||CUR.email, durum:'taslak', ...alan}); if (!q.error) TK.kayitId = id; return q; })();
+  const eskiMi = !!T.kayitId;
+  const r = T.kayitId ? await SB.from('teklifler').update(alan).eq('id', T.kayitId)
+    : await (async()=>{ const id = crypto.randomUUID(); const q = await SB.from('teklifler').insert({id, user_id:CUR.id, yazan:CUR.full_name||CUR.email, durum:'taslak', ...alan}); if (!q.error) T.kayitId = id; return q; })();
   if (r.error){ showToast('Kaydedilemedi: '+r.error.message, true); if (OZ_SAYFA.includes(currentView())) tkGeriAl(); return 'hata'; }
-  tkSave(); if (!pdf) showToast(eskiMi ? `"${ad}" güncellendi.` : (yalnizPk?'Packing list':'Teklif')+' kaydedildi. Teklifler sayfasında görünür.');
+  if (ayri) T.kayitImza = svImzaL(Object.assign({}, T, {sevk:veri.sevk, musteri:veri.musteri}));
+  if (TK===T) tkSave(); else try{ localStorage.setItem(ayri ? SV_TASLAK : TK_KEY, JSON.stringify(T)); }catch(e){}
+  if (!pdf) showToast(eskiMi ? `"${ad}" güncellendi.` : (yalnizPk?'Packing list':'Teklif')+' kaydedildi. Teklifler sayfasında görünür.');
   if (AYAR.sepet && OZ_SAYFA.includes(currentView())) location.hash = '#/teklif';
   else if (TK.modArsiv && OZ_SAYFA.includes(currentView())) tkGeriAl();
   return 'kayitli';
@@ -6747,6 +6971,11 @@ pdfGonderildi = async (id, s)=>{
   if (r.error || !x || x.durum!=='taslak') return; // gönderilmiş, sipariş ya da kaybedilmiş teklifte sorulmaz
   const c = await tkSor('Bu teklifi müşteriye gönderiyor musun?', `Evet dersen "${x.ad}" Teklifler sayfasında cevap bekleyenlere geçer.`, [{v:'evet',ad:'Evet, gönderiyorum',ana:true},{v:'hayir',ad:'Henüz değil'}], true);
   if (c==='evet' && await tklDurumYaz(id, 'gonderildi')) showToast('Teklif cevap bekleyenlere eklendi.');
+};
+svKayitliTeklifler = async ()=>{
+  if (!CUR || CUR.role==='musteri') return [];
+  const r = await SB.from('teklifler').select('*').order('guncelleme',{ascending:false}).limit(100); if (r.error){ showToast('Teklifler okunamadı: '+r.error.message, true); return []; }
+  return (r.data||[]).filter(x=>x.veri && !tklPk(x)).map(x=>({id:x.id, ad:x.ad, veri:x.veri, tarih:new Date(x.guncelleme).toLocaleDateString('tr-TR')}));
 };
 const tklPk = x=>!((x.veri||{}).satirlar||[]).length && !((x.veri||{}).moduller||[]).length && !!(x.veri||{}).sevk; // yalnız packing list: teklif durumu ve tutarı yok
 const tklBekler = x=>x.durum==='gonderildi' && !tklPk(x);
@@ -6805,6 +7034,7 @@ $a('tklListe').addEventListener('click', async e=>{
   if (e.target.closest('[data-tkl-bak]')) tkOnizleGoster(x.veri, x.id);
   if (e.target.closest('[data-tkl-pdf]')) kayitPdf(x.veri, x.id);
   const sevk = e.target.closest('[data-tkl-sevk]');
+  if (sevk && tklPk(x)){ svListeAc(x.veri, x.id); return; } // yalnız packing list: ekrandaki teklif yerinde kalır
   if (sevk || e.target.closest('[data-tkl-ac]')){
     if ((TK.kayitId===x.id ? odaFark()==='oda' : tkDoluMu()) && !confirm(TK_KAPAT_SORU)) return;
     const odali = tkAc(x.veri, x.id);
