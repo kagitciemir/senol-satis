@@ -813,6 +813,13 @@ body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-mu
 .sv-kutu b{font-weight:600}.sv-kutu span{font-weight:400}
 .sv-kutu.tasinir{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.sv-kutu.suruklenen{z-index:3;cursor:grabbing;box-shadow:0 6px 18px rgba(19,42,67,.3)}.sv-kutu.carpisan{background:#fde2e0!important;border-color:#b42318!important}
 #svDuzenle.on{background:var(--accd);color:#fff;border-color:var(--accd)}
+.so-tk-yer .dl-ozet,.so-tk-yer .dl-ozet.acik{position:static;inset:auto;z-index:auto;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.so-tk-yer .dl-ozet .oz-ic,.so-tk-yer .dl-ozet:not(.acik) .oz-ic{display:block;padding:12px 14px}.so-tk-yer .oz-btn2{margin-top:12px}.so-tk-yer .oz-musteri{grid-template-columns:1fr;margin-top:12px}
+body.sayfasiz [data-view="soguk-oda"] .so-side #btnGoSave{background:#134d80;border-color:#134d80;color:#fff}
+@media(min-width:901px){body.sayfasiz [data-view="soguk-oda"] .so-side .side-card{grid-template-columns:repeat(4,1fr)}body.sayfasiz .so-side .side-card .tb-dug{grid-column:1/-1}}
+@media(max-width:900px){body.sayfasiz .so-side .side-card .side-title{display:none!important}}
+@media(max-width:600px){body.sayfasiz [data-view="soguk-oda"]{padding-bottom:190px!important}body.sayfasiz .so-side .side-card #liveTotals{flex:1 1 100%;order:-2}body.sayfasiz .so-side .lt.grand span{display:inline;font-size:12.5px}body.sayfasiz [data-view="soguk-oda"] .so-side .side-card .btn-ghost{flex:1 1 auto;padding:0 6px}body.sayfasiz [data-view="soguk-oda"] .so-side #btnGoSave{display:block!important}body.sayfasiz .so-side .side-card .tb-dug{flex:1 1 100%!important}}
+.lr-ek span{color:#4a5b6e}.so-tknot .lnk{font-weight:600}
 .sv-top:empty{display:none}
 .sv-birak{display:grid;gap:6px;justify-items:center;width:100%;padding:34px 18px;border:2px dashed #b9c8d8;border-radius:14px;background:#f8fafc;color:#4a5b6e;font:14px 'Inter',sans-serif;cursor:pointer;text-align:center}.sv-birak b{font-size:16px;color:#132a43}
 .sv-birak:hover,.sv-birak:focus-visible,.sv-uzerinde .sv-birak{border-color:var(--acc);background:#eef5fb}.sv-uzerinde #svListe{outline:2px dashed var(--acc);outline-offset:6px;border-radius:10px}
@@ -1100,7 +1107,7 @@ body.o3-acik{overflow:hidden}
 .tb-dokum{display:none}
 body.gorevsiz #homeGorevCard,body.sepetsiz .dl-duzen>.dl-ozet-yer{display:none!important}
 body.sepetsiz .dl-duzen.ozetli{display:block;padding-bottom:0}
-body.sayfasiz [data-go="teklif"],body.sayfasiz .save-name-row,[data-view="soguk-oda"] #dlOzKaydet{display:none!important}
+body.sayfasiz [data-go="teklif"],body.sayfasiz .save-name-row,[data-view="soguk-oda"] #dlOzKaydet,body.sayfasiz #btnTkRooms,body.sayfasiz .so-side .dl-ozet-yer,body:not(.sayfasiz) .so-tek{display:none!important}
 /* teklif özetinin içi: diğer bilgiler, satır ekleme, satır açıklaması */
 .oz-det{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #dfe5ec;border-radius:10px;background:#fff;font:500 13px 'Inter',sans-serif;color:#134d80;cursor:pointer;text-align:left}
 .oz-det small{color:#64748b;font-size:12px;font-weight:400;flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1344,16 +1351,21 @@ body.auth-locked #authOverlay{display:flex}
     </div>
         </div>
       </details>
+      <details class="rc-sec" data-sec="teklif" id="soTeklif" hidden><summary><span class="rc-t">Nakliye, montaj, fiyat ve not</span><span class="rc-s" id="sumTeklif"></span></summary>
+        <div class="so-tk-yer" id="soTeklifYer"></div>
+      </details>
     </div>
   </div>
 <aside class="so-side" id="soSide">
   <div class="side-card">
-    <div class="side-title">Bu hesap</div>
+    <div class="side-title">Teklif</div>
     <div id="liveRooms"></div>
     <div id="liveTotals"></div>
     <p class="so-tknot" id="soTkNot" role="status" hidden></p>
     <button class="btn-ghost" id="btnCalcProject" type="button">Döküm</button>
     <button class="btn-ghost" id="btnGoSave" type="button">Kaydet</button>
+    <button class="btn-ghost so-tek" type="button" data-oz-onizle>Önizle</button>
+    <button class="btn-ghost so-tek" type="button" data-oz-pdf>PDF kaydet</button>
     <button class="btn-tk" id="btnTkRooms" type="button">+ Teklife ekle</button>
     <button class="btn-ghost tb-dug" type="button" data-tablo-teklif>Tablo teklif<i> (PDF / Excel)</i></button>
   </div>
@@ -3036,7 +3048,7 @@ function olcuOdak(){ if (matchMedia('(min-width:901px)').matches){ const i = doc
 document.getElementById('btnAddSharedWall').onclick = addSharedWall;
 function soDokumAc(ac){ document.getElementById('soDokum').hidden = !ac; if (ac) document.getElementById('soDokum').scrollTop = 0; }
 document.getElementById('btnDokumKapat').onclick = ()=>soDokumAc(false);
-document.getElementById('btnCalcProject').onclick = ()=>{ calcProject(); soDokumAc(true); };
+document.getElementById('btnCalcProject').onclick = ()=>{ calcProject(); soToplamCiz(); soDokumAc(true); };
 document.getElementById('btnGoSave').onclick = ()=>document.getElementById('tkKaydet').click(); // tek Kaydet: teklif odalarıyla saklanır
 document.getElementById('projCoolDiscount').addEventListener('input', refreshAllCoolBoxes);
 document.getElementById('btnProjSave').onclick = saveProject;
@@ -3112,21 +3124,37 @@ function renderLiveSummary(){
     <div class="lt"><span>Ara toplam (KDV hariç)</span><b>${fmt(pr.combinedNet)}</b></div>
     <div class="lt"><span>KDV %${fmtNum(pr.kdvOrani,0)}</span><b>${fmt(pr.kdvTutari)}</b></div>` : '') + `
     <div class="lt grand"><span>${pr.yurtIci ? 'Genel toplam (KDV dahil)' : "Genel toplam (KDV'siz)"}</span><b>${fmt(pr.grandTotal)}</b></div>`;
+  soToplamCiz();
 }
 function escHtml(t){ return String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Fiyat kutusunun toplamı teklifin toplamıdır: odalar + nakliye, montaj gibi satırlar + elle yazılan fiyatın farkı
+function soToplamCiz(){
+  const pr = projectState.lastResult, el = document.getElementById('liveTotals'); if (AYAR.sepet || SV_TEKLIF || !pr || !el) return;
+  const kutu = document.getElementById('liveRooms'); kutu.querySelectorAll('.lr-ek').forEach(x=>x.remove()); if (!TK.satirlar.length) return;
+  const t = tkTotals(), tut = l=>tkRound((+l.miktar||0)*(+l.fiyat||0)), oda = TK.satirlar.some(l=>l.kaynak==='oda') ? pr.combinedNet : 0;
+  if (!oda && !odaDolu()) kutu.innerHTML = '';
+  const ek = TK.satirlar.filter(l=>(l.kaynak!=='oda' || /^Nakliye/i.test(l.ad)) && tut(l)).map(l=>[l.ad, tut(l)]), fark = tkRound(t.ara-oda-ek.reduce((a,x)=>a+x[1],0));
+  if (Math.abs(fark)>.05) ek.push([{oda:'Teklifteki eski hâliyle fark', fiyat:'Kayıtlı fiyatla fark'}[odaFark()] || 'Elle yazılan fiyat farkı', fark]);
+  kutu.insertAdjacentHTML('beforeend', ek.map(([ad,x])=>`<div class="lr lr-ek"><span>${escHtml(ad)}</span><b>${fmt(x)}</b></div>`).join(''));
+  const sat = (ad,x)=>`<div class="lt"><span>${ad}</span><b>${fmt(x)}</b></div>`, ayri = t.kdv || t.otv;
+  el.innerHTML = (ayri ? sat('Ara toplam (KDV hariç)', t.ara)+(t.otv?sat('ÖTV %6,7', t.otv):'')+(t.kdv?sat('KDV %20', t.kdv):'') : '') + `<div class="lt grand"><span>${TK.kdv!==false ? 'Genel toplam (KDV dahil)' : "Genel toplam (KDV'siz)"}</span><b>${fmt(t.genel)}</b></div>`;
+  // Döküm'ün altında da aynı toplam: oda dışındaki satırlar ayrı ayrı yazılır
+  if (!oda) return; const ds = (ad,x,c)=>`<div class="sum-line${c||''}"><span class="lbl">${escHtml(ad)}</span><span class="val">${fmt(x)}</span></div>`;
+  document.getElementById('projReceiptSummary').innerHTML = (ek.length ? ds('Odalar', oda)+ek.map(([ad,x])=>ds(ad,x)).join('') : '') + (ayri ? ds('Ara Toplam (KDV Hariç)', t.ara)+(t.otv?ds('ÖTV (%6,7)', t.otv):'')+(t.kdv?ds('KDV (%20)', t.kdv):'') : '') + ds(TK.kdv!==false ? 'Genel Toplam (KDV Dahil)' : "Genel Toplam (KDV'siz — İhracat)", t.genel, ' grand');
+}
 let _liveT = null;
 function liveCalc(){
   clearTimeout(_liveT);
   _liveT = setTimeout(()=>{
     if (projectState.rooms.length) calcProject();
-    renderLiveSummary();
+    odaEsitle(); renderLiveSummary();
     updateRoomSummaries();
     o3Guncelle();
     odaTeklifNotu(); soMusCiz(); odaTaslakYaz();
   }, 120);
 }
 ['input','change','click'].forEach(ev=>document.querySelector('[data-view="soguk-oda"]').addEventListener(ev, e=>{
-  if (e.target.closest('#soSide')) return;
+  if (e.target.closest('#soSide,#dlOzet')) return;
   liveCalc();
 }));
 
@@ -5101,7 +5129,17 @@ document.getElementById('btnTkRooms').addEventListener('click', async ()=>{
   if (document.getElementById('tkSorKutu')) return;
   if (await odaYenileSor()==='yeni' && await odaYurtSor()) odaTeklifeYaz();
 });
-function odaTeklifeYaz(){
+// Teklif ayrı bir adım değil (patron 2026-12-24): oda değiştikçe teklifteki satırları da yenilenir, ekranda tek toplam durur.
+// Kendiliğinden yazılmayan üç durum, hepsinde fiyat kutusunda düğmeli not çıkar: oda satırında elle fiyat/yazı var · kayıt açıldı ve bugünkü fiyat farklı · eski teklifin odası saklanmamış
+function odaEsitle(){
+  if (AYAR.sepet || SV_TEKLIF || ODA_TASLAK_SON===null || currentView()!=='soguk-oda' || !odaDolu()) return;
+  const yurt = projectState.yurtIci!==false; if ((TK.kdv!==false)!==yurt){ TK.kdv = yurt; tkSave(); }
+  if (ODA_EKLI ? odaFark()==='fiyat' || odaElleMi() : TK.satirlar.some(l=>l.kaynak==='oda')) return;
+  if (ODA_EKLI && odaImza(tkRoomLines(true))===ODA_EKLI.imza) return;
+  const eskiFiyat = ODA_EKLI && ODA_EKLI.acilis && ODA_EKLI.acilis!==ODA_EKLI.imza;
+  odaTeklifeYaz(true); if (eskiFiyat) showToast('Oda değişti: teklif bugünkü fiyat listesiyle hesaplandı.');
+}
+function odaTeklifeYaz(sessiz){
   const l = tkRoomLines(); if (!l.length){ showToast('Önce oda ölçülerini yazın.', true); return; }
   const yeni = l.map(x=>tkPrep(Object.assign({}, x, {kaynak:'oda'})));
   const eski = TK.satirlar.filter(x=>x.kaynak==='oda'), yer = eski.length ? TK.satirlar.indexOf(eski[0]) : TK.satirlar.length;
@@ -5114,7 +5152,7 @@ function odaTeklifeYaz(){
   yeni.filter(y=>y.odaMerk && (TK.odaBag||{})[y.id]).forEach(y=>tkOdaBagla(y.id, true));
   { const o = eski.find(x=>/^Nakliye/i.test(x.ad) && +x.fiyat>0), y = yeni.find(tkNakliyeBos); if (o && y) Object.assign(y, {ad:o.ad, aciklama:o.aciklama, miktar:o.miktar, birim:o.birim, fiyat:o.fiyat}); } // elle yazılan nakliye fiyatı kaybolmaz
   ODA_EKLI = {imza:odaImza(l), satir:odaSatirImza(yeni), idler:yeni.map(y=>y.id)};
-  odaPaketYaz(); tkSirala(); tkSave(); odaTeklifNotu(); showToast(eski.length ? 'Soğuk oda kalemleri teklifte güncellendi.' : `${yeni.length} kalem teklife eklendi.`);
+  odaPaketYaz(); tkSirala(); tkSave(); odaTeklifNotu(); if (sessiz!==true) showToast(!AYAR.sepet ? 'Teklif yeniden hesaplandı.' : eski.length ? 'Soğuk oda kalemleri teklifte güncellendi.' : `${yeni.length} kalem teklife eklendi.`);
 }
 // Teklife eklenen oda sonradan değişti mi? (bu oturumda eklenen odalar izlenir)
 let ODA_EKLI = null, ODA_BAYAT = ''; // ODA_EKLI: teklife en son yazılan odalar (imza), yazılan satırların id'si ve hâli
@@ -5159,10 +5197,12 @@ function odaPaketAc(p){
   renderRoomList(); renderSharedWallSection(); calcProject(); liveCalc();
 }
 // Soğuk oda sayfasının üstünde: hangi müşterinin teklifi açık, kayıtlı mı (patron 2026-12-23: yeni müşterinin odası eski teklifin üstüne yazılıyordu)
+// Kayıttan sonra teklif değişti mi? Son kaydedilen hâlin parmak izi TK.kayitOz'da durur (kayda yazılmaz)
+function tkOz(t){ return odaImza([{tip:JSON.stringify([t.musteri,t.proje,t.ilgili,t.iletisim,t.not,t.dil,t.kdv!==false,t.moduller,t.elle].map(x=>x||'')), fiyat:0}, ...(t.satirlar||[]).map(l=>({tip:[l.tip,l.birim,l.isk,l.posElle].join('|'), ad:l.ad, aciklama:l.aciklama, fiyat:+l.fiyat||0, miktar:l.miktar}))]); }
 function soMusCiz(){
   const i = document.getElementById('soMusteri'), d = document.getElementById('soDurum'); if (!i || !d) return;
   if (document.activeElement!==i && i.value!==(TK.musteri||'')) i.value = TK.musteri||'';
-  d.textContent = !(TK.kayitId || tkDoluMu()) ? '' : [String(TK.proje||'').trim(), TK.kayitId ? 'Kayıtlı teklif' : 'Henüz kaydedilmedi'].filter(Boolean).join(' · ');
+  d.textContent = !(TK.kayitId || tkDoluMu()) ? '' : [String(TK.proje||'').trim(), TK.kayitId ? (TK.kayitOz && TK.kayitOz!==tkOz(TK) ? 'Kaydedilmemiş değişiklik var' : 'Kayıtlı teklif') : 'Henüz kaydedilmedi'].filter(Boolean).join(' · ');
 }
 function teklifSifirla(){ TK = tkEmpty(); ozAc(false); odaBosalt(); tkSave(); renderTeklif(); if (currentView()==='dolaplar') renderDolaplar(); }
 function yeniTeklif(){
@@ -5189,7 +5229,7 @@ const TK_KAPAT_SORU = 'Ekranda açık olan teklif kapansın mı? Kaydetmediğin 
 function tkDoluMu(){ return !!(TK.satirlar.length || tkMods().length || svEkVar() || odaDolu()); }
 function tkAc(veri, id){ // kayıtlı teklif: satırlar + odalar
   TK = Object.assign(tkEmpty(), JSON.parse(JSON.stringify(veri)), {kayitId:id});
-  const odali = odaGeriAc(); odaYurtEsitle(); tkSave(); return odali;
+  const odali = odaGeriAc(); odaYurtEsitle(); TK.kayitOz = tkOz(TK); tkSave(); return odali;
 }
 function odaElleMi(){ const m = new Map(TK.satirlar.map(l=>[l.id,l])); return !ODA_EKLI || odaSatirImza(ODA_EKLI.idler.map(id=>m.get(id)).filter(Boolean))!==ODA_EKLI.satir; }
 function odaSatirImza(l){ return odaImza(l.filter(x=>!/^Nakliye/i.test(x.ad))); } // nakliye fiyatı güncellemede korunur, elle değişiklik sayılmaz
@@ -5212,14 +5252,21 @@ async function odaKayitHazir(){
 }
 // Teklife nakliye gibi satır eklenince oda toplamı ile teklif toplamı ayrılır: hangisinin ne olduğu yazılır
 function odaToplamAd(){
+  if (!AYAR.sepet){ renderLiveSummary(); return; }
   const e = document.querySelector('#liveTotals .lt.grand span'), b = document.querySelector('#soSide .side-title'), pr = projectState.lastResult; if (!e || !pr) return;
   const ayri = odaDolu() && TK.satirlar.length>0 && !tkMods().length && Math.abs(tkTotals().genel-pr.grandTotal)>0.02;
   e.textContent = (ayri ? 'Yalnız odalar' : 'Genel toplam') + (pr.yurtIci ? ' (KDV dahil)' : " (KDV'siz)"); if (b) b.textContent = ayri ? 'Yalnız oda' : 'Bu hesap';
 }
+function odaNot(b){
+  const d = ad=>` <button class="lnk" type="button" data-uy="oda-guncelle">${ad}</button>`;
+  if (!ODA_EKLI && odaDolu() && TK.satirlar.some(l=>l.kaynak==='oda')) return '<b>Yazdığın oda teklife girmedi.</b> Bu eski teklifin kendi oda satırları duruyor.'+d('Bu odayla değiştir');
+  if (ODA_EKLI && odaDolu() && !ODA_EKLI.idler.some(id=>TK.satirlar.some(l=>l.id===id))) return '<b>Bu oda teklifte yok.</b> Oda satırını sildin.'+d('Teklife ekle');
+  return b==='oda' ? (odaDolu() ? '<b>Oda değişti, teklifte elle yazdığın fiyat duruyor.</b>'+d('Yeniden hesapla') : '<b>Oda ölçüsü boş.</b> Teklifte önceki hâli duruyor.') : b==='fiyat' ? '<b>Bugünkü fiyat farklı.</b> Teklif kaydedildiği fiyatla duruyor.'+d('Bugünkü fiyata çevir') : '';
+}
 function odaTeklifNotu(){
   odaToplamAd();
   const el = document.getElementById('soTkNot'), b = odaFark(), eksik = [...new Set(projectState.rooms.filter(panelFiyatYok).map(r=>r.thickness))];
-  el.innerHTML = [eksik.length ? `<b>${eksik.join(', ')} mm panel fiyatı listede yok.</b> Bu toplam eksik.` : '', fiyatFarkHtml(), b==='oda' ? '<b>Oda değişti.</b> Teklifte eski hâli duruyor, "Teklifi güncelle"ye basın.' : b==='fiyat' ? '<b>Bugünkü fiyat farklı.</b> Teklif kaydedildiği fiyatla duruyor. Yeni fiyat için "Teklifi güncelle"ye basın.' : ''].filter(Boolean).join('<br>');
+  el.innerHTML = [eksik.length ? `<b>${eksik.join(', ')} mm panel fiyatı listede yok.</b> Bu toplam eksik.` : '', fiyatFarkHtml(), !AYAR.sepet ? odaNot(b) : b==='oda' ? '<b>Oda değişti.</b> Teklifte eski hâli duruyor, "Teklifi güncelle"ye basın.' : b==='fiyat' ? '<b>Bugünkü fiyat farklı.</b> Teklif kaydedildiği fiyatla duruyor. Yeni fiyat için "Teklifi güncelle"ye basın.' : ''].filter(Boolean).join('<br>');
   el.hidden = !el.innerHTML;
   if (b!==ODA_BAYAT){ ODA_BAYAT = b; dlOzetCiz(); if (currentView()==='teklif') renderTkTotals(); }
 }
@@ -5239,7 +5286,7 @@ function tkSor(baslik, metin, dugmeler, vazgecsiz){
 function tkNakliyeBos(l){ return /^Nakliye/i.test(String(l.ad||'')) && !(+l.fiyat>0); } // fiyatı yazılmamış nakliye müşteriye çıkmaz
 function tkUyarilar(list){
   const u = [], ok = TK.uyariOk||{}, zAd = z=>z==='NEG'?'negatif':'pozitif', acilir = !!TK.modArsiv || tkMods().length>0;
-  { const f = odaFark(); if (f) u.push({k:'oda', y:f==='oda' ? 'Soğuk oda değişti, teklifte eski ölçü ve fiyat duruyor.' : 'Teklif kaydedildiği günkü fiyatla duruyor, bugünkü hesap farklı.', d:[{e:'oda-guncelle', ad:f==='oda' ? 'Odayı güncelle' : 'Bugünkü fiyata çevir'}]}); }
+  { const f = AYAR.sepet && odaFark(); if (f) u.push({k:'oda', y:f==='oda' ? 'Soğuk oda değişti, teklifte eski ölçü ve fiyat duruyor.' : 'Teklif kaydedildiği günkü fiyatla duruyor, bugünkü hesap farklı.', d:[{e:'oda-guncelle', ad:f==='oda' ? 'Odayı güncelle' : 'Bugünkü fiyata çevir'}]}); }
   list.filter(l=>l.eksikF!=null && +l.fiyat===+l.eksikF).forEach(l=>u.push({k:'eksik', y:`${l.ad}: ${l.eksikNot}, tutar eksik. Birim fiyatı elle yazın.`, d:[]}));
   ['POZ','NEG'].forEach(z=>{
     const dolapM = list.find(l=>l.merkSis && l.zone===z), odaM = list.find(l=>l.tip==='sogutma' && l.odaSis===z);
@@ -5317,8 +5364,11 @@ function ozBilgiHtml(){
   const dolu = [TK.ilgili, TK.iletisim, TK.dil==='en'?'İngilizce teklif':'', TK.not?'not var':''].filter(Boolean).join(' · ');
   return `<button type="button" class="oz-det" data-oz-bilgi aria-expanded="${OZ_BILGI}">İlgili kişi, not, dil<small>${escHtml(OZ_BILGI?'':dolu)}</small><span aria-hidden="true">${OZ_BILGI?'▴':'▾'}</span></button>`
     + (OZ_BILGI ? `<div class="oz-bilgi"><input id="dlOzIlgili" placeholder="İlgili kişi" value="${escHtml(TK.ilgili||'')}" aria-label="İlgili kişi"><input id="dlOzIletisim" placeholder="Telefon / e-posta" value="${escHtml(TK.iletisim||'')}" aria-label="Telefon ya da e-posta"><textarea class="tam" id="dlOzNot" rows="2" placeholder="Not (teklifin altına yazılır). Örn. Tesisat, montaj, freon gaz hariçtir." aria-label="Teklif notu">${escHtml(TK.not||'')}</textarea><select class="tam" id="dlOzDil" aria-label="Teklif dili"><option value="tr">Teklif dili: Türkçe</option><option value="en"${TK.dil==='en'?' selected':''}>Teklif dili: İngilizce</option></select></div>` : ''); }
-function ozAc(ac){ const el = document.getElementById('dlOzet'); el.classList.toggle('acik', ac); document.body.classList.toggle('oz-acik', ac); if (ac) el.scrollTop = 0; }
+function ozAc(ac){ if (!AYAR.sepet){ const d = document.getElementById('soTeklif'); if (ac!==d.open) d.open = ac; return; } const el = document.getElementById('dlOzet'); el.classList.toggle('acik', ac); document.body.classList.toggle('oz-acik', ac); if (ac) el.scrollTop = 0; }
 function ozOdak(id, f){ const y = document.querySelector(`#dlOzet [data-oz-s="l"][data-id="${CSS.escape(id)}"] [data-oz-f="${f}"]`); if (y){ y.scrollIntoView({block:'center'}); y.focus(); if (y.select) y.select(); } }
+async function soOnizle(){ if (AYAR.sepet || await odaKayitHazir()){ if (!TK.satirlar.length && !tkMods().length){ showToast('Önce oda ölçülerini yazın.', true); return; } tkOnizleGoster(JSON.parse(JSON.stringify(tkPdfVerisi()))); } } // oda değiştiyse müşteriye eski ölçü gitmesin
+function soPdf(){ if (AYAR.sepet) tkPdfKaydet(tkPdfVerisi()); else teklifPdf(()=>tkPdfKaydet(tkPdfVerisi())); }
+document.getElementById('soSide').addEventListener('click', e=>{ if (e.target.closest('#dlOzet')) return; if (e.target.closest('[data-oz-onizle]')) soOnizle(); if (e.target.closest('[data-oz-pdf]')) soPdf(); });
 function tkHizli(k){ // hizmet ya da boş satır ekler; fiyatı boş nakliye zaten varsa yenisini açmaz
   let l = k==='nakliye' && TK.satirlar.find(tkNakliyeBos);
   if (!l){ l = tkPrep(Object.assign({fiyat:0}, TK_QUICK[k])); TK.satirlar.push(l); tkSave(); }
@@ -5389,6 +5439,16 @@ function dlOzetCiz(){
     + ((plan.ekstralar||[]).length ? `<div class="oz-k"><div class="oz-baslik">Ekstralar</div>${plan.ekstralar.map(x=>`<label class="oz-tik"><input type="checkbox" data-ekstra="${x.k}"${(TK.ekstra||{})[x.k]?' checked':''}> ${escHtml(x.ad)} · ${fmtNum(x.miktar,0)} ${x.birim==='M'?'m':'adet'}${x.fiyat?' × '+fmt(x.fiyat):''}</label>`).join('')}</div>` : '')
     + hizmet.map(l=>`<div class="oz-k">${satir({tur:'s', key:l.elleKey, l})}</div>`).join('');
   const digerHtml = satirlarG.filter(l=>!kullanilan.has(l) && !odaBagli(l)).map(l=>`<div class="oz-k">${satir({tur:'l', id:l.id, l, sil:'data-oz-lsil', miktarAttr:'data-oz-lmiktar'})}</div>`).join('');
+  if (!AYAR.sepet){
+    const nk = TK.satirlar.filter(l=>l.kaynak!=='oda' || /^Nakliye/i.test(l.ad)), say = nk.filter(l=>+l.fiyat>0);
+    document.getElementById('sumTeklif').textContent = [uyS?`${uyS} uyarı`:'', say.length ? say.map(l=>String(l.ad).replace(/ bedeli$/i,'')).join(' · ') : nk.length ? 'Nakliye fiyatı yazılmadı' : 'Ek satır yok', ODA_EKLI && odaElleMi() ? 'elle fiyat' : ''].filter(Boolean).join(' · ');
+    el.innerHTML = `<div class="oz-ic">${uyHtml}<div class="oz-ekle"><span>Satır ekle:</span>${[['nakliye','Nakliye'],['montaj','Montaj'],['tesisat','Tesisat (m)'],['freon','Freon gaz'],['bos','Boş satır']].map(([k,a])=>`<button type="button" class="chip" data-oz-q="${k}">${a}</button>`).join('')}</div>
+      ${n ? `<div class="oz-sutun"><span>Adet</span><span>İsk. %</span><span>Birim €</span><span>Tutar</span></div>`+kalemHtml+digerHtml+sogHtml : ''}
+      <div class="oz-musteri"><input id="dlOzProje" placeholder="Proje adı" value="${escHtml(TK.proje||'')}" aria-label="Proje adı"></div>${ozBilgiHtml()}
+      ${n ? '<div class="oz-btn2"><button class="btn-ghost" type="button" data-oz-kopya>Metni kopyala</button><button class="btn-ghost" type="button" data-go="sevkiyat">Packing list</button></div>' : ''}</div>`;
+    if (odak){ const y = el.querySelector(odak); if (y){ y.focus(); if (y.select) y.select(); } }
+    return;
+  }
   el.classList.toggle('bos', !n);
   if (!n && el.classList.contains('acik')){ el.classList.remove('acik'); document.body.classList.remove('oz-acik'); }
   el.innerHTML = `<button type="button" class="oz-bas" data-oz-ac><span class="oz-geri" aria-hidden="true">←</span><span class="oz-bas-sol"><span class="oz-yazi">Teklif özeti · </span>${n} kalem${uyS?`<span class="oz-uyn">${uyS} uyarı</span>`:''}</span><span class="oz-bas-sag">${fmt(t.genel)}<span class="oz-ok" aria-hidden="true">›</span></span></button>
@@ -5410,10 +5470,10 @@ document.getElementById('dlOzet').addEventListener('click', e=>{
   const oq = e.target.closest('[data-oz-q]'); if (oq){ tkHizli(oq.dataset.ozQ); return; }
   const oa = e.target.closest('[data-oz-ack]'); if (oa){ const id = oa.closest('[data-oz-s]').dataset.id; if (!OZ_ACK.delete(id)){ OZ_ACK.add(id); dlOzetCiz(); ozOdak(id, 'aciklama'); } else dlOzetCiz(); return; }
   const ot = e.target.closest('[data-oz-tasi]'); if (ot){ tkTasi(ot.closest('[data-oz-s]').dataset.id, +ot.dataset.ozTasi); return; }
-  if (e.target.closest('[data-oz-onizle]')){ (async()=>{ if (AYAR.sepet || await odaKayitHazir()) tkOnizleGoster(JSON.parse(JSON.stringify(tkPdfVerisi()))); })(); return; } // oda değiştiyse müşteriye eski ölçü gitmesin
+  if (e.target.closest('[data-oz-onizle]')){ soOnizle(); return; }
   if (e.target.closest('[data-oz-kopya]')){ const k = TK; TK = tkPdfVerisi(); const t = tkText(); TK = k; tkKopyala(t); return; }
   const uh = e.target.closest('[data-unite-hepsi]'); if (uh){ tkUniteHepsi(uh.dataset.uniteHepsi==='tek', uh.dataset.zone); tkSave(); return; }
-  if (e.target.closest('[data-oz-pdf]')){ if (AYAR.sepet) tkPdfKaydet(tkPdfVerisi()); else teklifPdf(()=>tkPdfKaydet(tkPdfVerisi())); return; }
+  if (e.target.closest('[data-oz-pdf]')){ soPdf(); return; }
   if (e.target.id==='dlOzKaydet' || e.target.closest('[data-oz-kaydet]')){ document.getElementById('tkKaydet').click(); return; }
   if (e.target.id==='dlOzTemizle'){ yeniTeklif(); return; }
   if (e.target.closest('[data-oz-lsil]')){ const id = e.target.closest('[data-oz-s]').dataset.id; TK.satirlar = TK.satirlar.filter(x=>x.id!==id); tkSave(); return; }
@@ -6537,6 +6597,7 @@ function currentView(){
   return v;
 }
 function routeParam(){ return decodeURIComponent((location.hash.match(/^#\/[\w-]+\/(.+)$/)||[])[1]||''); }
+document.getElementById('soTeklif').hidden = AYAR.sepet;
 const OZ_SAYFA = AYAR.dolapSepet ? ['dolaplar','sogutma','soguk-oda'] : ['soguk-oda'];
 function showView(){
   { const oz = document.getElementById('dlOzet'); if (oz) oz.classList.remove('acik'); document.body.classList.remove('oz-acik'); }
@@ -6546,7 +6607,7 @@ function showView(){
   window.scrollTo(0,0);
   if (v==='soguk-oda') liveCalc();
   // Teklif özeti tek: dolap, soğutma ve soğuk oda sayfalarında aynı özet durur
-  if (OZ_SAYFA.includes(v)){ if (TK.modArsiv) tkGeriAl(); const yer = document.querySelector(`[data-oz-yer="${v}"]`), oz = document.getElementById('dlOzet'); if (yer && oz && oz.parentElement!==yer) yer.appendChild(oz); dlOzetCiz(); }
+  if (OZ_SAYFA.includes(v)){ if (TK.modArsiv) tkGeriAl(); const yer = !AYAR.sepet && v==='soguk-oda' ? document.getElementById('soTeklifYer') : document.querySelector(`[data-oz-yer="${v}"]`), oz = document.getElementById('dlOzet'); if (yer && oz && oz.parentElement!==yer) yer.appendChild(oz); dlOzetCiz(); }
   if (v==='dolaplar') renderDolaplar();
   if (v==='sogutma') renderSogutma();
   if (v==='teklif') renderTeklif();
@@ -6719,7 +6780,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '28586eec4eb3bb9f';
+const APP_SURUM = '2e1aae19ed2792a0';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -6933,7 +6994,7 @@ async function tkKaydetYap(pdf){ // pdf: PDF alınırken sessiz kayıt {odaAtla,
   if (!ad){ showToast('Kaydetmek için müşteri veya proje adı yazın.', true); const oz = OZ_SAYFA.includes(currentView()), yer = !oz ? 'tkMusteri' : !AYAR.sepet && currentView()==='soguk-oda' && !document.body.classList.contains('oz-acik') ? 'soMusteri' : 'dlOzMusteri'; if (yer==='dlOzMusteri') ozAc(true); if ($a(yer)) $a(yer).focus(); return false; }
   if (tkMods().length) tkModAktar(true);
   const T = TK, ayri = !!SV_TEKLIF; // kayıt sürerken başka sayfaya geçilirse kayıt no yanlış belgeye yazılmasın
-  const veri = JSON.parse(JSON.stringify(TK)); delete veri.kayitId; delete veri.gonderim; delete veri.kayitImza;
+  const veri = JSON.parse(JSON.stringify(TK)); delete veri.kayitId; delete veri.gonderim; delete veri.kayitImza; delete veri.kayitOz;
   const alan = {ad, toplam:pdf && pdf.toplam!=null ? pdf.toplam : tkTotals().genel, veri, guncelleme:new Date().toISOString()};
   // Kayıtlı teklifte müşteri ya da proje adı değiştiyse eskisinin üstüne yazmadan önce sorulur
   if (T.kayitId){
@@ -6953,6 +7014,7 @@ async function tkKaydetYap(pdf){ // pdf: PDF alınırken sessiz kayıt {odaAtla,
     : await (async()=>{ const id = crypto.randomUUID(); const q = await SB.from('teklifler').insert({id, user_id:CUR.id, yazan:CUR.full_name||CUR.email, durum:'taslak', ...alan}); if (!q.error) T.kayitId = id; return q; })();
   if (r.error){ showToast('Kaydedilemedi: '+r.error.message, true); if (OZ_SAYFA.includes(currentView())) tkGeriAl(); return 'hata'; }
   if (ayri) T.kayitImza = svImzaL(Object.assign({}, T, {sevk:veri.sevk, musteri:veri.musteri}));
+  else T.kayitOz = tkOz(Object.assign({}, T, veri));
   if (TK===T) tkSave(); else try{ localStorage.setItem(ayri ? SV_TASLAK : TK_KEY, JSON.stringify(T)); }catch(e){}
   if (!pdf) showToast(eskiMi ? `"${ad}" güncellendi.` : (yalnizPk?'Packing list':'Teklif')+' kaydedildi. Teklifler sayfasında görünür.');
   if (AYAR.sepet && OZ_SAYFA.includes(currentView())) location.hash = '#/teklif';
