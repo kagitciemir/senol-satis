@@ -824,6 +824,18 @@ body.sayfasiz [data-view="soguk-oda"] .so-side #btnGoSave{background:#134d80;bor
 .sv-top:empty{display:none}
 .sv-birak{display:grid;gap:6px;justify-items:center;width:100%;padding:34px 18px;border:2px dashed #b9c8d8;border-radius:14px;background:#f8fafc;color:#4a5b6e;font:14px 'Inter',sans-serif;cursor:pointer;text-align:center}.sv-birak b{font-size:16px;color:#132a43}
 .sv-birak:hover,.sv-birak:focus-visible,.sv-uzerinde .sv-birak{border-color:var(--acc);background:#eef5fb}.sv-uzerinde #svListe{outline:2px dashed var(--acc);outline-offset:6px;border-radius:10px}
+#svInv{scroll-margin-top:70px}.iv-ne{margin:6px 0 14px;font-size:13px;color:#4a5b6e}
+.iv-r{display:grid;grid-template-columns:30px minmax(0,1fr) 64px 130px 130px 32px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef2f6;font-size:14px}.iv-r.bas{border:0;padding:16px 0 6px;font-size:12px;color:#4a5b6e}
+.iv-r>*{min-width:0}.iv-r input{height:36px;border:1px solid #dbe3ec;border-radius:8px;padding:4px 8px;font:14px 'Inter',sans-serif;color:#132a43;width:100%;min-width:0;background:#fff}.iv-r input:focus,.iv-banka textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(32,112,176,.15)}.iv-r input.bos{border-color:#f0b26b;background:#fffaf3}
+.iv-r .sag{text-align:right;font-variant-numeric:tabular-nums}.iv-r .ort{text-align:center}.iv-x{border:0;background:none;color:#64748b;font-size:18px;width:32px;height:36px;cursor:pointer;border-radius:8px}.iv-x:hover,.iv-x:focus-visible{background:#fdecec;color:#b42318}
+.iv-top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;border-top:1px solid #132a43;padding:12px 0;font-size:14px;color:#4a5b6e}.iv-top b{color:#132a43;font-size:16px}
+.iv-banka{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4a5b6e;margin-top:8px;max-width:560px}.iv-banka textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font:14px/1.45 'Inter',sans-serif;color:#132a43;resize:vertical}.iv-banka textarea.bos{border-color:#f0b26b;background:#fffaf3}
+@media(max-width:620px){.iv-r.bas{display:none}.iv-r{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 32px;gap:8px}.iv-r .iv-ad{grid-column:2/4}.iv-r .iv-x{grid-column:4;grid-row:1}.iv-r .iv-mik{grid-column:2;grid-row:2}.iv-r .iv-fiy{grid-column:3;grid-row:2}.iv-r .iv-tut{grid-column:2/4;grid-row:3}.iv-r input,.iv-banka textarea{font-size:16px}.iv-r .iv-mik span::after{content:' adet'}}
+.svi{font-family:'Inter',Arial,sans-serif;color:#132a43;font-size:12px;width:714px;min-height:1020px;display:flex;flex-direction:column}.svi-ust{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.svi-ust img{height:66px;order:2}.svi-ust b{font-size:13.5px}.svi-ust p{margin:3px 0 0;color:#334a62}
+.svi h1{font-size:23px;text-align:center;margin:22px 0 20px;letter-spacing:9px;text-indent:9px}.svi-al{display:flex;justify-content:space-between;gap:30px;margin-bottom:22px}.svi-al>div:first-child{width:380px}.svi-al small{display:block;font-size:10.5px;color:#64748b;margin-bottom:3px}.svi-kutu{border:1px solid #64748b;padding:7px 9px;line-height:1.5;white-space:pre-line}
+.svi-no{display:grid;grid-template-columns:auto 150px;gap:6px 14px;align-content:start;padding-top:16px}.svi-no b{text-align:right}.svi-no i{border-bottom:1px solid #64748b;height:16px}
+.svi table{width:100%;border-collapse:collapse}.svi th,.svi td{border:1px solid #64748b;padding:6px 8px;text-align:center}.svi th{background:#eef2f6;font-weight:600}.svi td.m{text-align:left}.svi td.p{text-align:right;white-space:nowrap}.svi tr.t td{font-weight:700}.svi tr.t td.b{border:0}
+.svi-only{margin:10px 0 0;font-weight:600}.svi-alt{display:flex;justify-content:space-between;gap:30px;margin-top:20px}.svi-kg{display:grid;grid-template-columns:auto auto;gap:4px 36px;justify-content:start}.svi-kg b{text-align:right}.svi-alt p{margin:14px 0 0;white-space:pre-line;line-height:1.55}.svi-serit{margin-top:auto;background:#1f6096;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:14px;font-size:11px}
 .sv-disi{margin:0 0 12px;font-size:13px;color:#4a5b6e}.sv-disi summary{cursor:pointer}.sv-disi>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eef2f6}.sv-disi>div:first-of-type{margin-top:8px}.sv-disi .lnk{flex:none;font-size:13px}
 .sv-dnot{margin:0;font-size:13px;color:#4a5b6e}
 .svf{font-family:'Inter',Arial,sans-serif;color:#132a43;font-size:12px;width:1034px}
@@ -1448,8 +1460,26 @@ body.auth-locked #authOverlay{display:flex}
       <button class="btn-ghost" type="button" id="svEkle">+ Paket ekle</button>
       <button class="lnk tk-clear" type="button" id="svTemizle" hidden>Listeyi temizle</button><span class="sp"></span>
       <button class="btn-ghost" type="button" id="svKaydetBtn">Kaydet</button>
+      <button class="btn-ghost" type="button" id="svInvAc" aria-expanded="false" aria-controls="svInv">Invoice</button>
       <button class="btn-ghost" type="button" id="svExcel">Excel indir</button>
       <button class="btn-primary" type="button" id="svPdf">PDF kaydet</button>
+    </div>
+  </section>
+  <section class="cat-sec" id="svInv" hidden>
+    <div class="tk-bar"><h3 class="blk-h" style="margin:0">Invoice</h3><button class="lnk" type="button" id="svInvKapat">Kapat</button></div>
+    <p class="iv-ne">Alıcı, adres, ürün ve ağırlıklar packing list'ten gelir. Fiyatları ve fatura numarasını yaz.</p>
+    <div class="tk-grid">
+      <label><span>Fatura no</span><input type="text" id="ivNo" placeholder="Boş kalırsa yeri boş çıkar"></label>
+      <label><span>Fatura tarihi</span><input type="date" id="ivTarih"></label>
+      <label><span>Para birimi</span><select id="ivPara"><option value="USD">Dolar (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Sterlin (GBP)</option></select></label>
+      <label><span>Teslim ve ödeme</span><input type="text" id="ivTeslim"></label>
+    </div>
+    <div id="ivListe"></div>
+    <label class="iv-banka"><span id="ivBankaAd">Banka bilgisi</span><textarea id="ivBanka" rows="5"></textarea></label>
+    <div class="tk-actions">
+      <button class="btn-ghost" type="button" id="ivEkle">+ Satır ekle</button><span class="sp"></span>
+      <button class="btn-ghost" type="button" id="ivExcel">Invoice Excel</button>
+      <button class="btn-primary" type="button" id="ivPdf">Invoice PDF</button>
     </div>
   </section>
   <section class="cat-sec" id="svArac" hidden>
@@ -5547,6 +5577,10 @@ const SV_H_KEY = 'sevk:hafiza';
 let SV_H = (()=>{ try{ return Object.assign({kg:{},kgS:{},olcu:{},h:{}}, JSON.parse(localStorage.getItem(SV_H_KEY))||{}); }catch(e){ return {kg:{},kgS:{},olcu:{},h:{}}; } })();
 // Alıcının adresi bir kez yazılır, aynı alıcı gelince kendiliğinden dolar (bu cihazda; Canias PDF'inde adres yok)
 const svAlAd = ()=>String(svVeri().alici!=null ? svVeri().alici : TK.musteri||'').trim().toLocaleLowerCase('tr');
+// Teklif yeniden hazırlanınca ya da başka alıcıya geçince fiyatın kaderi
+function ivFiyatAl(){ const m = new Map(); (svVeri().paketler||[]).forEach(p=>p.kalem.forEach(k=>{ if (k.fiyat>0 || k.invAd || k.invYok) m.set(k.tr, {fiyat:k.fiyat, invAd:k.invAd, invYok:k.invYok}); })); return m; }
+function ivFiyatKoy(m){ svVeri().paketler.forEach(p=>p.kalem.forEach(k=>{ const v = k.tr && m.get(k.tr); if (v) Object.keys(v).forEach(a=>{ if (v[a] && !k[a]) k[a] = v[a]; }); })); }
+function ivSifirla(){ const S = svVeri(), I = S.inv; if (I) S.inv = Object.assign({para:I.para}, I.teslim ? {teslim:I.teslim} : {}); } // başka işin fiyatı, numarası, ek satırı kalmaz
 function svAdresYaz(){ const a = svAlAd(), S = svVeri(); if (!a) return; SV_H.adres = SV_H.adres||{}; if (S.adres) SV_H.adres[a] = S.adres; else delete SV_H.adres[a]; svHafizaYaz(); }
 function svAdresGetir(){ const S = svVeri(), a = svAlAd(), h = (SV_H.adres||{})[a]; if (h && !S.adres) S.adres = h; else if (S.adres && a && !h) svAdresYaz(); }
 function svHafizaYaz(){ try{ localStorage.setItem(SV_H_KEY, JSON.stringify(SV_H)); }catch(e){} }
@@ -5570,7 +5604,7 @@ function svAyir(){ // teklif kenara çekilir, liste gelir
 }
 function svBirak(){ if (!SV_TEKLIF) return; tkSave(); SV_LISTE = TK; TK = SV_TEKLIF; SV_TEKLIF = null; tkSave(); }
 const svDolu = t=>!!(t && t.sevk && (t.sevk.paketler||[]).length);
-const svImzaL = t=>JSON.stringify([t.musteri||'', t.sevk ? [t.sevk.paketler, t.sevk.alici, t.sevk.adres, t.sevk.yer, ...(t.sevk.irsaliye ? [t.sevk.irsaliye] : [])] : null]);
+const svImzaL = t=>JSON.stringify([t.musteri||'', t.sevk ? [t.sevk.paketler, t.sevk.alici, t.sevk.adres, t.sevk.yer, ...(t.sevk.irsaliye ? [t.sevk.irsaliye] : []), ...(t.sevk.inv ? [t.sevk.inv] : [])] : null]);
 function svTemizMi(t){ return !svDolu(t) || t.kayitImza===svImzaL(t); } // kaydedilmemiş değişiklik yok
 const SV_MOD = 'sevk:mod'; // 'teklif': liste ekrandaki teklife bağlı; boşsa bağımsız
 function svModYaz(m){ try{ localStorage.setItem(SV_MOD, m); }catch(e){} }
@@ -5721,9 +5755,9 @@ function caUrunler(satirlar){
 async function svKaynakKoy(K, alici){
   const S = svVeri(), once = S.kaynak; let ek = false;
   if (once && S.paketler.some(p=>!svElleMi(p))){ const c = await tkSor('Listede ürün var', `Listede "${once.ad}" ürünleri duruyor. Yeni gelenler ne olsun?`, [{v:'yeni',ad:'Yerine koy',ana:true},{v:'ekle',ad:'Üstüne ekle'}]); if (!c) return false; ek = c==='ekle'; }
-  if (String(alici||'').trim() && (!S.alici || (!ek && once && S.alici===once.alici))){ const y = String(alici).trim(); if (S.alici && S.alici!==y){ S.adres = ''; S.irsaliye = ''; } S.alici = y; svAdresGetir(); } // başka alıcının adresi kalmasın
+  if (String(alici||'').trim() && (!S.alici || (!ek && once && S.alici===once.alici))){ const y = String(alici).trim(); if (S.alici && S.alici!==y){ S.adres = ''; S.irsaliye = ''; if (S.inv) S.inv.no = ''; } S.alici = y; svAdresGetir(); } // başka alıcının adresi kalmasın
   if (ek){ S.paketler = [...S.paketler, ...svPaketle(K.satirlar)]; S.kaynak = {ad:once.ad+' + '+K.ad, alici:once.alici, satirlar:[...once.satirlar, ...K.satirlar], disi:[...(once.disi||[]), ...(K.disi||[])]}; S.imza = svImza(); delete S.yer; svPaletNo(); }
-  else { S.kaynak = Object.assign({alici:S.alici||''}, K); svUret(); }
+  else { S.kaynak = Object.assign({alici:S.alici||''}, K); ivSifirla(); svUret(); }
   SV_ACIK = ''; svYenile(); showToast(`"${K.ad}" ürünleri geldi.`); return true;
 }
 async function svPdfYukle(f){
@@ -5850,13 +5884,14 @@ const svElleMi = p=>p.tur==='elle' || !!p.ek;
 function svEkVar(){ return !!TK.sevk && (TK.sevk.paketler||[]).some(p=>svElleMi(p) || (p.ekler||[]).length); }
 function svKalan(p){ return [...(svElleMi(p) ? [p.oz||p] : []), ...(p.ekler||[])]; }
 function svUret(){ const S = svVeri(); S.paketler = [...svPaketle(svSatirlar()), ...(S.paketler||[]).flatMap(svKalan)]; S.imza = svImza(); delete S.yer; svPaletNo(); }
+function svYenidenUret(){ const m = ivFiyatAl(); svUret(); ivFiyatKoy(m); } // aynı teklif: yazılan invoice fiyatları kalır
 function svPaketle(satirlar){
   let out = []; const ek = [], gruplar = []; let grup = null, bitti = false;
   satirlar.forEach(l=>{
     const n = Math.max(0, Math.round(+l.miktar||0)); if (!n) return;
     if (l.tip==='yan'){ if (grup){ grup.y.push([l, n]); bitti = true; } else ek.push({l, n}); return; }
     if (l.tip==='aksesuar'){ ek.push({l, n}); return; }
-    if (l.tip==='oda'){ out.push(...svOdaPaketleri(l, n)); return; }
+    if (l.tip==='oda'){ const o = svOdaPaketleri(l, n); o.forEach(p=>p.kalem.forEach(k=>{ k.oda = 1; })); out.push(...o); return; } // invoice'ta oda tek satırdır
     if (l.tip==='sogutma'){ out.push(...svSogutmaPaketleri(l, n)); return; }
     const o = svOlcuOku(l.ad), p = svPaket(l.tip==='dolap'?'dolap':'diger', [{tr:l.ad, en:svEn(l.ad), adet:1}], {adet:n, net:o, tahmin:o?'':'Ölçüyü yazın'});
     out.push(p); if (l.tip==='dolap'){ if (!grup || bitti || grup.no!==(l.grup||'')){ grup = {no:l.grup||'', d:[], y:[]}; gruplar.push(grup); bitti = false; } grup.d.push(p); }
@@ -5962,7 +5997,7 @@ function renderSevkiyat(){
   svEl('svTemizle').hidden = SV_TEKLIF ? !(P.length || TK.kayitId) : !svEkVar(); svEl('svTemizle').textContent = SV_TEKLIF ? 'Yeni liste' : 'Listeyi temizle'; svEl('svGetir').hidden = svEl('svPdfSec').hidden = !SV_TEKLIF; svEl('svBastan').hidden = !!SV_TEKLIF;
   svEl('svNe').textContent = SV_TEKLIF ? 'Packing list ve araç yerleşimi' : `Bu liste ${[TK.musteri,TK.proje].filter(Boolean).length ? `"${[TK.musteri,TK.proje].filter(Boolean).join(' · ')}" teklifine` : 'ekrandaki teklife'} bağlı`;
   svEl('svToplam').innerHTML = P.length ? `<span>Toplam paket <b>${t.paket}</b></span><span>Hacim <b>${fmtNum(t.m3,1)} m³</b></span><span>Ambalaj <b>${svKg(t.sandik)} kg</b></span><span>Brüt <b>${svKg(t.brut)} kg</b></span>${t.kgEksik||t.olcuEksik?`<span class="sv-eksik">${[t.olcuEksik?`${t.olcuEksik} satırda ölçü`:'', t.kgEksik?`${t.kgEksik} satırda ağırlık`:''].filter(Boolean).join(', ')} yazılmadı</span>`:''}` : '';
-  svAracCiz();
+  svAracCiz(); ivCiz();
 }
 function svSatirHtml(p, i, P){
   const cok = p.kalem.length>1, diger = P.filter(x=>x!==p);
@@ -6098,8 +6133,8 @@ document.getElementById('svPdfDosya').addEventListener('change', e=>{ const f = 
 document.getElementById('svEkle').addEventListener('click', ()=>{ svVeri().paketler.push(svPaket('elle', [{tr:'', elle:'', adet:1}], {tahmin:'Ürün adını ölçüsüyle yaz, örnek: Vesta Açık 260x82x160cm Manav Dolabı'})); svYenile(); setTimeout(()=>{ const l = document.querySelectorAll('#svListe .sv-ad'); if (l.length) l[l.length-1].focus(); }, 20); });
 document.getElementById('svDegisti').addEventListener('click', e=>{
   const d = e.target.closest('[data-svdisi]'); if (d){ const K = svVeri().kaynak, x = K.disi.splice(+d.dataset.svdisi, 1)[0], o = svOlcuOku(x.ad); svVeri().paketler.push(svPaket('elle', [{tr:x.ad, en:svEn(x.ad), adet:1}], {adet:Math.max(1, Math.round(x.adet)), net:o, tahmin:o?'':'Ölçüyü yazın'})); svYenile(); return; }
-  if (!e.target.closest('#svTazele')) return; svUret(); svYenile(); showToast('Paket listesi tekliften yenilendi.'); });
-document.getElementById('svBastan').addEventListener('click', async ()=>{ if (svVeri().paketler.length && !await tkSor('Liste tekliften yeniden hazırlansın mı?', 'Paket birleştirmeleri ve ad değişiklikleri silinir. Yazdığın ölçü ve ağırlıklar hatırlanır, elle eklediğin paketler kalır.', [{v:'e',ad:'Yeniden hazırla',ana:true}])) return; svUret(); svYenile(); });
+  if (!e.target.closest('#svTazele')) return; svYenidenUret(); svYenile(); showToast('Paket listesi tekliften yenilendi.'); });
+document.getElementById('svBastan').addEventListener('click', async ()=>{ if (svVeri().paketler.length && !await tkSor('Liste tekliften yeniden hazırlansın mı?', 'Paket birleştirmeleri ve ad değişiklikleri silinir. Yazdığın ölçü ve ağırlıklar hatırlanır, elle eklediğin paketler kalır.', [{v:'e',ad:'Yeniden hazırla',ana:true}])) return; svYenidenUret(); svYenile(); });
 document.getElementById('svBilgi').addEventListener('change', e=>{
   const S = svVeri(), id = e.target.id, v = e.target.value;
   if (id==='svFirma') S.firma = v; if (id==='svAlici'){ S.alici = v.trim(); svAdresGetir(); } if (id==='svAdres'){ S.adres = v.split('\n').map(x=>x.trim()).filter(Boolean).join('\n'); svAdresYaz(); } if (id==='svIrs') S.irsaliye = v.trim(); if (id==='svTarih') S.tarih = v||svBugun(); if (id==='svDil') S.dil = v;
@@ -6271,6 +6306,104 @@ async function svXlsx(){
   const f = (sz,b)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><name val="Calibri"/><family val="2"/></font>`, ke = s=>`<border><left style="${s}"/><right style="${s}"/><top style="${s}"/><bottom style="${s}"/><diagonal/></border>`, xf = (n,fo,bo,al)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="0" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1">${al}</xf>`, or = '<alignment horizontal="center" vertical="center" wrapText="1"/>', so = '<alignment horizontal="left" vertical="center"/>';
   const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="4">${f(11)}${f(12,1)}${f(18,1)}${f(14,1)}</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${ke('thin')}${ke('medium')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,0,'')}${xf(0,1,0,so)}${xf(0,2,0,or)}${xf(0,3,2,or)}${xf(0,1,1,or)}${xf(0,0,1,or)}${xf(0,0,1,so)}${xf(0,0,1,or)}${xf(0,1,1,or)}${xf(164,1,0,or)}${xf(0,1,0,so)}${xf(0,1,0,or)}${xf(0,1,1,or)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
   return xlsxPaket('PACKING LIST', stil, sayfa, logo, 190);
+}
+
+// ====== INVOICE (ihracat 2026-12-24): packing list + birim fiyat. Yeni hesap kuralı yok: adet × yazılan fiyat ======
+// Fiyat ürünün kendisinde durur (kalem.fiyat); oda ve ek satır S.inv'de. Belge hep İngilizcedir.
+const IV_PARA = {USD:['$','Dollar','Cent'], EUR:['€','Euro','Cent'], GBP:['£','Pound','Penny']};
+const IV_BANKA = p=>`NAME OF THE BANK: TÜRKİYE İŞ BANKASI\nBRANCH NAME: BAYRAMPAŞA İSTANBUL\nIBAN NO (${p}): \nSWIFT CODE: ISBKTRIS\nBRANCH CODE: 1057`; // IBAN koda yazılmaz (site herkese açık); bir kez yazılır, cihazda hatırlanır
+let IV_ACIK = false;
+function ivVeri(){ const S = svVeri(); return S.inv || (S.inv = {para:SV_H.para||'USD'}); }
+const ivBankaAd = ()=>svVeri().firma+'|'+ivVeri().para;
+function ivBanka(){ const h = (SV_H.banka||{})[ivBankaAd()]; return h!=null ? h : svVeri().firma==='ltd' ? IV_BANKA(ivVeri().para) : ''; }
+const ivIbanYok = ()=>!/[A-Z]{2}\d{2}[\d ]{8,}/.test(ivBanka());
+function ivSayi(v){ // "4.114,00", "4114.5", "3,484.00", "18.290" → sayı
+  let t = String(v).replace(/[^\d.,]/g,''); const n = t.lastIndexOf(','), k = t.lastIndexOf('.');
+  if (n>=0 && k>=0) t = n>k ? t.replace(/\./g,'').replace(',','.') : t.replace(/,/g,'');
+  else if (n>=0) t = t.replace(/,(?=.*,)/g,'').replace(',','.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g,'');
+  const x = parseFloat(t); return x>0 ? Math.round(x*100)/100 : null;
+}
+const ivYaz = v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2, maximumFractionDigits:2});
+function ivKelime(n){ // 56926 → "Fifty-Six Thousand Nine Hundred Twenty-Six"
+  const B = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'], O = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const uc = x=>[x>=100?B[Math.floor(x/100)]+' Hundred':'', (y=>y<20 ? B[y] : O[Math.floor(y/10)]+(y%10?'-'+B[y%10]:''))(x%100)].filter(Boolean).join(' ');
+  if (!n) return 'Zero'; return [[1e9,' Billion'],[1e6,' Million'],[1e3,' Thousand'],[1,'']].map(([b,ad])=>{ const x = Math.floor(n/b)%1000; return x ? uc(x)+ad : ''; }).filter(Boolean).join(' ');
+}
+function ivTutarYazi(t, para){ const c = Math.round(t*100), a = Math.floor(c/100), k = c%100, [,ad,alt] = IV_PARA[para], cok = (n,x)=>n===1 ? x : x==='Penny' ? 'Pence' : x+'s'; return `${ivKelime(a)} ${cok(a,ad)}${k?` and ${ivKelime(k)} ${cok(k,alt)}`:''}`; }
+const ivKalemAd = k=>k.elle!=null ? k.elle : (k.en||k.tr);
+function ivSatirlar(){ // [{id, ad, adet, br, fiyat, yaz(alan, değer)}]; gizlenenler ayrı
+  const S = svVeri(), I = ivVeri(), out = [], gizli = [], g = new Map(), odalar = svSatirlar().filter(l=>l.tip==='oda' && +l.miktar>0); let odaKondu = false;
+  const koy = x=>(x.yok ? gizli : out).push(x);
+  S.paketler.forEach(p=>p.kalem.forEach((k,j)=>{
+    if (odalar.length && (k.oda || (p.tur==='oda' && !p.kalem.some(q=>q.oda)))){ if (odaKondu) return; odaKondu = true; // paletlere bölünen oda tek satır, tek fiyat
+      odalar.forEach((l,i)=>{ const o = ((I.oda||{})[i])||{}; koy({id:'o'+i, asil:svEn(l.ad), ad:o.ad||svEn(l.ad), adet:Math.round(+l.miktar), br:'SET', fiyat:o.fiyat, yok:o.yok, yaz:(a,v)=>{ I.oda = I.oda||{}; const q = I.oda[i] = I.oda[i]||{}; if (v) q[a] = v; else delete q[a]; }}); }); return; }
+    const asil = ivKalemAd(k); if (!String(asil||'').trim()) return;
+    const ad = k.invAd||asil, a = JSON.stringify([asil, ad, !!k.invYok, svOlcuOku(asil) ? '' : p.id+j]), L = g.get(a)||[]; let x = L.find(q=>!k.fiyat || !q.fiyat || q.fiyat===k.fiyat); // adı ölçüsüyle birebir aynı dolap tek satır; ölçüsü yazmayanlar (Central System…) ayrı ayrı fiyatlanır
+    if (!x){ x = {id:`k${p.id}|${j}`, asil, ad, adet:0, br:'UNIT', fiyat:null, yok:!!k.invYok, k:[]}; x.yaz = (al,v)=>{ const t = {ad:'invAd', fiyat:'fiyat', yok:'invYok'}[al]; x.k.forEach(q=>{ if (v) q[t] = v; else delete q[t]; }); }; L.push(x); g.set(a, L); koy(x); }
+    x.k.push(k); x.adet += p.adet*k.adet; if (k.fiyat) x.fiyat = k.fiyat; }));
+  (I.ek||[]).forEach((e,i)=>out.push({id:'e'+i, asil:'', ad:e.ad||'', adet:e.adet||1, br:'UNIT', fiyat:e.fiyat, ek:true, yaz:(a,v)=>{ if (a==='yok') I.ek.splice(i,1); else e[a] = v; }}));
+  out.forEach(x=>{ x.tut = x.fiyat>0 ? Math.round(x.fiyat*x.adet*100)/100 : null; }); return {out, gizli};
+}
+function ivBelge(){ const S = svVeri(), I = ivVeri(), v = svFormVeri(), L = ivSatirlar().out.filter(x=>x.ad.trim());
+  return {v, L, para:I.para, sim:IV_PARA[I.para][0], no:I.no||'', tarih:(I.tarih||v.tarih).split('-').reverse().join('.'), teslim:I.teslim!=null ? I.teslim : 'Cash against goods EXW', banka:ivBanka().trim(), top:Math.round(L.reduce((t,x)=>t+(x.tut||0),0)*100)/100, eksik:L.filter(x=>!x.tut).length, t:v.t}; }
+function ivCiz(){
+  const sec = svEl('svInv'), dolu = svVeri().paketler.length>0; svEl('svInvAc').hidden = !dolu; const ac = IV_ACIK && dolu; sec.hidden = !ac; svEl('svInvAc').setAttribute('aria-expanded', ac); if (!ac) return;
+  const I = ivVeri(), {out, gizli} = ivSatirlar(), B = ivBelge();
+  svEl('ivNo').value = I.no||''; svEl('ivTarih').value = I.tarih||svVeri().tarih||svBugun(); svEl('ivPara').value = I.para; svEl('ivTeslim').value = B.teslim;
+  svEl('ivBanka').value = ivBanka(); svEl('ivBanka').classList.toggle('bos', ivIbanYok()); svEl('ivBankaAd').textContent = `Banka bilgisi (${I.para})${ivIbanYok()?' · IBAN\'ı bir kez yaz, bu bilgisayar hatırlar':''}`;
+  svEl('ivListe').innerHTML = `<div class="iv-r bas"><span>No</span><span>Ürün</span><span class="ort">Adet</span><span class="sag">Birim fiyat (${B.sim})</span><span class="sag">Tutar (${B.sim})</span><span></span></div>` + out.map((x,i)=>`<div class="iv-r" data-iv="${escHtml(x.id)}"><span>${i+1}</span>
+    <input class="iv-ad" data-ivf="ad" data-svo="iv|${escHtml(x.id)}|ad" value="${escHtml(x.ad)}" aria-label="Invoice'taki ad" placeholder="Örnek: Freight">
+    <span class="iv-mik ort">${x.ek?`<input class="ort" inputmode="numeric" data-ivf="adet" data-svo="iv|${escHtml(x.id)}|adet" value="${x.adet}" aria-label="Adet">`:`<span>${x.adet}</span>`}</span>
+    <input class="iv-fiy sag${x.fiyat>0?'':' bos'}" inputmode="decimal" data-ivf="fiyat" data-svo="iv|${escHtml(x.id)}|fiyat" value="${x.fiyat>0?ivYaz(x.fiyat):''}" placeholder="Birim fiyat" aria-label="Birim fiyat">
+    <span class="iv-tut sag">${x.tut?ivYaz(x.tut):'—'}</span><button class="iv-x" type="button" data-ivx title="Invoice'tan çıkar" aria-label="Invoice'tan çıkar">×</button></div>`).join('')
+    + `<div class="iv-top"><span>Toplam <b>${ivYaz(B.top)} ${B.sim}</b></span>${B.top?`<span>${escHtml(ivTutarYazi(B.top,I.para))}</span>`:''}${B.eksik?`<span class="sv-eksik">${B.eksik} satırda fiyat yok</span>`:''}${gizli.length?`<button class="lnk" type="button" id="ivGeri">Çıkarılan ${gizli.length} satırı geri getir</button>`:''}</div>`;
+}
+svEl('svInvAc').addEventListener('click', ()=>{ IV_ACIK = !IV_ACIK; ivCiz(); if (IV_ACIK) svEl('svInv').scrollIntoView({behavior:'smooth', block:'start'}); });
+svEl('svInvKapat').addEventListener('click', ()=>{ IV_ACIK = false; ivCiz(); svEl('svInvAc').focus(); });
+svEl('svInv').addEventListener('change', e=>{
+  const I = ivVeri(), id = e.target.id, v = e.target.value, f = e.target.dataset.ivf;
+  if (id==='ivNo') I.no = v.trim(); if (id==='ivTarih') I.tarih = v; if (id==='ivTeslim') I.teslim = v.trim(); if (id==='ivPara'){ I.para = SV_H.para = v; svHafizaYaz(); }
+  if (id==='ivBanka'){ SV_H.banka = SV_H.banka||{}; if (v.trim()) SV_H.banka[ivBankaAd()] = v.trim(); else delete SV_H.banka[ivBankaAd()]; svHafizaYaz(); }
+  if (f){ const x = ivSatirlar().out.find(q=>q.id===e.target.closest('[data-iv]').dataset.iv); if (x) x.yaz(f, f==='fiyat' ? ivSayi(v) : f==='adet' ? Math.max(1, parseInt(v,10)||1) : v.trim()===x.asil && !x.ek ? '' : v.trim()); }
+  svYenile();
+});
+svEl('svInv').addEventListener('click', e=>{
+  if (e.target.closest('#ivGeri')){ ivSatirlar().gizli.forEach(x=>x.yaz('yok', false)); svYenile(); return; }
+  if (e.target.closest('[data-ivx]')){ const x = ivSatirlar().out.find(q=>q.id===e.target.closest('[data-iv]').dataset.iv); if (x) x.yaz('yok', true); svYenile(); }
+});
+svEl('ivEkle').addEventListener('click', ()=>{ const I = ivVeri(); (I.ek = I.ek||[]).push({ad:'', adet:1}); svYenile(); setTimeout(()=>{ const l = document.querySelectorAll('#ivListe .iv-ad'); if (l.length) l[l.length-1].focus(); }, 20); });
+async function ivSor(){
+  const B = ivBelge(); if (!B.L.length){ showToast('Invoice\'ta satır yok.', true); return false; }
+  const ek = [B.eksik?`${B.eksik} satırda fiyat`:'', B.t.kgEksik?`${B.t.kgEksik} satırda ağırlık`:'', ivIbanYok()?'IBAN':'', String(B.v.alici).trim()?'':'alıcı firma'].filter(Boolean); if (!ek.length) return true;
+  return !!await tkSor('Eksik bilgi var', `${ek.join(', ')} yazılmadı. Invoice'ta boş kalır.`, [{v:'e',ad:'Yine de indir',ana:true}]);
+}
+const ivKg = B=>[['Net Weight', B.t.kgEksik?'':svKg(B.t.net),'Kg.'],['Packing Weight', B.t.kgEksik?'':svKg(B.t.sandik),'Kg.'],['Total Gross Weight', B.t.kgEksik?'':svKg(B.t.brut),'Kg.'],['Quantity Of Packing : ADDR', String(B.t.paket),'Pallets']];
+function ivHtml(){
+  const B = ivBelge(), v = B.v, logo = document.querySelector('.brand-logo').src, E = escHtml, bul = re=>(v.firma.find(x=>re.test(x))||'').replace(/^[^:]*:\s*/,'');
+  return `<div class="svi"><div class="svi-ust"><img src="${logo}" alt=""><div>${v.firma.map((x,i)=>i?`<p>${E(x)}</p>`:`<b>${E(x)}</b>`).join('')}</div></div><h1>INVOICE</h1>
+    <div class="svi-al"><div><small>CONSIGNEE</small><div class="svi-kutu"><b>${E(v.alici||'—')}</b>${v.adres?'\n'+E(v.adres):''}</div></div><div class="svi-no"><span>DATE :</span><b>${B.tarih}</b><span>NO :</span>${B.no?`<b>${E(B.no)}</b>`:'<i></i>'}</div></div>
+    <table><thead><tr><th>No</th><th>Description</th><th colspan="2">Quantity</th><th>Unit Price ${B.para}</th><th>TOTAL ${B.para}</th></tr></thead><tbody>${B.L.map((x,i)=>`<tr><td>${i+1}</td><td class="m">${E(x.ad)}</td><td>${x.adet}</td><td>${x.br}</td><td class="p">${x.fiyat>0?`${B.sim} ${ivYaz(x.fiyat)}`:''}</td><td class="p">${x.tut?`${B.sim} ${ivYaz(x.tut)}`:''}</td></tr>`).join('')}
+    <tr class="t"><td class="b" colspan="4"></td><td>GRAND TOTAL ${B.para}</td><td class="p">${B.eksik?'':`${B.sim} ${ivYaz(B.top)}`}</td></tr></tbody></table>${B.eksik?'':`<div class="svi-only">ONLY : ${ivTutarYazi(B.top,B.para)}</div>`}
+    <div class="svi-alt"><div><div class="svi-kg">${ivKg(B).map(([a,n,b])=>`<span>${a}</span><b>${n} ${b}</b>`).join('')}</div><p>The Goods Are Turkish Origin</p>${B.teslim?`<p>${E(B.teslim)}</p>`:''}${B.banka?`<p>${E(B.banka)}</p>`:''}</div></div>
+    <div class="svi-serit"><span>${E(bul(/^Web:/))}</span><span>${E(bul(/^E-mail:/))}</span><span>${E(v.firma[1])}</span></div></div>`;
+}
+svEl('ivPdf').addEventListener('click', async ()=>{ if (await ivSor()) pdfCikar(ivHtml(), svDosyaAd('Invoice','.pdf')); });
+svEl('ivExcel').addEventListener('click', async ()=>{ if (!await ivSor()) return; try{ const ad = svDosyaAd('Invoice','.xlsx'); tkPdfIndir(await ivXlsx(), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
+async function ivXlsx(){
+  const B = ivBelge(), v = B.v, logo = await svLogoPng(), X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const S = {kalin:1, baslik:2, alici:3, th:4, orta:5, sol:6, para:7, paraK:8, sag:9}, sat = [], bir = [], yaz = (r,c,val,s)=>{ (sat[r] = sat[r]||{})[c] = val==null||val==='' ? `<c r="${c}${r}" s="${s}"/>` : typeof val==='number' ? `<c r="${c}${r}" s="${s}"><v>${val}</v></c>` : val.f ? `<c r="${c}${r}" s="${s}"${val.v===''?' t="str"':''}><f>${X(val.f)}</f><v>${val.v}</v></c>` : `<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(val)}</t></is></c>`; };
+  let r = 6; v.firma.forEach(x=>yaz(r++,'A',x,S.kalin)); r++; yaz(r,'A','I N V O I C E',S.baslik); bir.push(`A${r}:F${r}`); const rB = r; r += 2;
+  yaz(r,'A','CONSIGNEE ;',S.kalin); r++; const al = [v.alici, ...v.adres.split('\n').filter(Boolean)], r0 = r; al.forEach(x=>{ yaz(r,'A',x,S.alici); yaz(r,'B','',S.alici); bir.push(`A${r}:B${r}`); r++; }); if (al.length<2) r++;
+  yaz(r0,'E','DATE :',S.sag); yaz(r0,'F',B.tarih,S.sag); yaz(r0+1,'E','NO :',S.sag); yaz(r0+1,'F',B.no,S.sag); r++;
+  const th = r; [['A','No'],['B','Description'],['C','Quantity'],['D',''],['E',`Unit Price ${B.para}`],['F',`TOTAL ${B.para}`]].forEach(([c,x])=>yaz(r,c,x,S.th)); bir.push(`C${r}:D${r}`); r++; const ilk = r;
+  B.L.forEach((x,i)=>{ yaz(r,'A',i+1,S.orta); yaz(r,'B',x.ad,S.sol); yaz(r,'C',x.adet,S.orta); yaz(r,'D',x.br,S.orta); yaz(r,'E',x.fiyat>0?x.fiyat:'',S.para); yaz(r,'F',{f:`IF(E${r}="","",C${r}*E${r})`, v:x.tut||''},S.para); r++; });
+  yaz(r,'E',`GRAND TOTAL ${B.para}`,S.th); yaz(r,'F',{f:`IF(COUNT(F${ilk}:F${r-1})<${B.L.length},"",SUM(F${ilk}:F${r-1}))`, v:B.eksik?'':B.top},S.paraK); r++;
+  if (!B.eksik) yaz(r,'A',`ONLY : ${ivTutarYazi(B.top,B.para)}`,S.kalin); r += 2;
+  ivKg(B).forEach(([a,n,b])=>{ yaz(r,'A',a,S.kalin); bir.push(`A${r}:B${r}`); yaz(r,'C',`${n} ${b}`.trim(),S.kalin); r++; }); r++; yaz(r,'A','The Goods Are Turkish Origin',S.kalin); r += 2; if (B.teslim){ yaz(r,'A',B.teslim,S.kalin); r += 2; } B.banka.split('\n').filter(Boolean).forEach(x=>yaz(r++,'A',x,S.kalin));
+  const yuk = {[rB]:30,[th]:26}, sayfa = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${[6,56,8,8,20,22].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sat.map((h,i)=>h?`<row r="${i}" ht="${yuk[i]||20}" customHeight="1">${'ABCDEF'.split('').map(c=>h[c]||'').join('')}</row>`:'').join('')}</sheetData><mergeCells count="${bir.length}">${bir.map(b=>`<mergeCell ref="${b}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/><drawing r:id="rId1"/></worksheet>`;
+  const f = (sz,b)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><name val="Calibri"/><family val="2"/></font>`, xf = (n,fo,bo,y)=>`<xf numFmtId="${n}" fontId="${fo}" fillId="0" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${y}" vertical="center"/></xf>`, ke = '<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+  const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;${B.sim}&quot;\\ #,##0.00"/></numFmts><fonts count="3">${f(11)}${f(11,1)}${f(20,1)}</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${ke}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">${xf(0,0,0,'left')}${xf(0,1,0,'left')}${xf(0,2,0,'center')}${xf(0,1,1,'left')}${xf(0,1,1,'center')}${xf(0,0,1,'center')}${xf(0,0,1,'left')}${xf(164,0,1,'right')}${xf(164,1,1,'right')}${xf(0,1,0,'right')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return xlsxPaket('INVOICE', stil, sayfa, logo, 190);
 }
 
 // ====== TABLO TEKLİF (patron 2026-12-22): Soğuk Oda hesabı, patronun hastane teklif şablonunda ======
@@ -6814,7 +6947,7 @@ async function aktifBildir(){
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '9f223ea6e4fa2a13';
+const APP_SURUM = '763d9b7843ca4f75';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
