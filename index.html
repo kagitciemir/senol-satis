@@ -1190,6 +1190,9 @@ body.auth-locked #authOverlay{display:flex}
 #adminSection .adm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--cb);font-size:13.5px}
 #adminSection .adm-row .nm{font-weight:600;color:var(--accd)}
 #adminSection .adm-row .mt{color:var(--muted);font-size:12.5px}
+#adminSection .mt.kul-hic{color:var(--muted);font-size:12.5px;padding:9px 0}.kul-sec{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.kul-sec [aria-pressed=true]{background:var(--accd);color:#fff;border-color:var(--accd)}
+.kul-r{display:grid;grid-template-columns:1.3fr 1.5fr 1.7fr .7fr .7fr;gap:12px;padding:9px 0;border-bottom:1px dashed var(--cb);font-size:13.5px}.kul-r b{font-weight:600;color:var(--accd)}.kul-r .yok{color:var(--muted)}.kul-b{font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){.kul-b{display:none}.kul-r{grid-template-columns:1fr;gap:3px}.kul-r .yok{display:none}.kul-r span[data-b]::before{content:attr(data-b) ': ';color:var(--muted)}}
 #adminSection h3{margin:18px 0 6px;font-size:15px;color:var(--accd)}
 #adminSection select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--inb);font-family:inherit;font-size:14px;margin-bottom:6px}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e6f1fb;color:var(--accd)}
@@ -1640,6 +1643,7 @@ body.auth-locked #authOverlay{display:flex}
   <section id="adminSection" style="display:none">
     <h2>Yönetici Paneli</h2>
     <h3>Onay bekleyenler</h3><div id="admPending"><div class="empty-hist">Yükleniyor…</div></div>
+    <h3>Kullanım</h3><div id="admKullanim"></div>
     <h3>Kullanıcılar</h3><div id="admUsers"></div>
   </section>
 </div>
@@ -5074,7 +5078,7 @@ async function tkPdfKaydet(veri){
   veri = veri || TK;
   if (!veri.satirlar || !veri.satirlar.length){ showToast('Önce teklife kalem ekleyin.', true); return false; }
   const k = TK; let html; TK = Object.assign(tkEmpty(), veri); try{ html = tkPrintHtml(); } finally { TK = k; }
-  return pdfCikar(html, tkPdfAd(veri));
+  const oldu = await pdfCikar(html, tkPdfAd(veri)); if (oldu) kullanimYaz('oda-cikti'); return oldu;
 }
 // html (tek kök) → A4 PDF; yon 'landscape' ise yatay
 async function pdfCikar(html, ad, yon, hazirla){
@@ -5226,7 +5230,7 @@ function odaPaketAc(p){
   document.getElementById('projToggleYurtIciLbl').textContent = projectState.yurtIci ? "Yurt İçi (KDV'li)" : "Yurt Dışı (KDV'siz)";
   document.getElementById('projKdvRow').style.display = projectState.yurtIci ? 'block' : 'none';
   if (!projectState.rooms.length) addRoom();
-  renderRoomList(); renderSharedWallSection(); calcProject(); liveCalc();
+  renderRoomList(); renderSharedWallSection(); calcProject(); liveCalc(); kullanimBaz();
 }
 // Soğuk oda sayfasının üstünde: hangi müşterinin teklifi açık, kayıtlı mı (patron 2026-12-23: yeni müşterinin odası eski teklifin üstüne yazılıyordu)
 // Kayıttan sonra teklif değişti mi? Son kaydedilen hâlin parmak izi TK.kayitOz'da durur (kayda yazılmaz)
@@ -6251,9 +6255,9 @@ function svPlanHtml(){
       <div class="sv-uc"><span>Ön</span><span>${o.adet} paket · yük boyu ${fmtNum(o.boy/100,2)} m · boş ${fmtNum(o.bos/100,2)} m${o.kg&&!o.eksik?` · ${svKg(o.kg)} kg`:''}</span><span>Kapı</span></div>${svAracHtml(plan, i, gen, false, false)}
       <table><thead><tr><th>No</th><th>Ürün</th><th>Paket</th><th>Paketli ölçü (cm)</th></tr></thead><tbody>${[...say.keys()].sort((x,y)=>x-y).map(no=>{ const p = S.paketler[no-1]; return `<tr><td>${no}</td><td class="m">${escHtml(svPaketAd(p))}</td><td>${say.get(no)}</td><td>${p.olcu.join(' x ')}</td></tr>`; }).join('')}</tbody></table></div>`; }).join('')}${svSigmazHtml(plan)}</div>`;
 }
-document.getElementById('svPdf').addEventListener('click', async ()=>{ if (await svEksikSor()) pdfCikar(svListeHtml(), svDosyaAd('Packing List','.pdf'), 'landscape'); });
-document.getElementById('svPlanPdf').addEventListener('click', ()=>{ if (!svPlan(svVeri().arac).araclar.length){ showToast('Araca konan paket yok, önce ölçüleri yaz.', true); return; } pdfCikar(svPlanHtml(), svDosyaAd('Yükleme planı','.pdf'), 'landscape'); });
-document.getElementById('svExcel').addEventListener('click', async ()=>{ if (!await svEksikSor()) return; try{ const ad = svDosyaAd('Packing List','.xlsx'); tkPdfIndir(await svXlsx(), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
+document.getElementById('svPdf').addEventListener('click', async ()=>{ if (await svEksikSor() && await pdfCikar(svListeHtml(), svDosyaAd('Packing List','.pdf'), 'landscape')) kullanimYaz('sevk-packing'); });
+document.getElementById('svPlanPdf').addEventListener('click', async ()=>{ if (!svPlan(svVeri().arac).araclar.length){ showToast('Araca konan paket yok, önce ölçüleri yaz.', true); return; } if (await pdfCikar(svPlanHtml(), svDosyaAd('Yükleme planı','.pdf'), 'landscape')) kullanimYaz('sevk-plan'); });
+document.getElementById('svExcel').addEventListener('click', async ()=>{ if (!await svEksikSor()) return; try{ const ad = svDosyaAd('Packing List','.xlsx'); tkPdfIndir(await svXlsx(), ad); kullanimYaz('sevk-packing'); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
 
 // ---- Excel (.xlsx): kitaplık yok, dosya burada yazılır. Satır düzeni patronun formuyla aynı, toplamlar formüllü ----
 function svZip(dosyalar){
@@ -6387,8 +6391,8 @@ function ivHtml(){
     <div class="svi-alt"><div><div class="svi-kg">${ivKg(B).map(([a,n,b])=>`<span>${a}</span><b>${n} ${b}</b>`).join('')}</div><p>The Goods Are Turkish Origin</p>${B.teslim?`<p>${E(B.teslim)}</p>`:''}${B.banka?`<p>${E(B.banka)}</p>`:''}</div></div>
     <div class="svi-serit"><span>${E(bul(/^Web:/))}</span><span>${E(bul(/^E-mail:/))}</span><span>${E(v.firma[1])}</span></div></div>`;
 }
-svEl('ivPdf').addEventListener('click', async ()=>{ if (await ivSor()) pdfCikar(ivHtml(), svDosyaAd('Invoice','.pdf')); });
-svEl('ivExcel').addEventListener('click', async ()=>{ if (!await ivSor()) return; try{ const ad = svDosyaAd('Invoice','.xlsx'); tkPdfIndir(await ivXlsx(), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
+svEl('ivPdf').addEventListener('click', async ()=>{ if (await ivSor() && await pdfCikar(ivHtml(), svDosyaAd('Invoice','.pdf'))) kullanimYaz('sevk-invoice'); });
+svEl('ivExcel').addEventListener('click', async ()=>{ if (!await ivSor()) return; try{ const ad = svDosyaAd('Invoice','.xlsx'); tkPdfIndir(await ivXlsx(), ad); kullanimYaz('sevk-invoice'); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } });
 async function ivXlsx(){
   const B = ivBelge(), v = B.v, logo = await svLogoPng(), X = t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const S = {kalin:1, baslik:2, alici:3, th:4, orta:5, sol:6, para:7, paraK:8, sag:9}, sat = [], bir = [], yaz = (r,c,val,s)=>{ (sat[r] = sat[r]||{})[c] = val==null||val==='' ? `<c r="${c}${r}" s="${s}"/>` : typeof val==='number' ? `<c r="${c}${r}" s="${s}"><v>${val}</v></c>` : val.f ? `<c r="${c}${r}" s="${s}"${val.v===''?' t="str"':''}><f>${X(val.f)}</f><v>${val.v}</v></c>` : `<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(val)}</t></is></c>`; };
@@ -6548,8 +6552,8 @@ async function tbAc(){
   if (v.R.length>4){ showToast('Tablo ve çizimler hazırlanıyor…'); await new Promise(y=>setTimeout(y,40)); }
   v.gorsel = await tbGorsel(); if (TB_V!==v) return;
   tkPrevAc(tbHtml(v, true), {
-    pdf:()=>{ tbYaziAl(); tbYenile(); return teklifPdf(()=>pdfCikar(tbHtml(TB_V), tbDosyaAd('.pdf'), 'landscape', tbSayfala), {toplam:TB_V.genel}); }, // listedeki tutar müşteriye giden tablonunki olur
-    xls:async ()=>{ tbYaziAl(); tbYenile(); try{ const ad = tbDosyaAd('.xlsx'); tkPdfIndir(await tbXlsx(TB_V), ad); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } },
+    pdf:()=>{ tbYaziAl(); tbYenile(); return teklifPdf(async ()=>{ const oldu = await pdfCikar(tbHtml(TB_V), tbDosyaAd('.pdf'), 'landscape', tbSayfala); if (oldu) kullanimYaz('oda-cikti'); return oldu; }, {toplam:TB_V.genel}); }, // listedeki tutar müşteriye giden tablonunki olur
+    xls:async ()=>{ tbYaziAl(); tbYenile(); try{ const ad = tbDosyaAd('.xlsx'); tkPdfIndir(await tbXlsx(TB_V), ad); kullanimYaz('oda-cikti'); showToast(`"${ad}" kaydedildi.`); }catch(x){ showToast('Excel oluşturulamadı: '+(x.message||x), true); } },
     not:'<div id="tbUyari"></div><div id="tbEk"></div>'});
   tbUyariCiz(); tbEkCiz();
 }
@@ -6749,6 +6753,8 @@ async function tbXlsx(v){
 
 // ====== SAYFALAR: ana sayfa + modüller (#/ , #/soguk-oda , #/projeler , #/yonetici) ======
 // Yeni modül eklemek: ana sayfaya data-go="ad" kartı + <div class="view" data-view="ad" hidden> yeterli.
+function kullanimYaz(olay){ /* girişli sürümde (auth.js) kullanım sayısına eklenir */ }
+function kullanimBaz(){ /* girişli sürümde (auth.js): açılan kayıttaki odalar yeni hesap sayılmaz */ }
 function renderTakvim(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
 function renderOneriler(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
 function renderGorevler(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
@@ -6921,7 +6927,7 @@ async function uygulamayiAc(prof){
   if (musteri) musteriKilit(prof); else { startPresence(); if (AYAR.gorev) grvYukle().catch(()=>{}); }
   aktifBildir();
   if (prof.role==='admin'){ document.body.classList.add('is-admin'); $a('homeAdminSec').hidden = false; $a('adminSection').style.display='block'; loadAdmin(); }
-  showView();
+  showView(); kulSayfa();
   acilis('uygulama'); acilisRapor();
   if (!musteri) setTimeout(takvimUyarisi, 800);
 }
@@ -6946,8 +6952,46 @@ async function aktifBildir(){
 }
 setInterval(aktifBildir, AKTIF_ARALIK);
 document.addEventListener('visibilitychange', aktifBildir);
+// Kullanım sayısı (patron 2026-12-29): kim, hangi gün, hangi bölüm. Müşteri adı, fiyat, ölçü ve süre gönderilmez; müşteri hesabı sayılmaz. Hata olursa sessizce geçer.
+const KUL_SAYFA = {'soguk-oda':'oda-bak', sevkiyat:'sevk-bak', dolaplar:'dolap-bak', sogutma:'sogutma-bak'};
+let kulKuyruk = {}, kulZaman = null, kulOdaZaman = null, kulBaktigi = '', kulBazOda = {}; const kulSayilan = new Set();
+function kullanimYaz(olay){
+  if (!CUR || CUR.role==='musteri') return;
+  kulKuyruk[olay] = (kulKuyruk[olay]||0)+1; clearTimeout(kulZaman); kulZaman = setTimeout(kulGonder, 4000);
+}
+async function kulGonder(){
+  clearTimeout(kulZaman); const k = kulKuyruk; if (!CUR || !Object.keys(k).length) return; kulKuyruk = {};
+  try{ await SB.rpc('kullanim_yaz', {olaylar:k}); }catch(e){}
+}
+function kulSayfa(){ // aynı bölüm günde bir kez "baktı" sayılır
+  const v = currentView(), o = KUL_SAYFA[v], a = o+new Date().toDateString(); if (v==='soguk-oda') kullanimBaz();
+  if (o && !kulBaktigi.includes(a)){ kulBaktigi += a+'|'; kullanimYaz(o); }
+}
+const kulOdaImza = r=>[r.L,r.D,r.H,r.thickness].join('x');
+function kullanimBaz(){ kulBazOda = Object.fromEntries((projectState.rooms||[]).map(r=>[r.id, kulOdaImza(r)])); }
+function kulOdaBak(){ // ölçüsü tamamlanan ya da değiştirilen her oda bir kez "hesap" sayılır; açılan kayıt sayılmaz
+  if (currentView()!=='soguk-oda') return;
+  (projectState.rooms||[]).forEach(r=>{ if (r.L>0 && r.D>0 && r.H>0 && !kulSayilan.has(r.id) && kulBazOda[r.id]!==kulOdaImza(r)){ kulSayilan.add(r.id); kullanimYaz('oda-hesap'); } });
+}
+['input','change','pointerup'].forEach(ev=>document.addEventListener(ev, e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"]')){ clearTimeout(kulOdaZaman); kulOdaZaman = setTimeout(kulOdaBak, 2000); } }, true));
+window.addEventListener('hashchange', kulSayfa);
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden){ kulOdaBak(); kulGonder(); } });
+// Yönetici panelindeki tablo
+let kulGun = 0;
+const KUL_SUTUN = [['Soğuk oda',[['oda-hesap','oda hesabı'],['oda-cikti','PDF/Excel']],'oda-bak'],['Sevkiyat',[['sevk-packing','packing list'],['sevk-invoice','invoice'],['sevk-plan','yükleme planı']],'sevk-bak'],['Dolaplar',[],'dolap-bak'],['Soğutma',[],'sogutma-bak']];
+async function kulCiz(){
+  const el = $a('admKullanim'); if (!el || !CUR || CUR.role!=='admin') return; const g = new Date(Date.now()-kulGun*864e5).toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'}), istek = kulGun;
+  const r = await SB.from('kullanim').select('user_id,gun,olay,adet').gte('gun', g).limit(5000); if (istek!==kulGun) return;
+  const sec = `<div class="kul-sec">${[[0,'Bugün'],[6,'Son 7 gün'],[29,'Son 30 gün']].map(([n,ad])=>`<button class="icon-btn" type="button" data-kul="${n}" aria-pressed="${n===kulGun}">${ad}</button>`).join('')}</div>`;
+  if (r.error){ el.innerHTML = '<div class="empty-hist">Kullanım kaydı henüz açılmadı.</div>'; return; }
+  const kisi = new Map(); (r.data||[]).forEach(x=>{ const k = kisi.get(x.user_id)||{}; k[x.olay] = (k[x.olay]||0)+x.adet; kisi.set(x.user_id, k); });
+  const ad = id=>{ const p = admProfiles.find(q=>q.id===id); return p ? (p.full_name||p.email) : '—'; }, top = k=>Object.keys(k).reduce((t,o)=>t+(/-bak$/.test(o)?0:k[o]),0);
+  const hic = admProfiles.filter(p=>p.approved && p.role!=='musteri' && !kisi.has(p.id)).map(p=>p.full_name||p.email);
+  el.innerHTML = sec + (kisi.size ? `<div class="kul-t"><div class="kul-r kul-b"><span>Kişi</span>${KUL_SUTUN.map(s=>`<span>${s[0]}</span>`).join('')}</div>${[...kisi].sort((a,b)=>top(b[1])-top(a[1]) || ad(a[0]).localeCompare(ad(b[0]),'tr')).map(([id,k])=>`<div class="kul-r"><b>${escH(ad(id))}</b>${KUL_SUTUN.map(([b,is,bak])=>{ const y = is.filter(([o])=>k[o]).map(([o,t])=>`${k[o]} ${t}`).join(', ') || (k[bak]?'baktı':''); return `<span data-b="${b}"${y?'':' class="yok"'}>${y||'–'}</span>`; }).join('')}</div>`).join('')}</div>` : '<div class="empty-hist">Bu sürede kayıt yok.</div>') + (hic.length && kisi.size ? `<div class="mt kul-hic">Kullanmayanlar: ${hic.map(escH).join(', ')}</div>` : '');
+}
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '763d9b7843ca4f75';
+const APP_SURUM = '402fd20b4bc0e414';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -7082,6 +7126,7 @@ async function doAuth(){
   finally{ btn.disabled = false; }
 }
 async function doLogout(){
+  await Promise.race([kulGonder(), new Promise(y=>setTimeout(y,1500))]); // bağlantı yavaşsa çıkış beklemesin
   try{ if (presenceCh) await presenceCh.untrack(); }catch(e){}
   try{ localStorage.removeItem(FIYAT_CK); localStorage.removeItem(PROF_CK); }catch(e){}
   try{ await SB.auth.signOut(); }catch(e){}
@@ -7376,7 +7421,7 @@ async function loadAdmin(){
   projBaska = (pj.data||[]).filter(x=>x.user_id!==CUR.id).map(x=>Object.assign({}, x.data, {name:x.name, kisi:x.user_id, yazan:adi(x.user_id)}));
   if (currentView()==='projeler') tklCiz();
   admAktif = Object.fromEntries(((ak && !ak.error && ak.data)||[]).map(x=>[x.user_id, x.son_aktif]));
-  renderAdmin();
+  renderAdmin(); kulCiz();
 }
 function renderAdmin(){
   const pend = admProfiles.filter(p=>!p.approved), act = admProfiles.filter(p=>p.approved);
