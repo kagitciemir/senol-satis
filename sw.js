@@ -5,6 +5,10 @@ self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.url.includes('/vendor/kart/')){ // kart okuma dosyaları büyük ve değişmez: bir kez iner, fuarda internetsiz de çalışır
+    e.respondWith(caches.open(CACHE).then(async c => { const v = await c.match(req); if (v) return v; const r = await fetch(req); if (r.ok) c.put(req, r.clone()).catch(()=>{}); return r; }));
+    return;
+  }
   e.respondWith(
     fetch(req).then(res => {
       const copy = res.clone();
