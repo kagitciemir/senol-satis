@@ -7021,7 +7021,7 @@ async function kulCiz(){
 }
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '27669f331a19dc20';
+const APP_SURUM = '12d66c01f34ac73f';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -7893,11 +7893,14 @@ async function fuKaydet(b){
 
 // ---------- KARTTAN DOLDUR (patron 2026-12-30: parasız) ----------
 // Kartviziti telefonun kendisi okur (Tesseract, vendor/kart, Apache-2.0); fotoğraf okumak için hiçbir yere gönderilmez.
-// kartAyir: okunan satırlardan bilgi ayırır. Fotoğraf iki kez okunur; iki okuma çelişirse kutu boş bırakılır.
+// kartAyir: okunan satırlardan bilgi ayırır. Fotoğraf iki kez (kart uzaksa yakınlaştırıp bir kez daha) okunur; okumalar çelişirse kutu boş bırakılır.
 const KO_ULKE = [['Türkiye','90','tr','turkey|turkiye|istanbul|ankara|izmir|bursa|antalya|konya|gaziantep|mersin|kocaeli|adana'],['Almanya','49','de','germany|deutschland|almanya'],['İngiltere','44','uk','united kingdom|england|london'],['Fransa','33','fr','france'],['İtalya','39','it','italy|italia'],['İspanya','34','es','spain|espana'],['Hollanda','31','nl','netherlands|holland|nederland'],['Belçika','32','be','belgium|belgique|belgie'],['Avusturya','43','at','austria|osterreich'],['İsviçre','41','ch','switzerland|schweiz|suisse'],['Polonya','48','pl','poland|polska'],['Romanya','40','ro','romania'],['Bulgaristan','359','bg','bulgaria'],['Yunanistan','30','gr','greece'],['Sırbistan','381','rs','serbia'],['Hırvatistan','385','hr','croatia'],['Kosova','383','xk','kosovo|kosova'],['Arnavutluk','355','al','albania'],['Kuzey Makedonya','389','mk','macedonia'],['Bosna Hersek','387','ba','bosnia'],['Macaristan','36','hu','hungary'],['Çekya','420','cz','czech'],['Slovakya','421','sk','slovakia'],['Slovenya','386','si','slovenia'],['İsveç','46','se','sweden'],['Norveç','47','no','norway'],['Danimarka','45','dk','denmark'],['Finlandiya','358','fi','finland'],['İrlanda','353','ie','ireland'],['Portekiz','351','pt','portugal'],['Ukrayna','380','ua','ukraine'],['Rusya','7','ru','russia|moscow'],['Azerbaycan','994','az','azerbaijan|baku'],['Gürcistan','995','ge','georgia|tbilisi'],['Ermenistan','374','am','armenia'],['Kazakistan','','kz','kazakhstan|almaty'],['Özbekistan','998','uz','uzbekistan|tashkent'],['Türkmenistan','993','tm','turkmenistan'],['Kırgızistan','996','kg','kyrgyzstan'],['Irak','964','iq','iraq|erbil|baghdad'],['İran','98','ir','iran|tehran'],['Suriye','963','sy','syria'],['Lübnan','961','lb','lebanon|beirut'],['Ürdün','962','jo','jordan|amman'],['İsrail','972','il','israel'],['Filistin','970','ps','palestine'],['Suudi Arabistan','966','sa','saudi|riyadh|jeddah|ksa'],['Birleşik Arap Emirlikleri','971','ae','emirates|uae|dubai|abu dhabi|sharjah'],['Katar','974','qa','qatar|doha'],['Kuveyt','965','kw','kuwait'],['Bahreyn','973','bh','bahrain'],['Umman','968','om','oman|muscat'],['Yemen','967','ye','yemen'],['Mısır','20','eg','egypt|cairo'],['Libya','218','ly','libya|tripoli'],['Tunus','216','tn','tunisia|tunis'],['Cezayir','213','dz','algeria|algerie'],['Fas','212','ma','morocco|maroc|casablanca'],['Nijerya','234','ng','nigeria|lagos'],['Gana','233','gh','ghana'],['Kenya','254','ke','kenya'],['Güney Afrika','27','za','south africa'],['Hindistan','91','in','india|mumbai'],['Pakistan','92','pk','pakistan'],['Çin','86','cn','china'],['Kıbrıs','357','cy','cyprus|kibris'],['Amerika Birleşik Devletleri','','us','united states'],['Meksika','52','mx','mexico'],['Brezilya','55','br','brazil|brasil'],['Avustralya','61','au','australia'],['Kanada','','ca','canada']];
 const koSade = s=>String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/ø/g,'o').replace(/ß/g,'ss');
 const koHarf = s=>koSade(s).replace(/[^a-z0-9]/g,'');
-const KO_FORM = /^\W*(company|name surn|title|country|phone \(|e-?mail \()\b.{0,14}$|firma a|adi soy|asan tecr|askin tecr|sen.{1,2}sogut|senol ref|over ?50|years$|^experience|yili as|hizmetinizdeyiz|refrigeration$|firma ad|adi soyad|\(unvan|\(ulke|\(telefon|e-posta\)|web \(|web\)|visitor|ziyaretci|information form|manufacturer|distributor|supplier \(|importer|exporter|retailer|wholesaler|purchasing|\(basin|\(kamu|\(diger|sales rep|satis temsil|expo \(|\(fuar|\(sira|\(tarih|please attach|kartvizit|note \(|business card/;
+const KO_FORM = /^\W*(company|name surn|title|country|phone \(|e-?mail \()\b.{0,14}$|firma a|adi soy|asan tecr|askin tecr|over ?50|years$|^experience|yili as|hizmetinizdeyiz|refrigeration$|firma ad|adi soyad|\(unvan|\(ulke|\(telefon|e-posta\)|web \(|web\)|visitor|ziyaretci|information form|manufacturer|distributor|supplier \(|importer|exporter|retailer|wholesaler|purchasing|\(basin|\(kamu|\(diger|sales rep|satis temsil|expo \(|\(fuar|\(sira|\(tarih|please attach|kartvizit|note \(|business card/;
+const KO_BIZ = /sen.{1,2}sogut|senol ref/, KO_BIZIM = /[a-z._]{2,}@senol ?sogutma/; // formumuzun altındaki kendi adresimiz müşteri bilgisi değildir; kişiye ait @senolsogutma varsa kart bizimdir
+const KO_SEHIR = 'Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak,Lefkoşa,Gazimağusa,Dubai,Abu Dhabi,Sharjah,Riyadh,Jeddah,Dammam,Doha,Muscat,Manama,Amman,Beirut,Baghdad,Erbil,Basra,Tehran,Cairo,Alexandria,Casablanca,Marrakech,Tunis,Tripoli,Benghazi,Algiers,Lagos,Dakar,Nairobi,Accra,London,Manchester,Birmingham,Dublin,Paris,Lyon,Marseille,Berlin,Hamburg,München,Köln,Frankfurt,Stuttgart,Düsseldorf,Essen,Bremen,Amsterdam,Rotterdam,Brussels,Antwerp,Wien,Graz,Zürich,Roma,Milano,Napoli,Palermo,Torino,Madrid,Barcelona,Valencia,Alicante,Sevilla,Lisboa,Porto,Lagoa,Athens,Thessaloniki,Sofia,Plovdiv,Varna,Bucharest,Bucuresti,Belgrade,Beograd,Zagreb,Sarajevo,Skopje,Pristina,Tirana,Budapest,Praha,Bratislava,Warszawa,Krakow,Stockholm,Oslo,Copenhagen,Helsinki,Kyiv,Odessa,Moscow,Baku,Tbilisi,Batumi,Yerevan,Tashkent,Almaty,Astana,Ashgabat,Bishkek,Karachi,Lahore,Islamabad,Mumbai,New Delhi,Shanghai,Guangzhou,Shenzhen,Xuzhou,New York,Toronto,Bethlehem,Hebron,Nablus,Ramallah,Nicosia,Paphos,Limassol'.split(',');
+const KO_YOL = /\b(cad|cadde\w*|cd|sok|sokak|sokagi|sk|mah|mahalle\w*|mh|blok|osb|bulv\w*|blv|sanayi site\w*|sitesi|plaza|street|str|road|rd|avenue|ave|floor|building|bldg|tower|industrial (area|zone|city)|ind\.? zone|zone|strasse|rue|via|viale|calle|avda|avenida|rua|poligono|pol\. ?ind|p\.? ?o\.? ?box|bp)\b|[a-z]{3}(strasse|str\.|weg|straat|laan|gasse|platz|allee)(?![a-z])/;
 const KO_UNVAN = /manager|director|mudur|baskan|president|chairman|\bceo\b|\bcto\b|\bcfo\b|\bcoo\b|founder|kurucu|owner|sahib|sales|satis|satin ?alma|purchas|procurement|engineer|muhendis|mimar|architect|consultant|danisman|partner|ortak|specialist|uzman|geschaftsfuhr|vertrieb|directeur|directeur|gerant|gerente|direttore|direktor|coordinator|koordinator|sorumlu|temsilci|representative|executive|assistant|asistan|designer|chef|\bsef|leader|head of|supervisor|officer|marketing|pazarlama|business develop|export|ihracat|personel|inhaber|yonetici|avukat|administrator|commercial|buyer/;
 const KO_SIRKET = /\bltd|\bsti\b|\ba\.? ?s\.?$|\bas\.?$|\bgmbh|\bs\.?a\.?r\.?l|\bs\.?r\.?l|\bllc|\binc\b|\bco\.|\bcorp|\bb\.?v\.?$|\bs\.?a\.?$|\bs\.?p\.?a\.?$|\bd\.?o\.?o|\bsp\.? ?z|\bplc|\bkft|\boy$|\bab$|\bag$|\bkg$|company|group|grup|holding|sanayi|\bsan\b|\btic\b|ticaret|industries|industry|solutions|sogutma|refrigerat|equipment|endustri|trading|limited|international|market/;
 const KO_ADRES = /\b(no|cad|cd|sok|sk|mah|mh|blok|kat|osb|bulv|street|str|road|rd|avenue|ave|floor|building|box|zone|plaza|strasse|rue|via|calle)\b[.:]?|\d{4,}/;
@@ -7906,18 +7909,19 @@ const KO_GENEL = /^(gmail|hotmail|yahoo|outlook|icloud|live|mail|yandex|msn|aol|
 function koBuyuk(s){ return /[a-zçğıöşü]/.test(s) ? s : s.split(/(\s+|-)/).map(w=>w.length>1 ? w[0]+(/[ğışçöüİĞŞÇ]/i.test(s)&&/[ĞŞİÇ]/.test(s) ? w.slice(1).toLocaleLowerCase('tr') : w.slice(1).toLowerCase()) : w).join(''); }
 // Aynı kart birkaç kez okunur. Okumalar birbirine çok yakın ama farklıysa çoğunluğun dediği kalır; eşitlikte hiçbiri yazılmaz.
 function koOy(L, ne){
-  const G = []; for (const x of L){ const a = ne(x), g = G.find(g=>g.some(q=>{ const b = ne(q); return a===b || (Math.abs(a.length-b.length)<3 && a.length>6 && koUzak(a,b)<=2); })); g ? g.push(x) : G.push([x]); }
+  const G = []; for (const x of L){ const a = ne(x), g = G.find(g=>g.some(q=>{ const b = ne(q); return a===b || (q.c!==x.c && Math.abs(a.length-b.length)<3 && a.length>6 && koUzak(a,b)<=2); })); g ? g.push(x) : G.push([x]); }
   const out = []; for (const g of G){ const s = new Map(); for (const x of g){ const e = s.get(ne(x))||{x,c:new Set()}; e.c.add(x.c); if (x.puan>e.x.puan) e.x = x; s.set(ne(x), e); }
     const y = [...s.values()].sort((a,b)=>b.c.size-a.c.size); if (y.length>1 && y[1].c.size===y[0].c.size && !(ne(y[0].x).slice(-9)===ne(y[1].x).slice(-9))){ out.push({...y[0].x, celiski:true, puan:(y[0].x.puan||0)-20}); continue; } out.push({...y[0].x, oy:y[0].c.size, puan:(y[0].x.puan||0)+(y[0].c.size>1?1:0)}); }
   return out;
 }
-function koTelefon(ham){ // {no, puan, kod}
+function koTelefon(ham, trMi){ // {no, puan, kod}
   const out = [];
   for (const {t,c} of ham){
-    const s = t.replace(/[Oo](?=[\d ]{2})/g,'0').replace(/(\d)[lI|](?=\d)/g,'$11').replace(/\(0\)/g,' ').replace(/[–—]/g,'-').replace(/(\d{4})\s*-\s*(?=(00|\+)\d)/g,'$1 | ');
+    let s = t.replace(/[Oo](?=[\d ]{2})/g,'0').replace(/(\d)[lI|](?=\d)/g,'$11').replace(/\(0\)/g,' ').replace(/[–—]/g,'-').replace(/(\d{4})\s*-\s*(?=(00|\+)\d)/g,'$1 | ');
+    if (trMi) s = s.replace(/(^|[^\d+])\d{0,2}(90 ?[2-5]\d\d ?\d{3} ?\d\d ?\d\d)(?!\d)/g,'$1+$2'); // Türk kartında "+90" sık sık "390", "490" diye okunur
     const re = /(\+|\b00)?\s?\(?\d[\d\s().\-\/]{6,22}\d/g; let m;
     while ((m = re.exec(s))){
-      const on = koSade(s.slice(Math.max(0,m.index-14), m.index)); let h = m[0], arti = /^\s?(\+|00)/.test(h);
+      const on = koSade(s.slice(Math.max(0,m.index-14), m.index)); let h = m[0].replace(/\s\(\d{1,2}$/,''), arti = /^\s?(\+|00)/.test(h);
       const ayri = h.split(/\s?\/\s?/); if (ayri.length>1 && ayri[0].replace(/\D/g,'').length>=9) h = ayri[0];
       let d = h.replace(/\D/g,''); if (/^\s?00/.test(h)) d = d.slice(2);
       if (d.length<8 || d.length>14 || (!arti && (d.length<9 || d.length>11 || (d.length===9 && !/tel|phone|mob|cep|gsm|cell|\b[tmc]\b/.test(on)))) || /iva|vat|vergi|tax|v\.?d\.?|\bcf\b|c\.f|ustid|trn/.test(on)) continue;
@@ -7931,19 +7935,31 @@ function koTelefon(ham){ // {no, puan, kod}
   }
   return koOy(out, x=>x.no.replace(/\D/g,'')).sort((a,b)=>b.puan-a.puan);
 }
-function koEposta(ham){
+function koEposta(ham, bizim){
   const out = [];
   for (const {t,c} of ham){
     const s = t.replace(/\s*(?:[@©®]|\(at\)|\[at\]|\(Q|&)\s*/gi,'@').replace(/\s*\.\s*(?=(com|net|org|tr|co|de|fr|it|es|uk|info|biz)\b)/gi,'.').replace(/,(?=(com|net|org)\b)/gi,'.').replace(/\.c[o0]rn\b/gi,'.com').replace(/\.com\.(ir|ft|fr|t|ti|te)\b/gi,'.com.tr');
-    const re = /[A-Za-z0-9ıİ._%+\-]+@[A-Za-z0-9ıİ.\-]+\.[A-Za-zıİ]{2,8}/g; let m; while ((m = re.exec(s))){ const e = koSade(m[0]).replace(/^e-?mail[.\-:]+(?=\w{3})/,'').replace(/^[._\-]+/,''), al = e.split('@')[1]; if (/senolsogutma/.test(e) || /\.\./.test(e) || al.split('.')[0].length<2 || (al.endsWith('.co') && !/^co/.test(al) && out.some(o=>o.e===e+'m'))) continue; out.push({e,c:c||0,puan:/^(info|sales|office|contact|bilgi|satis|export)@/.test(e)?0:2}); }
+    const re = /[A-Za-z0-9ıİ._%+\-]+@[A-Za-z0-9ıİ.\-]+\.[A-Za-zıİ]{2,8}/g; let m; while ((m = re.exec(s))){ const e = koSade(m[0]).replace(/^e-?mail[.\-:]+(?=\w{3})/,'').replace(/^[._\-]+/,''), al = e.split('@')[1]; if ((/senolsogutma/.test(e) && !(bizim && !/^info@/.test(e))) || /\.\./.test(e) || al.split('.')[0].length<2 || (al.endsWith('.co') && !/^co/.test(al) && out.some(o=>o.e===e+'m'))) continue; out.push({e,c:c||0,puan:/^(info|sales|office|contact|bilgi|satis|export)@/.test(e)?0:2}); }
   }
   return koOy(out, x=>x.e).filter(x=>!x.celiski).sort((a,b)=>b.puan-a.puan).map(x=>x.e);
 }
-function koWeb(ham){ for (const {t} of ham){ const m = t.replace(/\s*\.\s*/g,'.').match(/(?:^|[\s:])((?:www\.)[a-z0-9\-]+(?:\.[a-z]{2,6}){1,2})/i); if (m && !/senol/i.test(m[1])) return m[1].toLowerCase(); } return ''; }
+function koWeb(ham, bizim){ for (const {t} of ham){ const m = t.replace(/\s*\.\s*/g,'.').match(/(?:^|[\s:])((?:www\.)[a-z0-9\-]+(?:\.[a-z]{2,6}){1,2})/i); if (m && (bizim || !/senol/i.test(m[1]))) return m[1].toLowerCase(); } return ''; }
 function koUzak(a,b){ const n=a.length,m=b.length; let p=[...Array(m+1).keys()]; for (let i=1;i<=n;i++){ const q=[i]; for (let j=1;j<=m;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q; } return p[m]; }
+function koSehir(s){ const d = ' '+koSade(s).replace(/[^a-z0-9]+/g,' ')+' '; let en = null; for (const c of KO_SEHIR){ const i = d.lastIndexOf(' '+koSade(c)+' '); if (i>=0 && (!en || i>en.i)) en = {c,i}; } return en ? en.c : ''; }
+function koAdres(ham, r){ // → {il, adres}: telefon, e-posta ve web çıkarılınca kalan, sokak/şehir geçen parçalar; alt alta olanlar birleşir
+  const P = []; for (const x of ham.filter(x=>x.g>=60)){
+    const s = x.t.replace(/\S+@\S+|(?:https?:\/\/|www\.)\S+/gi,' ¦ ').replace(/(tel\w*|phone|mob\w*|cep|gsm|cell|fax|faks|handy)?\s?[.:]?\s?(\+|\b00)\s?\(?\d[\d\s().\-\/]{7,}\d/gi,' ¦ ').replace(/(tel\w*|phone|mob\w*|cep|gsm|cell|fax|faks|handy|\bt|\bm|\bf)\s?[.:]\s?\(?\d[\d\s().\-\/]{6,}\d/gi,' ¦ ').replace(/\b0?\(?[2-5]\d\d\)? \d{3} \d\d ?\d\d\b/g,' ¦ ');
+    for (let p of s.split(/[|¦©®•»«@]|\s[—–]\s|\(\d?\)|\s{3,}/)){ p = p.replace(/\s*\b(date|expo|no|sales rep\w*|tel\w*|phone|fax)\b\s?([(:]|y\b).*$/i,m=>/^\s*no\s?:/i.test(m)?m:'').replace(/^(address|adres|adresse|add|merkez|fabrika)\s?[.:]\s?/i,'').replace(/^[^A-Za-zÀ-žİı0-9]+|[^A-Za-zÀ-žİı0-9).]+$/g,'').replace(/\s+/g,' ').trim(); const d = koSade(p); if (p.length<5 || /iva|vergi|\bvat\b|tax/.test(d) || p===r.ad || p===r.firma || p===r.gorev) continue;
+      const yol = KO_YOL.test(d) && /\d|\b(mah|cad|sok|osb|zone|area)/.test(d), posta = /\b\d{4,6}\b[ ,]+[A-ZÀ-ŽİŞÇ][A-Za-zÀ-žİı]{2,}/.test(p) && !/\b(19|20)\d\d\b/.test(p), yer = !!koSehir(p) && (/[\/,\-]/.test(p) || koHarf(koSehir(p))===koHarf(p)) || (/[\/,]/.test(p) && KO_ULKE.some(u=>new RegExp('\\b('+u[3]+')\\b').test(d))); if ((KO_UNVAN.test(d) && !yol) || (KO_SIRKET.test(d) && !yol && !posta)) continue;
+      P.push({p, c:x.c, g:x.g, b:x.b, yol, posta, yer, n:(yol?2:0)+(posta?2:0)+(yer?2:0)}); } }
+  let en = null; for (const c of new Set(P.map(x=>x.c))){ const L = P.filter(x=>x.c===c).sort((a,b)=>a.b.y0-b.b.y0); for (const bas of L.filter(x=>x.n)){ const z = [bas]; for (const x of L){ const s = z[z.length-1], h = s.b.y1-s.b.y0; if (x!==s && x.n && x.b.y0>s.b.y0+h*.5 && x.b.y0-s.b.y1<h*1.1 && x.b.x0<s.b.x1 && x.b.x1>s.b.x0 && z.length<4) z.push(x); } const n = z.reduce((t,x)=>t+x.n,0)+z.reduce((t,x)=>t+x.g,0)/z.length/50; if (!en || n>en.n) en = {n,z}; } }
+  const o = {}; if (en) o.adres = en.z.map(x=>x.p.replace(/[,\s]+$/,'')).join(', ').slice(0,200);
+  let il = (o.adres && koSehir(o.adres)) || koSehir(P.filter(x=>x.yer).map(x=>x.p).join(' ')); if (!il && o.adres && r.ulke!=='Türkiye'){ const m = o.adres.match(/\b\d{4,5}\b[ ,]+([A-ZÀ-Ž][A-Za-zÀ-ž]{2,}(?:[ -][A-ZÀ-Ž][A-Za-zÀ-ž]{2,})?)/); if (m && !KO_YOL.test(koSade(o.adres.slice(m.index, m.index+m[0].length+6)))) il = koBuyuk(m[1]); } if (il) o.il = il;
+  return o;
+}
 function kartAyir(satirlar){
-  const ham = satirlar.filter(x=>x.t && x.g>=30 && !KO_FORM.test(koSade(x.t))), r = {};
-  const ep = koEposta(ham), tel = koTelefon(ham).filter(t=>!t.celiski && true), web = koWeb(ham); if (ep[0]) r.eposta = ep[0]; if (ep[1]) r.eposta2 = ep[1]; if (tel[0] && tel[0].puan>=0) r.telefon = tel[0].no; if (web) r.web = web;
+  const bizim = satirlar.some(x=>{ const m = koSade(x.t).match(KO_BIZIM); return m && !/^(info|e-?mail)@/.test(m[0]); }), ham = satirlar.filter(x=>{ const s = koSade(x.t); return x.t && x.g>=30 && !KO_FORM.test(s) && (bizim || !KO_BIZ.test(s)); }), r = {}, duz = ham.map(x=>koSade(x.t)).join(' '), trMi = /\.tr\b|\bturk(ey|iye)\b|istanbul|ankara|izmir|\+90/.test(duz);
+  const ep = koEposta(ham, bizim), tel = koTelefon(ham, trMi).filter(t=>!t.celiski), web = koWeb(ham, bizim); if (ep[0]) r.eposta = ep[0]; if (ep[1]) r.eposta2 = ep[1]; if (tel[0] && tel[0].puan>=0) r.telefon = tel[0].no; if (web) r.web = web;
   // satırları yan yana parçalara ayır, işaretleri temizle
   const temiz = ham.filter(x=>x.g>=55).map(x=>({...x, t:x.t.replace(/^[^A-Za-zÀ-žİı0-9]+|[^A-Za-zÀ-žİı0-9.)]+$/g,'').replace(/\s+/g,' ')})).filter(x=>x.t.length>2);
   const y = x=>x.b.y1-x.b.y0, harfli = x=>!/[@\d]|www|https?|\.com/i.test(x.t);
@@ -7957,22 +7973,25 @@ function kartAyir(satirlar){
     if (unv.some(u=>{ const d = u.b.y0-x.b.y1; return d>-y(x)*.6 && d<y(x)*2 && u.b.x0<x.b.x1 && u.b.x1>x.b.x0; })) p += 4; if (alan.some(a=>koHarf(x.t).includes(koHarf(a)) || koHarf(a).includes(koHarf(x.t))) && !uy) p -= 5; if (x.g>85) p += 1;
     p += Math.min(2, adaylar.filter(q=>q.c!==x.c && koHarf(q.t)===koHarf(x.t)).length ? 1 : 0);
     if (p>=5 && (!en || p>en.p)) en = {p,x}; }
-  if (en){ r.ad = koBuyuk(en.x.t); const u = unv.filter(u=>u.b.y0>en.x.b.y0-y(en.x)*.3 && u.b.y0-en.x.b.y1<y(en.x)*3).sort((a,b)=>a.b.y0-b.b.y0)[0]; if (u) r.gorev = u.t; }
+  if (en){ r.ad = koBuyuk(en.x.t); const u = unv.filter(u=>u.b.y0>en.x.b.y0-y(en.x)*.3 && u.b.y0-en.x.b.y1<y(en.x)*3).sort((a,b)=>a.b.y0-b.b.y0)[0]; if (u) r.gorev = u.t.replace(/([Ss])at[ıi][sş] [Ss]oru[mn]\S*$/,'Satış Sorumlusu'); }
   // firma: e-posta/web alan adıyla uyuşan satır; yoksa şirket ekli satır
   let f = null; for (const x of temiz){ if (!harfli(x) || (en && koHarf(x.t)===koHarf(en.x.t)) || x.t.length>60) continue; const h = koHarf(x.t), s = koSade(x.t); if (h.length<3) continue; let p = 0;
     for (const a0 of alan){ const a = koHarf(a0); if (a.length>3 && h.includes(a)) p = Math.max(p,6); else if (h.length>3 && a.includes(h)) p = Math.max(p, h.length/a.length>.5?6:3); else { const ilk = koHarf(x.t.split(' ')[0]); if (ilk.length>3 && a.includes(ilk)) p = Math.max(p,5); else if (h.length>4 && koUzak(h,a)<=1) p = Math.max(p,5); } }
     if (KO_SIRKET.test(s) && !KO_UNVAN.test(s)) p += 3; if (KO_ADRES.test(s)) p -= 3; if (x.g>85) p += .5; if (!/&\s*$|:|\(|tecr/.test(x.t) && p>=3.5 && (!f || p>f.p)) f = {p,x}; }
-  if (f) r.firma = f.x.t.replace(/^[a-zıi]\s/,''); else if (alan[0]){ r.firma = alan[0].length<=3 ? alan[0].toUpperCase() : alan[0][0].toUpperCase()+alan[0].slice(1); }
+  // iki satıra bölünmüş logo: "nordic" + "cooling" = nordiccooling.de
+  const ikili = alan.map(koHarf).filter(a=>a.length>6).flatMap(a=>temiz.filter(x=>harfli(x) && koHarf(x.t).length>2 && a.startsWith(koHarf(x.t)) && koHarf(x.t)!==a).flatMap(x=>temiz.filter(z=>harfli(z) && koHarf(x.t)+koHarf(z.t)===a).map(z=>[x.t,z.t].map(k=>k[0].toLocaleUpperCase(trMi?'tr':'en')+k.slice(1)).join(' '))))[0];
+  if (bizim) r.firma = 'Şenol Soğutma'; else if (ikili && !(f && koHarf(f.x.t).length>=koHarf(ikili).length)) r.firma = ikili; else if (f) r.firma = f.x.t.replace(/^[a-zıi]\s/,''); else if (alan[0]){ r.firma = alan[0].length<=3 ? alan[0].toUpperCase() : alan[0][0].toUpperCase()+alan[0].slice(1); }
   const tum = ' '+ham.map(x=>koSade(x.t)).join(' ')+' ', kod = tel.find(t=>t.kod), u = (kod && KO_ULKE.find(u=>u[1]===kod.kod)) || KO_ULKE.find(u=>new RegExp('\\b('+u[3]+')\\b').test(tum)) || KO_ULKE.find(u=>[...ep,web].some(e=>e.endsWith('.'+u[2]))); if (u) r.ulke = u[0];
+  Object.assign(r, koAdres(ham, r));
   return r;
 }
 
 // Gölge ve koyu zemin silinir: her nokta çevresinin ortalamasıyla karşılaştırılır.
-async function koHazirla(dosya, don){
+async function koHazirla(dosya, don, kes){ // kes: kartın yeri [x0,y0,x1,y1], 0-1
   const u = URL.createObjectURL(dosya);
   try{
-    const im = new Image(); im.src = u; await im.decode(); const o = 2400/Math.max(im.naturalWidth, im.naturalHeight), en = Math.round(im.naturalWidth*o), boy = Math.round(im.naturalHeight*o), c = document.createElement('canvas'), yan = don%180!==0;
-    c.width = yan?boy:en; c.height = yan?en:boy; const x = c.getContext('2d', {willReadFrequently:true}); x.imageSmoothingQuality = 'high'; x.translate(c.width/2,c.height/2); x.rotate(don*Math.PI/180); x.drawImage(im,-en/2,-boy/2,en,boy);
+    const im = new Image(); im.src = u; await im.decode(); const [k0,k1,k2,k3] = kes||[0,0,1,1], X0 = k0*im.naturalWidth, Y0 = k1*im.naturalHeight, G = (k2-k0)*im.naturalWidth, Y = (k3-k1)*im.naturalHeight, o = 2400/Math.max(G,Y), en = Math.round(G*o), boy = Math.round(Y*o), c = document.createElement('canvas'), yan = don%180!==0;
+    c.width = yan?boy:en; c.height = yan?en:boy; const x = c.getContext('2d', {willReadFrequently:true}); x.imageSmoothingQuality = 'high'; x.translate(c.width/2,c.height/2); x.rotate(don*Math.PI/180); x.drawImage(im,X0,Y0,G,Y,-en/2,-boy/2,en,boy);
     const W = c.width, H = c.height, veri = x.getImageData(0,0,W,H), p = veri.data, g = new Uint8Array(W*H); for (let i=0;i<g.length;i++) g[i] = (p[i*4]*299+p[i*4+1]*587+p[i*4+2]*114)/1000;
     const yaz = f=>{ for (let i=0;i<g.length;i++){ const v = f(i); p[i*4] = p[i*4+1] = p[i*4+2] = v; } x.putImageData(veri,0,0); return new Promise((y,h)=>c.toBlob(b=>b?y(b):h(new Error('foto')),'image/png')); };
     const duz = await yaz(i=>g[i]), K = 8, w = Math.ceil(W/K), h = Math.ceil(H/K), t = new Float64Array((w+1)*(h+1)), say = new Float64Array(w*h), top = new Float64Array(w*h);
@@ -7980,20 +7999,20 @@ async function koHazirla(dosya, don){
     for (let b=0;b<h;b++) for (let a=0;a<w;a++) t[(b+1)*(w+1)+a+1] = top[b*w+a]/say[b*w+a]+t[b*(w+1)+a+1]+t[(b+1)*(w+1)+a]-t[b*(w+1)+a];
     const z = new Float32Array(w*h), R = 9; for (let b=0;b<h;b++) for (let a=0;a<w;a++){ const a0 = Math.max(0,a-R), a1 = Math.min(w,a+R+1), b0 = Math.max(0,b-R), b1 = Math.min(h,b+R+1); z[b*w+a] = (t[b1*(w+1)+a1]-t[b0*(w+1)+a1]-t[b1*(w+1)+a0]+t[b0*(w+1)+a0])/((a1-a0)*(b1-b0)); }
     const net = await yaz(i=>{ const X = Math.min(w-1.001,Math.max(0,(i%W)/K-.5)), Y = Math.min(h-1.001,Math.max(0,(i/W|0)/K-.5)), a = X|0, b = Y|0, u1 = X-a, v1 = Y-b, q = b*w+a, a2 = a+1<w?1:0, b2 = b+1<h?w:0; const zem = (z[q]*(1-u1)+z[q+a2]*u1)*(1-v1)+(z[q+b2]*(1-u1)+z[q+b2+a2]*u1)*v1; return Math.max(0,Math.min(255,128+(g[i]-zem)*2.2)); });
-    c.width = c.height = 0; return {duz, net};
+    c.width = c.height = 0; return {duz, net, W, H};
   } finally { URL.revokeObjectURL(u); }
 }
 let koYukleniyor = null;
 const koKur = ()=>koYukleniyor = koYukleniyor || new Promise((y,h)=>{ const s = document.createElement('script'); s.src = 'vendor/kart/tesseract.min.js'; s.onload = y; s.onerror = ()=>{ koYukleniyor = null; s.remove(); h(new Error('kur')); }; document.head.append(s); });
 async function kartOku(dosya, durum){ // → {alan:değer}
-  await koKur(); const yer = new URL('vendor/kart/', document.baseURI).href; let w = null, bitti = false;
+  await koKur(); const yer = new URL('vendor/kart/', document.baseURI).href; let w = null, bitti = false, son = {};
   const is = (async()=>{
     w = await Tesseract.createWorker(['eng','tur'], 1, {workerPath:yer+'worker.min.js', corePath:yer+'tesseract-core-simd-lstm.wasm.js', langPath:yer.slice(0,-1), workerBlobURL:false, cacheMethod:'none', gzip:true, errorHandler:()=>{}}); if (bitti){ w.terminate(); return {}; }
     const oku = async (blob, psm, c)=>{ await w.setParameters({tessedit_pageseg_mode:psm}); const r = await w.recognize(blob, {}, {text:true, blocks:true}), L = []; for (const b of r.data.blocks||[]) for (const p of b.paragraphs) for (const l of p.lines) L.push({t:l.text.trim(), g:l.confidence, b:l.bbox, c}); return L; };
-    let r = {}; for (const don of [0,90,270]){ if (bitti) return r; if (don) durum('Kart yan duruyor olabilir, çevirip okuyorum…'); const f = await koHazirla(dosya, don); let L = await oku(f.net,'3',0); if (don && !kartAyir(L).telefon && !kartAyir(L).eposta) continue; if (!don) durum('Bir kez daha okuyup kontrol ediyorum…'); L = L.concat(await oku(f.duz,'11',1)); const y = kartAyir(L); if (!don || y.telefon || y.eposta) r = y; if (r.telefon || r.eposta) break; }
+    let r = {}; son = r; for (const don of [0,90,270]){ if (bitti) return r; if (don) durum('Kart yan duruyor olabilir, çevirip okuyorum…'); const f = await koHazirla(dosya, don); let L = await oku(f.net,'3',0); if (don && !kartAyir(L).telefon && !kartAyir(L).eposta) continue; if (!don) durum('Bir kez daha okuyup kontrol ediyorum…'); const ilk = kartAyir(L); if (!don) son = ilk; const yer2 = don ? null : koYer(L, f.W, f.H); L = L.concat(await oku(f.duz,'11',1)); if (yer2){ son = kartAyir(L); L = L.concat(await oku((await koHazirla(dosya, 0, yer2)).net,'3',2)); } const y = kartAyir(L); if (!don || y.telefon || y.eposta) r = son = y; if (r.telefon || r.eposta) break; }
     return r;
   })();
-  let sure; try{ return await Promise.race([is, new Promise((_,h)=>{ sure = setTimeout(()=>h(new Error('sure')), 90000); })]); } finally { bitti = true; clearTimeout(sure); is.catch(()=>{}); if (w) w.terminate(); }
+  let sure; try{ return await Promise.race([is, new Promise((y,h)=>{ sure = setTimeout(()=>Object.keys(son).length ? y(son) : h(new Error('sure')), 90000); })]); } finally { bitti = true; clearTimeout(sure); is.catch(()=>{}); if (w) w.terminate(); }
 }
 async function fuKarttan(b){
   const F = FU.form, foto = FU.foto.kart, el = $a('fuOku'); if (!F || !foto || b.disabled) return; b.disabled = true; const de = m=>{ const e = $a('fuOku'); if (e && FU.form===F) e.innerHTML = m; }; el.setAttribute('aria-live','polite');
@@ -8006,6 +8025,12 @@ async function fuKarttan(b){
     const bos = ['firma','ad','telefon','eposta'].filter(k=>!F.d[k]).map(k=>ad[k]);
     de(dolan.length ? `<b>${dolan.length} kutu karttan dolduruldu. Sarı kutuları kartla karşılaştırın.</b>${bos.length?` Okunamayan: ${bos.join(', ')}.`:''}` : kalan.length ? 'Kutularda yazılı bilgi vardı, onlara dokunulmadı.' : 'Bu karttan bilgi okunamadı. Kartı düz tutup yakından yeniden çekin ya da bilgileri yazın.');
   }catch(e){ de(e.message==='kur' || !navigator.onLine ? 'Kart okuma için ilk seferde internet gerekir. Bilgileri şimdilik yazın, fotoğraf kayda eklenir.' : 'Kart okunamadı. Bilgileri yazın, fotoğraf kayda eklenir.'); } finally { b.disabled = false; }
+}
+// İlk okumada güvenle okunan yazıların çevresi: kart fotoğrafta küçük kalmışsa ikinci okuma yalnız oraya yakınlaşır.
+function koYer(L, W, H){
+  const G = L.filter(x=>x.g>=60 && /[A-Za-zÀ-ž]{3}|\d{5}/.test(x.t) && !KO_FORM.test(koSade(x.t))); if (G.length<2) return null;
+  const a = Math.min(...G.map(x=>x.b.x0)), b = Math.min(...G.map(x=>x.b.y0)), c = Math.max(...G.map(x=>x.b.x1)), d = Math.max(...G.map(x=>x.b.y1)), px = Math.max((c-a)*.3, W*.05), py = Math.max((d-b)*.35, H*.05), k = [Math.max(0,(a-px)/W), Math.max(0,(b-py)/H), Math.min(1,(c+px)/W), Math.min(1,(d+py)/H)];
+  return Math.max((k[2]-k[0])*W,(k[3]-k[1])*H) < 2400*.85 ? k : null;
 }
 function koYaz(k, v){ FU.form.d[k] = v; const g = document.querySelector(`#fuForm [data-fu-a="${k}"]`); if (g){ g.value = v; g.classList.toggle('fu-oku', !!v); } }
 
