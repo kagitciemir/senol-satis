@@ -6965,6 +6965,7 @@ async function kulGonder(){
 }
 function kulSayfa(){ // aynı bölüm günde bir kez "baktı" sayılır
   const v = currentView(), o = KUL_SAYFA[v], a = o+new Date().toDateString(); if (v==='soguk-oda') kullanimBaz();
+  if (v==='yonetici' && admProfiles.length) kulGonder().then(kulCiz); // sayfaya her dönüşte tablo yenilenir
   if (o && !kulBaktigi.includes(a)){ kulBaktigi += a+'|'; kullanimYaz(o); }
 }
 const kulOdaImza = r=>[r.L,r.D,r.H,r.thickness].join('x');
@@ -6991,7 +6992,7 @@ async function kulCiz(){
 }
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '402fd20b4bc0e414';
+const APP_SURUM = 'ab2ecbb52e2dbc74';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
