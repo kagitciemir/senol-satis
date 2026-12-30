@@ -7021,7 +7021,7 @@ async function kulCiz(){
 }
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '919c7e14152a25ae';
+const APP_SURUM = 'd4ed2f502e625539';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -7738,7 +7738,7 @@ function fuListe(){
 }
 function fuKartlar(){
   const L = fuSuz();
-  $a('fuKartlar').innerHTML = `<p class="fu-say" aria-live="polite">${L.length.toLocaleString('tr-TR')} görüşme</p>` + (L.slice(0,FU.n).map(r=>`<button type="button" class="fu-kart" data-fu-id="${escH(r.id)}"><b>${escH(r.firma||r.ad)}</b>${r.firma&&r.ad&&r.ad!==r.firma?`<span class="fu-ad">${escH(r.ad)}</span>`:''}${r.notlar?`<span class="fu-not">${escH(r.notlar)}</span>`:''}<span class="fu-alt">${[r.ulke, r.gorusen, fuTarih(r.tarih), FU.fuar?'':r.fuar].filter(Boolean).map(escH).join(' · ')}</span></button>`).join('') || `<div class="empty-hist">${FU.fuar && !FU.ara && !(FU.liste||[]).some(r=>r.fuar===FU.fuar) ? 'Bu fuarda henüz görüşme yok. İlkini “Yeni görüşme” ile ekleyin.' : 'Bu aramaya uyan görüşme yok.'}</div>`)
+  $a('fuKartlar').innerHTML = `<p class="fu-say" aria-live="polite">${L.length.toLocaleString('tr-TR')} görüşme</p>` + (L.slice(0,FU.n).map(r=>`<button type="button" class="fu-kart" data-fu-id="${escH(r.id)}"><b>${escH(r.firma||r.ad)}</b>${r.firma&&r.ad&&r.ad!==r.firma?`<span class="fu-ad">${escH(r.ad)}</span>`:''}${r.notlar?`<span class="fu-not">${escH(r.notlar)}</span>`:''}<span class="fu-alt">${[r.ulke, r.gorusen, fuTarih(r.tarih), FU.fuar?'':r.fuar, r.kart||r.kagit||(r.fotolar||[]).length?'Fotoğraflı':''].filter(Boolean).map(escH).join(' · ')}</span></button>`).join('') || `<div class="empty-hist">${FU.fuar && !FU.ara && !(FU.liste||[]).some(r=>r.fuar===FU.fuar) ? 'Bu fuarda henüz görüşme yok. İlkini “Yeni görüşme” ile ekleyin.' : 'Bu aramaya uyan görüşme yok.'}</div>`)
     + (L.length>FU.n ? '<button type="button" class="btn-ghost fu-dahasi" data-fu="dahasi">Daha fazla göster</button>' : '');
 }
 const fuTel = t=>String(t).split(/[\/,;]| - /)[0].replace(/[^\d+]/g,'');
@@ -7752,7 +7752,9 @@ function fuDetay(r){
     ${once.length?`<h3>Bu firmayla diğer görüşmeler</h3>${once.map(x=>`<button type="button" class="fu-kart" data-fu-id="${escH(x.id)}"><b>${escH(x.fuar)}</b><span class="fu-alt">${[x.ad,x.gorusen,fuTarih(x.tarih)].filter(Boolean).map(escH).join(' · ')}</span></button>`).join('')}`:''}
     ${fuBen(r)?`<div class="fu-dug fu-son"><button type="button" class="btn-ghost" data-fu="duzenle" data-id="${escH(r.id)}">Düzenle</button><button type="button" class="btn-ghost fu-sil" data-fu="sil" data-id="${escH(r.id)}">Sil</button></div>`:''}</section>`;
   window.scrollTo(0,0);
-  [['kart','Kartvizit'],['kagit','Fuar kağıdı']].filter(([k])=>r[k]).forEach(async ([k,ad])=>{ const u = await SB.storage.from('fuar').createSignedUrl(r[k], 3600); const y = $a('fuFoto'); if (u.data && y && routeParam()===r.id) y.insertAdjacentHTML('beforeend', `<a href="${escH(u.data.signedUrl)}" target="_blank" rel="noopener"><img src="${escH(u.data.signedUrl)}" alt="${ad}"><span>${ad}</span></a>`); });
+  const foto = [[r.kart,'Kartvizit'],[r.kagit,'Fuar kağıdı'],...(r.fotolar||[]).map(y=>[y,'Fotoğraf'])].filter(x=>x[0]), el = $a('fuFoto');
+  if (foto.length) Promise.all(foto.map(([y])=>SB.storage.from('fuar').createSignedUrl(y, 3600))).then(U=>{ if (!el.isConnected) return; const iyi = foto.map(([,ad],i)=>[ad, U[i].data && U[i].data.signedUrl]).filter(x=>x[1]);
+    el.innerHTML = iyi.map(([ad,u])=>`<a href="${escH(u)}" target="_blank" rel="noopener"><img src="${escH(u)}" alt="${ad}" loading="lazy"><span>${ad}</span></a>`).join('') + (iyi.length<foto.length ? '<p class="fu-bilgi">Bazı fotoğraflar açılamadı.</p>' : ''); }).catch(()=>{ if (el.isConnected) el.innerHTML = '<p class="fu-bilgi">Fotoğraflar açılamadı. Bağlantıyı kontrol edin.</p>'; });
 }
 // ---- yeni fuar ----
 const fuYer = f=>[f.sehir,f.ulke].filter(Boolean).join(', '), fuGunler = f=>f.baslama ? fuTarih(f.baslama+'T12:00:00+03:00')+(f.bitis&&f.bitis!==f.baslama?' – '+fuTarih(f.bitis+'T12:00:00+03:00'):'') : '';
@@ -7779,7 +7781,25 @@ const fuKimlik = ()=>crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-40
 const FU_ESKI = ['id','fuar','firma','ad','gorev','eposta','telefon','ulke','il','tip','sonuc','sonuc_not','notlar','gorusen','katilan','form_no','tarih','eposta2','onem'];
 let fuDosya = null;
 function fuAktarSayfa(){
-  fuDosya = null; $a('fuIcerik').innerHTML = `<section><h2>Eski görüşmeleri aktar</h2><p>Hazırlanan dosyayı seçin. Seçmek hiçbir şeyi kaydetmez, önce özeti gösterir.</p><input type="file" id="fuAktarDosya" accept=".json,application/json" aria-label="Aktarım dosyası"><div id="fuAktarOzet" aria-live="polite"></div></section>`;
+  fuDosya = null; $a('fuIcerik').innerHTML = `<section><h2>Eski görüşmeleri aktar</h2><p>Hazırlanan dosyayı seçin. Seçmek hiçbir şeyi kaydetmez, önce özeti gösterir.</p><input type="file" id="fuAktarDosya" accept=".json,application/json" aria-label="Aktarım dosyası"><div id="fuAktarOzet" aria-live="polite"></div></section><section><h2>Eski fotoğrafları aktar</h2><p>Fotoğraf paketlerini seçin. Seçince aktarım başlar; önceden aktarılan fotoğraf atlanır.</p><input type="file" id="fuFotoPaket" accept=".tar" multiple aria-label="Fotoğraf paketi"><div id="fuFotoOzet" aria-live="polite"></div></section>`;
+}
+// Paket: tools/fuar_foto.py çıktısı (tar). Dosya adı görüşmeyi söyler: <id>-kart.jpg, -kagit.jpg, -f1.jpg…
+function fuTar(ab){ const B = new Uint8Array(ab), yaz = new TextDecoder(), out = []; let i = 0;
+  while (i+512<=B.length && B[i]){ const s = (a,n)=>yaz.decode(B.subarray(i+a,i+a+n)).split('\0')[0].trim(), ad = s(0,100), n = parseInt(s(124,12),8), m = ad.match(/^([0-9a-f-]{36})-(kart|kagit|f\d+)\.jpg$/), b = B.subarray(i+512,i+512+n); if (!m || b.length!==n || b[0]!==255 || b[1]!==216) throw new Error('paket'); out.push({ad, id:m[1], tur:m[2], blob:new Blob([b],{type:'image/jpeg'})}); i += 512+Math.ceil(n/512)*512; }
+  if (!out.length) throw new Error('paket'); return out; }
+async function fuFotoAktar(dosyalar, girdi){
+  const el = $a('fuFotoOzet'), say = {yeni:0, vardi:0, yok:0, hata:0}; let son = ''; girdi.disabled = true;
+  for (const [i,d] of dosyalar.entries()){ let L; try{ L = fuTar(await d.arrayBuffer()); }catch(e){ el.innerHTML = `<p class="fu-once">${escH(d.name)} fotoğraf paketi değil ya da bozuk.</p>`; girdi.disabled = false; return; }
+    const G = new Map(); L.forEach(f=>G.set(f.id, [...(G.get(f.id)||[]), f])); const sira = [...G];
+    const isci = async()=>{ while (sira.length){ const [id, F] = sira.shift(), r = (FU.liste||[]).find(x=>x.id===id); if (!r){ say.yok += F.length; continue; }
+      const var_ = new Set([r.kart,r.kagit,...(r.fotolar||[])].filter(Boolean).map(y=>y.split('/').pop())), yeni = F.filter(f=>!var_.has(f.ad)); say.vardi += F.length-yeni.length; if (!yeni.length) continue;
+      try{ const g = {fotolar:[...(r.fotolar||[])]};
+        for (const f of yeni){ const yol = CUR.id+'/'+f.ad, u = await SB.storage.from('fuar').upload(yol, f.blob, {contentType:'image/jpeg', upsert:true}); if (u.error) throw u.error; if (f.tur[0]!=='f' && !r[f.tur]) g[f.tur] = yol; else g.fotolar.push(yol); }
+        const u = await SB.from('fuar_gorusme').update(g).eq('id', id); if (u.error) throw u.error; Object.assign(r, g); say.yeni += yeni.length; // kayda ancak bütün fotoğraflar yüklenince yazılır
+      }catch(e){ say.hata += yeni.length; son = trErr(e); }
+      el.textContent = `Paket ${i+1} / ${dosyalar.length} · ${say.yeni.toLocaleString('tr-TR')} fotoğraf aktarıldı…`; } };
+    await Promise.all([isci(),isci(),isci(),isci()]); }
+  el.innerHTML = `<p><b>${say.hata||say.yok?'Bitti, eksik var.':'Tamam.'}</b> ${say.yeni.toLocaleString('tr-TR')} fotoğraf aktarıldı${say.vardi?`, ${say.vardi} tanesi zaten vardı`:''}${say.yok?`, ${say.yok} tanesinin görüşmesi bulunamadı`:''}${say.hata?`, ${say.hata} tanesi aktarılamadı. Aynı paketi yeniden seçin.`:'.'}</p>${son?`<p class="fu-once">${escH(son)}</p>`:''}`; girdi.value = ''; girdi.disabled = false;
 }
 async function fuAktarOku(dosya){
   const el = $a('fuAktarOzet'); fuDosya = null;
@@ -7855,7 +7875,7 @@ async function fuKaydet(b){
     if (is==='dahasi'){ FU.n += 60; fuKartlar(); }
     if (is==='gonder'){ b.disabled = true; await fuDene(); }
     if (is==='duzenle') fuGit('duzenle/'+b.dataset.id);
-    if (is==='sil' && confirm('Bu görüşme kalıcı olarak silinsin mi?')){ const r = await SB.from('fuar_gorusme').delete().eq('id', b.dataset.id); if (r.error) return showToast('Silinemedi: '+trErr(r.error), true); const f = FU.liste.find(x=>x.id===b.dataset.id), yol = f ? [f.kart,f.kagit].filter(Boolean) : []; if (yol.length) await SB.storage.from('fuar').remove(yol); FU.liste = FU.liste.filter(x=>x.id!==b.dataset.id); showToast('Görüşme silindi.'); fuGit(''); }
+    if (is==='sil' && confirm('Bu görüşme kalıcı olarak silinsin mi?')){ const r = await SB.from('fuar_gorusme').delete().eq('id', b.dataset.id); if (r.error) return showToast('Silinemedi: '+trErr(r.error), true); const f = FU.liste.find(x=>x.id===b.dataset.id), yol = f ? [f.kart,f.kagit,...(f.fotolar||[])].filter(Boolean) : []; if (yol.length) await SB.storage.from('fuar').remove(yol); FU.liste = FU.liste.filter(x=>x.id!==b.dataset.id); showToast('Görüşme silindi.'); fuGit(''); }
     if (is==='fotosil'){ URL.revokeObjectURL(FU.foto[b.dataset.k].url); delete FU.foto[b.dataset.k]; fuFotoCiz(b.dataset.k); }
     if (is==='bosalt' && confirm('Yazdıklarınız silinsin mi?')){ const f = FU.form.d.fuar; localStorage.removeItem(FU_TASLAK()); if (f && f!=='__yeni') localStorage.setItem('fuar:secili', f); fuTemizFoto(); fuForm(null); }
   });
@@ -7864,6 +7884,7 @@ async function fuKaydet(b){
     if (t.dataset.fuA){ FU.form.d[t.dataset.fuA] = t.value; if (t.dataset.fuA==='firma') fuVar(); if (t.dataset.fuA==='fuar'){ const y = $a('fuYeniFuar'); y.hidden = t.value!=='__yeni'; if (!y.hidden) y.focus(); } if (t.value!=='__yeni') fuTaslakYaz(); } });
   I.addEventListener('change', async e=>{ const t = e.target;
     if (t.id==='fuAktarDosya'){ if (t.files[0]) await fuAktarOku(t.files[0]); return; }
+    if (t.id==='fuFotoPaket'){ if (t.files.length) await fuFotoAktar([...t.files], t); return; }
     if (t.dataset.fuS){ FU[t.dataset.fuS] = t.value; FU.n = 40; FU.y = 0; fuListe(); return; }
     if (t.dataset.fuFoto && t.files[0]){ const k = t.dataset.fuFoto; try{ const blob = await fuKucult(t.files[0]); if (FU.foto[k]) URL.revokeObjectURL(FU.foto[k].url); FU.foto[k] = {blob, url:URL.createObjectURL(blob)}; fuFotoCiz(k); }catch(x){ showToast('Fotoğraf açılamadı, yeniden çekin.', true); } t.value = ''; } });
   I.addEventListener('submit', e=>{ e.preventDefault(); (e.target.id==='fuFuarForm' ? fuFuarKaydet : fuKaydet)(e.target.querySelector('[type=submit]')); });
