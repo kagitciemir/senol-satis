@@ -517,7 +517,25 @@ details.rc-sec>.opt-accessories,details.rc-sec>.cool-box{margin:0;border:0;borde
 .adm-isk label{display:flex;flex-direction:column;gap:2px}
 .adm-isk input{width:72px;height:30px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px}
 .pill-m{background:#fff4e5!important;color:#9a5b00!important}
-body.is-musteri [data-go="takvim"],body.is-musteri [data-go="sevkiyat"],body.is-musteri [data-tkl-sevk],body.is-musteri [data-tablo-teklif],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
+/* Fuar */
+.fu-yeni,.fu-kaydet .btn-primary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-size:16px;width:100%}.fu-yeni{margin:0 0 14px}.fu-yeni svg{width:24px;height:24px}
+.fu-fuar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.fu-fuar span{font-weight:600;color:var(--accd)}.fu-fuar select{flex:1;min-width:0}
+[data-view="fuar"] select,[data-view="fuar"] input:not([type=file]),[data-view="fuar"] textarea{width:100%;min-height:46px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--inb);border-radius:10px;background:#fff;color:var(--text)}
+.fu-fuar button{flex:none;min-height:46px}@media(max-width:480px){.fu-fuar.sec>span{display:none}}.fu-ekle{margin:16px 0 0}.fu-fsat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8eef5}.fu-fsat b{display:block;color:var(--accd);overflow-wrap:anywhere}
+.fu-ara{display:flex;gap:8px}.fu-ara input{flex:1;min-width:0}.fu-ara button{flex:none;min-height:46px}.fu-suz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}.fu-suz[hidden]{display:none}
+.fu-say{color:var(--muted);font-size:13px;margin:14px 2px 8px}#fuKartlar{padding-bottom:20px}
+.fu-kart{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;color:var(--text);background:#fff;border:1px solid var(--cb);border-radius:12px;padding:13px 15px;margin-bottom:8px;cursor:pointer}.fu-kart:hover{border-color:var(--acc)}.fu-kart b{font-size:15px;color:var(--accd);overflow-wrap:anywhere}
+.fu-not{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;overflow-wrap:anywhere}.fu-alt{font-size:12.5px;color:var(--muted)}.fu-dahasi{width:100%;min-height:46px}
+.fu-detay h2{font-size:20px;overflow-wrap:anywhere}.fu-kisi{margin:0 0 12px;color:var(--muted);font-size:15px}.fu-dug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.fu-dug>*{min-height:46px;display:inline-flex;align-items:center;justify-content:center;min-width:120px;width:auto;margin:0;text-decoration:none}.fu-dug:empty{display:none}.fu-son{margin:18px 0 0}.fu-sil{color:var(--danger)}
+.fu-tamnot{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:15px;background:#f5f8fc;border-radius:10px;padding:12px 14px;margin-bottom:12px}.fu-detay dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}.fu-detay dl div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #e8eef5}.fu-detay dt{flex:0 0 118px;color:var(--muted)}.fu-detay dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.fu-foto{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.fu-foto a{color:var(--accd);font-size:12.5px}.fu-foto img{display:block;height:130px;max-width:100%;border-radius:8px;border:1px solid var(--cb)}[data-view="fuar"] h3{font-size:14px;color:var(--accd);margin:16px 0 8px}[data-view="fuar"] section>h3:first-child{margin-top:0}
+.fu-cek label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border:1px solid var(--acc);color:var(--accd);border-radius:12px;font-weight:600;cursor:pointer}.fu-cek svg{width:24px;height:24px}.fu-cek.ana label{min-height:72px;background:var(--accd);color:#fff;font-size:18px}.fu-cek input{position:absolute;opacity:0;width:1px;height:1px}.fu-cek label:focus-within{outline:3px solid #9cc6ea;outline-offset:2px}
+.fu-on:empty{display:none}.fu-on{display:flex;align-items:center;gap:12px;margin-top:10px}.fu-on img{height:96px;max-width:55%;object-fit:contain;border-radius:8px;border:1px solid var(--cb)}.fu-bilgi{margin:8px 0 0;color:var(--muted);font-size:12.5px}#fuYeniFuar{margin-bottom:10px}
+.fu-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.fu-al{display:block}.fu-al span{display:block;font-size:13px;font-weight:600;color:var(--lab);margin-bottom:4px}#fuForm details{margin-top:14px}#fuForm summary{cursor:pointer;color:var(--accd);font-weight:600;padding:8px 0}#fuForm textarea+*,#fuForm .fu-al+.fu-cek{margin-top:12px}#fuForm .fu-cipler+.fu-al{margin-top:16px}
+.fu-cipler{display:flex;flex-wrap:wrap;gap:8px}.fu-cip{min-height:42px;padding:8px 14px;border:1px solid var(--inb);border-radius:22px;background:#fff;color:var(--text);font:inherit;cursor:pointer}.fu-cip[aria-pressed=true]{background:var(--accd);border-color:var(--accd);color:#fff}
+.fu-once{margin-top:12px;background:#fff6e6;color:#7a4300;border-radius:10px;padding:10px 12px;line-height:1.45}.fu-bekle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff6e6;color:#7a4300;border-radius:12px;padding:10px 14px;margin-bottom:12px}.fu-bekle[hidden]{display:none}.fu-bekle button{flex:none}
+.fu-kaydet{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:#f7f9fc;z-index:5}.fu-kaydet .btn-ghost{flex:none}
+body.is-musteri [data-go="fuar"],body.is-musteri [data-go="takvim"],body.is-musteri [data-go="sevkiyat"],body.is-musteri [data-tkl-sevk],body.is-musteri [data-tablo-teklif],body.is-musteri #homeGorevCard,body.is-musteri .oneri-chip,body.is-musteri #onlineChip,body.is-musteri .tk-quick,body.is-musteri .tk-isk{display:none!important}
 body.is-musteri [data-oz-f="isk"],body.is-musteri [data-oz-f="fiyat"],body.is-musteri [data-tkf="isk"],body.is-musteri [data-tkf="fiyat"],body.is-musteri #dlSogDisc{pointer-events:none;background:#f1f5f9!important;color:#4a5b6e}
 .oz-musteri{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .oz-sutun,.oz-g{display:grid;grid-template-columns:50px 50px minmax(0,1fr) 86px;gap:5px;align-items:center}
@@ -1242,6 +1260,7 @@ body.auth-locked #authOverlay{display:flex}
       <button class="hcard" type="button" data-go="teklif"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 17H6V3H4M6 5l14 1l-1 7H6"/></svg></span><h3>Teklif Sepeti <span class="tk-count" data-tkcount hidden>0</span></h3><p>Soğuk oda teklifi, yazdır / PDF</p></button>
       <button class="hcard" type="button" data-go="sevkiyat"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 17H3V6a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5"/></svg></span><h3>Sevkiyat</h3><p>Packing list ve araç yerleşimi</p></button>
       <button class="hcard" type="button" data-go="takvim"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/></svg></span><h3>Takvim</h3><p>Yükleme listesi ve fuarlar</p></button>
+      <button class="hcard" type="button" data-go="fuar"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM7 15c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M16 9h2M16 13h2"/><circle cx="10" cy="9.5" r="1.8"/></svg></span><h3>Fuar</h3><p>Müşteri kaydı ve eski görüşmeler</p></button>
       <button class="hcard" type="button" data-go="projeler"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></svg></span><h3>Teklifler</h3><p>Kaydettiklerin ve cevap bekleyenler</p></button>
       <button class="hcard" type="button" data-go="gorevler" id="homeGorevCard"><span class="hc-go" aria-hidden="true">↗</span><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>Görevler</h3><p>Sana atanan işler</p></button>
   </div>
@@ -1502,6 +1521,14 @@ body.auth-locked #authOverlay{display:flex}
   </header>
   <div id="tkvBildirim"></div>
   <div id="tkvIcerik"><div class="empty-hist">Takvim girişli sürümde görünür.</div></div>
+</div>
+
+<div class="view" data-view="fuar" hidden>
+  <header class="mod-head">
+    <button class="back-btn hdr-back" type="button" id="fuGeri" aria-label="Geri">←<span id="fuGeriYazi"> Ana Sayfa</span></button>
+    <div><h1>Fuar</h1><p>Müşteri kaydı ve görüşmeler</p></div>
+  </header>
+  <div id="fuIcerik"><div class="empty-hist">Fuar kayıtları girişli sürümde görünür.</div></div>
 </div>
 
 <div class="view cat-view" data-view="dolaplar" hidden>
@@ -6755,6 +6782,7 @@ async function tbXlsx(v){
 // Yeni modül eklemek: ana sayfaya data-go="ad" kartı + <div class="view" data-view="ad" hidden> yeterli.
 function kullanimYaz(olay){ /* girişli sürümde (auth.js) kullanım sayısına eklenir */ }
 function kullanimBaz(){ /* girişli sürümde (auth.js): açılan kayıttaki odalar yeni hesap sayılmaz */ }
+function renderFuar(){ /* girişli sürümde fuar.js doldurur */ }
 function renderTakvim(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
 function renderOneriler(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
 function renderGorevler(){ /* girişli sürümde (auth.js) Supabase'den doldurulur */ }
@@ -6766,7 +6794,7 @@ function currentView(){
   if (v==='yonetici' && !document.body.classList.contains('is-admin')) return 'home';
   if (v==='gorevler' && !AYAR.gorev) return 'home';
   if (v==='teklif' && !AYAR.sepet) return 'soguk-oda'; // sepet sayfası kalktı; eski bağlantılar soğuk odaya gelir
-  if (document.body.classList.contains('is-musteri') && ['takvim','gorevler','oneriler','sevkiyat'].includes(v)) return 'home';
+  if (document.body.classList.contains('is-musteri') && ['takvim','gorevler','oneriler','sevkiyat','fuar'].includes(v)) return 'home';
   return v;
 }
 function routeParam(){ return decodeURIComponent((location.hash.match(/^#\/[\w-]+\/(.+)$/)||[])[1]||''); }
@@ -6786,6 +6814,7 @@ function showView(){
   if (v==='teklif') renderTeklif();
   if (v==='sevkiyat') renderSevkiyat();
   if (v==='takvim') renderTakvim();
+  if (v==='fuar') renderFuar();
   if (v==='oneriler') renderOneriler();
   if (v==='gorevler') renderGorevler();
   if (v==='projeler') renderTeklifler();
@@ -6992,7 +7021,7 @@ async function kulCiz(){
 }
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = 'ab2ecbb52e2dbc74';
+const APP_SURUM = '919c7e14152a25ae';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -7638,6 +7667,206 @@ samsungUyarisi();
     acilis('oturum');
     if (r.data && r.data.session) await afterLogin(r.data.session.user); else showAuthForm();
   }catch(e){ showAuthForm(); authMsg(trErr(e),'err'); }
+})();
+
+// ---------- FUAR (patron 2026-12-30): fuarda müşteri kaydı ve eski görüşmeler; telefon öncelikli ----------
+// Müşteri verisi yalnız veritabanında durur. Cihazda sadece internet bekleyen kayıtlar (IndexedDB) ve yarım form (localStorage) kalır.
+const FU_TIP = ['Son kullanıcı','Perakendeci','Toptancı','Distribütör','İthalatçı','İhracatçı','Üretici','Tedarikçi','Satınalmacı','Kamu','Basın','Diğer'];
+const FU_URUN = ['Market dolapları','Pastane dolapları','Soğuk oda paneli','Soğutma grupları','Chiller üniteleri','Diğer'];
+const FU_SONUC = ['Katalog Gönderilecek','Teklif Verilecek','Mail ile Bilgilendirme Yapılacak','Ziyaret Planı Yapılacak','Örnek Proje Gönderilecek','Satınalmaya İletilecek'];
+const FU_ONEM = [['3','★★★'],['2','★★'],['1','★']];
+const FU_ALAN = [['firma','Firma','text','organization'],['ad','Ad soyad','text','name'],['telefon','Telefon','tel','tel'],['eposta','E-posta','email','email'],['ulke','Ülke','text','off'],['gorev','Görev / ünvan','text','off'],['web','Web','url','off'],['il','Şehir','text','off'],['adres','Adres','text','off'],['eposta2','İkinci e-posta','email','off']];
+const FU = {fuarlar:[], liste:null, hata:'', ara:'', fuar:'', ulke:'', gorusen:'', sonuc:'', tip:'', acik:false, n:40, y:0, form:null, foto:{}};
+const fuSade = s=>String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const fuTarih = t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Istanbul'});
+const fuGit = yol=>{ const h = '#/fuar'+(yol?'/'+yol:''); if (location.hash===h) renderFuar(); else location.hash = h; };
+const fuBen = r=>!!CUR && (CUR.role==='admin' || r.user_id===CUR.id);
+const fuDeger = (k, bos)=>{ const s = new Map(); (FU.liste||[]).forEach(r=>{ if (r[k]) s.set(r[k], (s.get(r[k])||0)+1); }); return [...s].sort(bos||((a,b)=>b[1]-a[1])); };
+// Fuarlar: elle eklenenler (görüşmesi olmasa da) ve görüşmelerde geçenler; en yeni üstte.
+function fuFuarlar(){
+  const s = new Map(FU.fuarlar.map(f=>[f.ad,{n:0,t:f.baslama||f.olusturma||''}])); (FU.liste||[]).forEach(r=>{ const x = s.get(r.fuar)||{n:0,t:''}; x.n++; if (r.tarih>x.t) x.t = r.tarih; s.set(r.fuar, x); });
+  return [...s].sort((a,b)=>b[1].t.localeCompare(a[1].t)).map(([ad,x])=>[ad,x.n]);
+}
+// ---- internet bekleyen kayıtlar ----
+const fuDepo = ()=>new Promise((y,h)=>{ const r = indexedDB.open('senol-fuar',1); r.onupgradeneeded = ()=>r.result.createObjectStore('bekleyen',{keyPath:'id'}); r.onsuccess = ()=>y(r.result); r.onerror = ()=>h(r.error); });
+async function fuDb(is, x){ const d = await fuDepo(); return new Promise((y,h)=>{ const t = d.transaction('bekleyen', is==='getAll'?'readonly':'readwrite'), r = t.objectStore('bekleyen')[is](x); t.oncomplete = ()=>{ d.close(); y(r.result); }; t.onerror = t.onabort = ()=>{ d.close(); h(t.error); }; }); }
+const fuBekleyen = async ()=>{ try{ return (await fuDb('getAll')).filter(x=>CUR && x.kisi===CUR.id); }catch(e){ return []; } };
+let fuGonderiyor = null;
+function fuGonder(){ return fuGonderiyor = fuGonderiyor || (async()=>{ let giden = 0;
+  for (const x of await fuBekleyen()){
+    try{
+      const kay = {...x.kayit};
+      for (const k of ['kart','kagit']) if (x[k]){ const yol = `${x.kisi}/${x.id}-${k}.jpg`, r = await SB.storage.from('fuar').upload(yol, x[k], {contentType:'image/jpeg', upsert:true}); if (r.error) throw r.error; kay[k] = yol; }
+      const r = await SB.from('fuar_gorusme').insert(kay); if (r.error && r.error.code!=='23505') throw r.error; // 23505: önceki denemede yazılmış
+      await fuDb('delete', x.id); giden++; if (FU.liste && !FU.liste.some(q=>q.id===kay.id)) FU.liste.unshift(kay);
+    }catch(e){ FU.sonHata = navigator.onLine===false ? '' : (e.message||''); break; }
+  }
+  return giden; })().finally(()=>{ fuGonderiyor = null; }); }
+async function fuBekleyenCiz(){ const el = $a('fuBekleyen'); if (!el) return; const n = (await fuBekleyen()).length; el.hidden = !n; el.innerHTML = n ? `<span><b>${n} kayıt</b> bu telefonda bekliyor. Bağlantı gelince gönderilir.${FU.sonHata?`<br><small>${escH(FU.sonHata)}</small>`:''}</span><button type="button" class="btn-ghost" data-fu="gonder">Şimdi gönder</button>` : ''; }
+async function fuDene(){ if (!CUR || CUR.role==='musteri' || !(await fuBekleyen()).length) return; const n = await fuGonder(); if (n){ showToast(n===1?'Bekleyen kayıt gönderildi.':n+' bekleyen kayıt gönderildi.'); if (currentView()==='fuar' && !routeParam()) fuListe(); } fuBekleyenCiz(); }
+window.addEventListener('online', fuDene); setInterval(()=>{ if (!document.hidden) fuDene(); }, 60000);
+// ---- veri ----
+async function fuYukle(){
+  const hepsi = []; for (let i=0;;i+=1000){ const r = await SB.from('fuar_gorusme').select('*').order('tarih',{ascending:false}).order('id').range(i, i+999); if (r.error) throw r.error; hepsi.push(...r.data); if (r.data.length<1000) break; }
+  try{ const f = await SB.from('fuarlar').select('*'); if (!f.error) FU.fuarlar = f.data; }catch(e){}
+  hepsi.forEach(fuAraHazir); FU.liste = hepsi;
+}
+function fuAraHazir(r){ Object.defineProperty(r, '_a', {value:fuSade([r.firma,r.ad,r.telefon,(r.telefon||'').replace(/\D/g,''),r.eposta,r.ulke,r.il,r.notlar,r.form_no].join(' ')), configurable:true}); return r; }
+const fuSuz = ()=>{ const q = fuSade(FU.ara).split(/\s+/).filter(Boolean); return (FU.liste||[]).filter(r=>(!FU.fuar||r.fuar===FU.fuar)&&(!FU.ulke||r.ulke===FU.ulke)&&(!FU.gorusen||r.gorusen===FU.gorusen)&&(!FU.sonuc||r.sonuc===FU.sonuc)&&(!FU.tip||r.tip===FU.tip)&&q.every(k=>(r._a||fuAraHazir(r)._a).includes(k))); };
+// ---- sayfa ----
+renderFuar = async function(){
+  const el = $a('fuIcerik'), p = routeParam(); if (!CUR || CUR.role==='musteri') return;
+  $a('fuGeriYazi').textContent = p ? ' Görüşmeler' : ' Ana Sayfa'; FU.eskiF = FU.fuar;
+  if (p==='aktar' && CUR.role==='admin'){ if (!FU.liste) try{ await fuYukle(); }catch(e){} if (routeParam()===p) fuAktarSayfa(); return; }
+  if (p==='yeni-fuar'){ if (!FU.liste) try{ await fuYukle(); }catch(e){} if (routeParam()===p) fuFuarForm(); return; }
+  if (p==='yeni' || p.startsWith('duzenle/')){ if (!FU.liste) try{ await fuYukle(); }catch(e){} if (routeParam()===p) fuForm(p==='yeni' ? null : (FU.liste||[]).find(r=>r.id===p.slice(8))); return; }
+  if (!FU.liste){ el.innerHTML = '<div class="empty-hist">Görüşmeler yükleniyor…</div>'; try{ await fuYukle(); FU.hata = ''; }catch(e){ FU.hata = trErr(e); } if (routeParam()!==p) return; }
+  if (p){ const r = (FU.liste||[]).find(x=>x.id===p); if (r) return fuDetay(r); }
+  fuListe();
+};
+function fuListe(){
+  const sec = (k,ad,D)=>`<select data-fu-s="${k}" aria-label="${ad}"><option value="">${ad}: hepsi</option>${D.map(([v,n])=>`<option value="${escH(v)}"${FU[k]===v?' selected':''}>${escH(v)} (${n})</option>`).join('')}</select>`, tr = (a,b)=>a[0].localeCompare(b[0],'tr'), nSuz = ['ulke','gorusen','sonuc','tip'].filter(k=>FU[k]).length;
+  $a('fuIcerik').innerHTML = `<div id="fuBekleyen" class="fu-bekle" hidden></div>
+    <button type="button" class="btn-primary fu-yeni" data-fu="yeni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h2l1.5-2h7L17 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM12 10v6M9 13h6"/></svg>Yeni görüşme</button>
+    ${FU.hata?`<div class="empty-hist">${/fuar_gorusme/.test(FU.hata)?'Fuar kayıtları henüz açılmadı.':'Eski görüşmeler yüklenemedi: '+escH(FU.hata)}</div>`:''}
+    ${!FU.hata && CUR.role==='admin' && !(FU.liste||[]).some(r=>r.kaynak==='eski')?'<div class="fu-bekle"><span>Eski panelin görüşmeleri henüz aktarılmadı.</span><button type="button" class="btn-ghost" data-fu="aktar">Aktar</button></div>':''}
+    <label class="fu-fuar sec"><span>Fuar</span><select data-fu-s="fuar"><option value="">Tüm fuarlar (${(FU.liste||[]).length})</option>${fuFuarlar().map(([v,n])=>`<option value="${escH(v)}"${FU.fuar===v?' selected':''}>${escH(v)} (${n})</option>`).join('')}</select><button type="button" class="btn-ghost" data-fu="yenifuar">+ Yeni fuar</button></label>
+    <div class="fu-ara"><input type="search" id="fuAra" autocomplete="off" placeholder="Firma, kişi, telefon ya da not ara" aria-label="Görüşmelerde ara" value="${escH(FU.ara)}"><button type="button" class="btn-ghost" data-fu="suz" aria-expanded="${FU.acik}">Süz${nSuz?` (${nSuz})`:''}</button></div>
+    <div class="fu-suz" ${FU.acik?'':'hidden'}>${sec('ulke','Ülke',fuDeger('ulke',tr))}${sec('gorusen','Görüşen',fuDeger('gorusen',tr))}${sec('sonuc','Sonuç',fuDeger('sonuc'))}${sec('tip','Müşteri tipi',fuDeger('tip'))}${nSuz?'<button type="button" class="btn-ghost" data-fu="temizle">Süzmeyi temizle</button>':''}</div>
+    <div id="fuKartlar"></div>`;
+  fuKartlar(); fuBekleyenCiz(); if (FU.y) window.scrollTo(0, FU.y);
+}
+function fuKartlar(){
+  const L = fuSuz();
+  $a('fuKartlar').innerHTML = `<p class="fu-say" aria-live="polite">${L.length.toLocaleString('tr-TR')} görüşme</p>` + (L.slice(0,FU.n).map(r=>`<button type="button" class="fu-kart" data-fu-id="${escH(r.id)}"><b>${escH(r.firma||r.ad)}</b>${r.firma&&r.ad&&r.ad!==r.firma?`<span class="fu-ad">${escH(r.ad)}</span>`:''}${r.notlar?`<span class="fu-not">${escH(r.notlar)}</span>`:''}<span class="fu-alt">${[r.ulke, r.gorusen, fuTarih(r.tarih), FU.fuar?'':r.fuar].filter(Boolean).map(escH).join(' · ')}</span></button>`).join('') || `<div class="empty-hist">${FU.fuar && !FU.ara && !(FU.liste||[]).some(r=>r.fuar===FU.fuar) ? 'Bu fuarda henüz görüşme yok. İlkini “Yeni görüşme” ile ekleyin.' : 'Bu aramaya uyan görüşme yok.'}</div>`)
+    + (L.length>FU.n ? '<button type="button" class="btn-ghost fu-dahasi" data-fu="dahasi">Daha fazla göster</button>' : '');
+}
+const fuTel = t=>String(t).split(/[\/,;]| - /)[0].replace(/[^\d+]/g,'');
+function fuDetay(r){
+  const firma = fuSade(r.firma).replace(/[^a-z0-9]/g,''), once = firma.length>2 ? FU.liste.filter(x=>x.id!==r.id && fuSade(x.firma).replace(/[^a-z0-9]/g,'')===firma) : [], sat = (ad,v)=>v?`<div><dt>${ad}</dt><dd>${escH(v)}</dd></div>`:'', eposta = /^\S+@\S+$/.test(r.eposta||'') ? r.eposta : '';
+  $a('fuIcerik').innerHTML = `<section class="fu-detay"><h2>${escH(r.firma||r.ad)}</h2><p class="fu-kisi">${[r.firma&&r.ad!==r.firma?r.ad:'', r.gorev].filter(Boolean).map(escH).join(' · ')}</p>
+    <div class="fu-dug">${r.telefon&&fuTel(r.telefon).length>6?`<a class="btn-primary" href="tel:${escH(fuTel(r.telefon))}">Ara</a>`:''}${eposta?`<a class="btn-ghost" href="mailto:${escH(eposta)}">E-posta yaz</a>`:''}</div>
+    ${r.notlar?`<div class="fu-tamnot">${escH(r.notlar)}</div>`:''}
+    <dl>${sat('Telefon',r.telefon)}${sat('E-posta',r.eposta)}${sat('İkinci e-posta',r.eposta2)}${sat('Web',r.web)}${sat('Ülke',[r.il,r.ulke].filter(Boolean).join(', '))}${sat('Adres',r.adres)}${sat('Müşteri tipi',r.tip)}${sat('İlgilendiği ürünler',(r.urunler||[]).join(', '))}${sat('Önem',r.onem?'★'.repeat(+r.onem):'')}${sat('Sonuç',[r.sonuc,r.sonuc_not].filter(Boolean).join(' – '))}${sat('Fuar',r.fuar)}${sat('Görüşen',[r.gorusen,r.katilan].filter(Boolean).join(', '))}${sat('Tarih',fuTarih(r.tarih))}${sat('Form no',r.form_no)}</dl>
+    <div class="fu-foto" id="fuFoto"></div>
+    ${once.length?`<h3>Bu firmayla diğer görüşmeler</h3>${once.map(x=>`<button type="button" class="fu-kart" data-fu-id="${escH(x.id)}"><b>${escH(x.fuar)}</b><span class="fu-alt">${[x.ad,x.gorusen,fuTarih(x.tarih)].filter(Boolean).map(escH).join(' · ')}</span></button>`).join('')}`:''}
+    ${fuBen(r)?`<div class="fu-dug fu-son"><button type="button" class="btn-ghost" data-fu="duzenle" data-id="${escH(r.id)}">Düzenle</button><button type="button" class="btn-ghost fu-sil" data-fu="sil" data-id="${escH(r.id)}">Sil</button></div>`:''}</section>`;
+  window.scrollTo(0,0);
+  [['kart','Kartvizit'],['kagit','Fuar kağıdı']].filter(([k])=>r[k]).forEach(async ([k,ad])=>{ const u = await SB.storage.from('fuar').createSignedUrl(r[k], 3600); const y = $a('fuFoto'); if (u.data && y && routeParam()===r.id) y.insertAdjacentHTML('beforeend', `<a href="${escH(u.data.signedUrl)}" target="_blank" rel="noopener"><img src="${escH(u.data.signedUrl)}" alt="${ad}"><span>${ad}</span></a>`); });
+}
+// ---- yeni fuar ----
+const fuYer = f=>[f.sehir,f.ulke].filter(Boolean).join(', '), fuGunler = f=>f.baslama ? fuTarih(f.baslama+'T12:00:00+03:00')+(f.bitis&&f.bitis!==f.baslama?' – '+fuTarih(f.bitis+'T12:00:00+03:00'):'') : '';
+function fuFuarForm(){
+  const say = new Map(fuFuarlar()), L = [...FU.fuarlar].sort((a,b)=>String(b.baslama||'').localeCompare(String(a.baslama||'')));
+  $a('fuIcerik').innerHTML = `<form id="fuFuarForm" novalidate><section><h2>Yeni fuar</h2><div class="fu-izgara"><label class="fu-al"><span>Fuarın adı</span><input type="text" id="ffAd" autocomplete="off" placeholder="Örn. NAFEM 2027"></label><label class="fu-al"><span>Başlangıç</span><input type="date" id="ffBas"></label><label class="fu-al"><span>Bitiş</span><input type="date" id="ffBit"></label><label class="fu-al"><span>Ülke</span><input type="text" id="ffUlke" list="fuUlkeler" autocomplete="off"></label><label class="fu-al"><span>Şehir</span><input type="text" id="ffSehir" autocomplete="off"></label></div><datalist id="fuUlkeler">${fuDeger('ulke').map(([u])=>`<option value="${escH(u)}">`).join('')}</datalist><button type="submit" class="btn-primary fu-yeni fu-ekle">Fuarı ekle</button></section></form>
+    ${L.length?`<section><h3>Eklenen fuarlar</h3>${L.map(f=>`<div class="fu-fsat"><div><b>${escH(f.ad)}</b><span class="fu-alt">${[fuGunler(f),fuYer(f),say.get(f.ad)?say.get(f.ad)+' görüşme':''].filter(Boolean).map(escH).join(' · ')}</span></div>${fuBen(f)&&!say.get(f.ad)?`<button type="button" class="btn-ghost fu-sil" data-fu="fuarsil" data-id="${escH(f.id)}" aria-label="${escH(f.ad)} fuarını sil">Sil</button>`:''}</div>`).join('')}</section>`:''}`;
+  window.scrollTo(0,0);
+}
+async function fuFuarKaydet(b){
+  const v = i=>$a(i).value.trim(), ad = v('ffAd').replace(/\s+/g,' '), bas = v('ffBas'), bit = v('ffBit') || bas;
+  if (ad.length<3){ showToast('Fuarın adını yazın.', true); $a('ffAd').focus(); return; }
+  const ayni = fuFuarlar().find(([x])=>fuSade(x)===fuSade(ad)); if (ayni){ showToast('Bu fuar zaten var: '+ayni[0], true); return; }
+  if (bas && bit<bas){ showToast('Bitiş tarihi başlangıçtan önce olamaz.', true); $a('ffBit').focus(); return; }
+  b.disabled = true;
+  try{ const f = {id:fuKimlik(), user_id:CUR.id, ad, baslama:bas||null, bitis:bit||null, ulke:v('ffUlke')||null, sehir:v('ffSehir')||null}, r = await SB.from('fuarlar').insert(f); if (r.error) throw r.error;
+    FU.fuarlar.push({...f, olusturma:new Date().toISOString()}); fuFuarSec(ad); FU.ara = FU.ulke = FU.gorusen = FU.sonuc = FU.tip = ''; FU.fuar = ad; FU.y = 0; showToast('Fuar eklendi: '+ad); fuGit('');
+  }catch(e){ showToast(e.code==='23505' ? 'Bu fuar zaten var.' : 'Fuar eklenemedi: '+trErr(e), true); } finally { b.disabled = false; }
+}
+// Seçilen fuar sonraki kayıtta hazır gelir; başka bilgi yazılmamış yarım form da ona geçer
+function fuFuarSec(ad){ localStorage.setItem('fuar:secili', ad); const t = jget(FU_TASLAK()); if (t && !Object.keys(t).some(k=>k!=='fuar' && t[k] && t[k].length)) localStorage.removeItem(FU_TASLAK()); }
+const fuKimlik = ()=>crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+// ---- eski panelden aktarım (yalnız yönetici, tek seferlik; dosya: tools/fuar_aktar.py çıktısı) ----
+const FU_ESKI = ['id','fuar','firma','ad','gorev','eposta','telefon','ulke','il','tip','sonuc','sonuc_not','notlar','gorusen','katilan','form_no','tarih','eposta2','onem'];
+let fuDosya = null;
+function fuAktarSayfa(){
+  fuDosya = null; $a('fuIcerik').innerHTML = `<section><h2>Eski görüşmeleri aktar</h2><p>Hazırlanan dosyayı seçin. Seçmek hiçbir şeyi kaydetmez, önce özeti gösterir.</p><input type="file" id="fuAktarDosya" accept=".json,application/json" aria-label="Aktarım dosyası"><div id="fuAktarOzet" aria-live="polite"></div></section>`;
+}
+async function fuAktarOku(dosya){
+  const el = $a('fuAktarOzet'); fuDosya = null;
+  try{ const L = JSON.parse(await dosya.text()); if (!Array.isArray(L) || !L.length || L.some(r=>!/^[0-9a-f-]{36}$/.test(r.id) || !r.fuar || !(r.firma||r.ad) || isNaN(Date.parse(r.tarih))) || new Set(L.map(r=>r.id)).size!==L.length) throw 0;
+    fuDosya = L.map(r=>Object.fromEntries([...FU_ESKI.map(k=>[k, r[k]||null]), ['urunler',r.urunler||[]], ['user_id',null], ['kaynak','eski']]));
+  }catch(e){ el.innerHTML = '<p class="fu-once">Bu dosya aktarım dosyası değil ya da eksik.</p>'; return; }
+  const var_ = new Set((FU.liste||[]).map(r=>r.id)), yeni = fuDosya.filter(r=>!var_.has(r.id)).length;
+  el.innerHTML = `<p><b>${fuDosya.length.toLocaleString('tr-TR')} görüşme</b>, ${new Set(fuDosya.map(r=>r.fuar)).size} fuar. ${yeni===fuDosya.length?'Hepsi yeni.':yeni.toLocaleString('tr-TR')+' tanesi yeni, kalanı zaten var.'}</p>${yeni?`<button type="button" class="btn-primary fu-yeni" data-fu="aktarbasla">${yeni.toLocaleString('tr-TR')} görüşmeyi aktar</button>`:''}`;
+}
+async function fuAktar(b){
+  b.disabled = true; const L = fuDosya, el = $a('fuAktarOzet');
+  try{ // var olan kayda dokunmaz: yarıda kalırsa aynı dosyayla yeniden başlatılır
+    for (let i=0;i<L.length;i+=250){ const r = await SB.from('fuar_gorusme').upsert(L.slice(i,i+250), {onConflict:'id', ignoreDuplicates:true}); if (r.error) throw r.error; b.textContent = `Aktarılıyor… ${Math.min(i+250,L.length).toLocaleString('tr-TR')} / ${L.length.toLocaleString('tr-TR')}`; }
+    await fuYukle(); const S = new Set(FU.liste.map(r=>r.id)), eksik = L.filter(r=>!S.has(r.id)).length;
+    el.innerHTML = eksik ? `<p class="fu-once">${eksik} görüşme aktarılamadı. Aynı dosyayı yeniden seçip tekrar deneyin.</p>` : `<p><b>Tamam.</b> ${L.length.toLocaleString('tr-TR')} görüşmenin hepsi aktarıldı ve sayıldı.</p>`;
+  }catch(e){ b.remove(); el.insertAdjacentHTML('beforeend', `<p class="fu-once">Yarıda kaldı: ${escH(trErr(e))} Aynı dosyayı yeniden seçince kaldığı yerden devam eder.</p>`); try{ await fuYukle(); }catch(x){} }
+}
+// ---- yeni kayıt ----
+const FU_TASLAK = ()=>'fuar:taslak:'+CUR.id, fuFuarSecili = ()=>localStorage.getItem('fuar:secili')||'';
+function fuTemizFoto(){ Object.values(FU.foto).forEach(f=>f && URL.revokeObjectURL(f.url)); FU.foto = {}; }
+function fuForm(r){
+  const yeni = !r, d = r ? {...r} : (jget(FU_TASLAK())||{}); FU.form = {id:r&&r.id, d}; if (r) fuTemizFoto(); if (yeni && !d.fuar) d.fuar = fuFuarSecili();
+  const fuarlar = [...new Set([d.fuar, ...fuFuarlar().map(x=>x[0]), ...((typeof TAKVIM!=='undefined'&&TAKVIM)||[]).filter(t=>t.tur==='fuar').map(t=>t.baslik)].filter(Boolean))];
+  const cip = (k,v,ad,cok)=>`<button type="button" class="fu-cip" data-fu-c="${k}" data-v="${escH(v)}"${cok?' data-cok':''} aria-pressed="${cok?(d[k]||[]).includes(v):String(d[k]||'')===v}">${ad}</button>`, alan = ([k,ad,tur,oto])=>`<label class="fu-al"><span>${ad}</span><input type="${tur==='url'?'text':tur}" ${tur==='url'?'inputmode="url"':''} data-fu-a="${k}" autocomplete="${yeni?'off':oto&&'off'}" ${k==='ulke'?'list="fuUlkeler"':''} ${/eposta|web/.test(k)?'autocapitalize="none" spellcheck="false"':''} value="${escH(d[k]||'')}"></label>`;
+  const foto = (k,ad,ana)=>`<div class="fu-cek ${ana?'ana':''}" data-foto="${k}"><label><input type="file" accept="image/*" capture="environment" data-fu-foto="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h2l1.5-2h7L17 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3"/></svg><span>${ad}</span></label><div class="fu-on"></div></div>`;
+  $a('fuIcerik').innerHTML = `<form id="fuForm" novalidate>
+    <section class="fu-ust"><label class="fu-fuar"><span>Fuar</span><select data-fu-a="fuar"><option value="">Fuar seçin</option>${fuarlar.map(f=>`<option${d.fuar===f?' selected':''}>${escH(f)}</option>`).join('')}<option value="__yeni">+ Listede olmayan fuar</option></select></label><input type="text" id="fuYeniFuar" placeholder="Fuarın adı ve yılı" aria-label="Yeni fuarın adı" hidden>
+    ${yeni?foto('kart','Kartvizit çek',true)+'<p class="fu-bilgi">Fotoğraf kayda eklenir. Bilgileri şimdilik siz yazın.</p>':''}</section>
+    <section><div class="fu-izgara">${FU_ALAN.slice(0,5).map(alan).join('')}</div><div id="fuVar"></div><details ${FU_ALAN.slice(5).some(a=>d[a[0]])?'open':''}><summary>Diğer bilgiler (görev, web, şehir, adres)</summary><div class="fu-izgara">${FU_ALAN.slice(5).map(alan).join('')}</div></details><datalist id="fuUlkeler">${fuDeger('ulke').map(([u])=>`<option value="${escH(u)}">`).join('')}</datalist></section>
+    <section><h3>Müşteri tipi</h3><div class="fu-cipler">${[...FU_TIP, ...(d.tip&&!FU_TIP.includes(d.tip)?[d.tip]:[])].map(t=>cip('tip',t,escH(t))).join('')}</div><h3>İlgilendiği ürünler</h3><div class="fu-cipler">${FU_URUN.map(t=>cip('urunler',t,t,true)).join('')}</div><h3>Önem</h3><div class="fu-cipler">${FU_ONEM.map(([v,a])=>cip('onem',v,a)).join('')}</div></section>
+    <section><h3>Sonuç</h3><div class="fu-cipler">${FU_SONUC.map(t=>cip('sonuc',t,t)).join('')}</div><label class="fu-al"><span>Not</span><textarea data-fu-a="notlar" rows="4" placeholder="Ne istedi, ne konuşuldu?">${escH(d.notlar||'')}</textarea></label>${yeni?foto('kagit','Fuar kağıdının fotoğrafı'):''}</section>
+    <div class="fu-kaydet"><button type="submit" class="btn-primary">${yeni?'Kaydet':'Değişikliği kaydet'}</button>${yeni?'<button type="button" class="btn-ghost" data-fu="bosalt">Temizle</button>':''}</div></form>`;
+  Object.keys(FU.foto).forEach(fuFotoCiz); window.scrollTo(0,0); fuVar();
+}
+function fuTaslakYaz(){ if (FU.form && !FU.form.id) try{ localStorage.setItem(FU_TASLAK(), JSON.stringify(FU.form.d)); }catch(e){} }
+function fuVar(){ // aynı firmayla önceki görüşme
+  const el = $a('fuVar'); if (!el) return; const f = fuSade(FU.form.d.firma).replace(/[^a-z0-9]/g,''), x = f.length>2 && (FU.liste||[]).find(r=>r.id!==FU.form.id && fuSade(r.firma).replace(/[^a-z0-9]/g,'')===f);
+  el.innerHTML = x ? `<div class="fu-once"><b>Bu firmayla daha önce görüşülmüş:</b> ${[x.fuar,x.ad,x.gorusen].filter(Boolean).map(escH).join(' · ')}</div>` : '';
+}
+async function fuKucult(dosya){ // telefon fotoğrafı 1600 px'e iner; yazı okunur kalır
+  const u = URL.createObjectURL(dosya); try{ const im = new Image(); im.src = u; await im.decode(); const o = Math.min(1, 1600/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*o); c.height = Math.round(im.naturalHeight*o); c.getContext('2d').drawImage(im,0,0,c.width,c.height); return await new Promise((y,h)=>c.toBlob(b=>b?y(b):h(new Error('foto')),'image/jpeg',.8)); } finally { URL.revokeObjectURL(u); }
+}
+function fuFotoCiz(k){ const el = document.querySelector(`[data-foto="${k}"] .fu-on`), f = FU.foto[k]; if (!el) return; el.innerHTML = f ? `<img src="${f.url}" alt="Çekilen fotoğraf"><button type="button" class="btn-ghost" data-fu="fotosil" data-k="${k}">Fotoğrafı sil</button>` : ''; el.parentElement.querySelector('label span').textContent = f ? 'Yeniden çek' : k==='kart' ? 'Kartvizit çek' : 'Fuar kağıdının fotoğrafı'; }
+async function fuKaydet(b){
+  const d = FU.form.d; if (d.fuar==='__yeni' || !$a('fuYeniFuar').hidden) d.fuar = $a('fuYeniFuar').value.trim();
+  if (!d.fuar){ showToast('Önce fuarı seçin.', true); const y = $a('fuYeniFuar'); (y.hidden ? document.querySelector('[data-fu-a="fuar"]') : y).focus(); return; }
+  if (!(d.firma||'').trim() && !(d.ad||'').trim() && !FU.foto.kart){ showToast('Firma ya da kişi adı yazın.', true); document.querySelector('[data-fu-a="firma"]').focus(); return; }
+  const k = {fuar:d.fuar}; [...FU_ALAN.map(a=>a[0]),'notlar','tip','onem','sonuc'].forEach(a=>{ const v = String(d[a]||'').trim(); k[a] = v||null; }); k.urunler = d.urunler||[]; if (!k.firma && !k.ad) k.firma = 'Kartvizitte yazıyor';
+  b.disabled = true;
+  try{
+    if (FU.form.id){ const r = await SB.from('fuar_gorusme').update(k).eq('id', FU.form.id); if (r.error) throw r.error; const e = (FU.liste||[]).find(x=>x.id===FU.form.id); if (e) fuAraHazir(Object.assign(e, k)); showToast('Değişiklik kaydedildi.'); fuGit(FU.form.id); return; }
+    const id = fuKimlik();
+    const x = {id, kisi:CUR.id, kayit:{...k, id, user_id:CUR.id, gorusen:CUR.full_name||CUR.email, tarih:new Date().toISOString(), kaynak:'uygulama'}}; ['kart','kagit'].forEach(f=>{ if (FU.foto[f]) x[f] = FU.foto[f].blob; });
+    await fuDb('put', x); localStorage.setItem('fuar:secili', k.fuar); localStorage.removeItem(FU_TASLAK()); fuTemizFoto(); FU.form = null; // önce telefona yazılır: internet kesilse de kaybolmaz
+    await Promise.race([fuGonder(), new Promise(y=>setTimeout(y,6000))]); const bek = (await fuBekleyen()).some(q=>q.id===id);
+    showToast(bek ? 'Telefona kaydedildi. Bağlantı gelince gönderilecek.' : 'Görüşme kaydedildi.'); FU.y = 0; FU.ara = ''; FU.ulke = FU.gorusen = FU.sonuc = FU.tip = ''; FU.fuar = k.fuar; fuGit('');
+  }catch(e){ showToast('Kaydedilemedi: '+trErr(e), true); } finally { b.disabled = false; }
+}
+(function(){
+  const V = document.querySelector('.view[data-view="fuar"]'), I = $a('fuIcerik');
+  $a('fuGeri').addEventListener('click', ()=>{ if (routeParam()) fuGit(''); else go('home'); });
+  I.addEventListener('click', async e=>{
+    const kart = e.target.closest('[data-fu-id]'); if (kart){ if (!routeParam()) FU.y = window.scrollY; fuGit(kart.dataset.fuId); return; }
+    const c = e.target.closest('[data-fu-c]'); if (c){ const d = FU.form.d, k = c.dataset.fuC, v = c.dataset.v; if ('cok' in c.dataset){ const s = new Set(d[k]||[]); s.has(v) ? s.delete(v) : s.add(v); d[k] = [...s]; } else d[k] = String(d[k]||'')===v ? '' : v; V.querySelectorAll(`[data-fu-c="${k}"]`).forEach(b=>b.setAttribute('aria-pressed', 'cok' in b.dataset ? d[k].includes(b.dataset.v) : d[k]===b.dataset.v)); fuTaslakYaz(); return; }
+    const b = e.target.closest('[data-fu]'); if (!b) return; const is = b.dataset.fu;
+    if (is==='yeni'){ if (FU.fuar) fuFuarSec(FU.fuar); FU.y = window.scrollY; fuGit('yeni'); }
+    if (is==='aktar') fuGit('aktar');
+    if (is==='aktarbasla') await fuAktar(b);
+    if (is==='yenifuar'){ e.preventDefault(); fuGit('yeni-fuar'); }
+    if (is==='fuarsil' && confirm('Bu fuar silinsin mi?')){ const r = await SB.from('fuarlar').delete().eq('id', b.dataset.id); if (r.error) return showToast('Silinemedi: '+trErr(r.error), true); const f = FU.fuarlar.find(x=>x.id===b.dataset.id); FU.fuarlar = FU.fuarlar.filter(x=>x!==f); if (f){ if (FU.fuar===f.ad) FU.fuar = ''; if (fuFuarSecili()===f.ad) localStorage.removeItem('fuar:secili'); } showToast('Fuar silindi.'); fuFuarForm(); }
+    if (is==='suz'){ FU.acik = !FU.acik; FU.y = window.scrollY; fuListe(); }
+    if (is==='temizle'){ FU.ulke = FU.gorusen = FU.sonuc = FU.tip = ''; fuListe(); }
+    if (is==='dahasi'){ FU.n += 60; fuKartlar(); }
+    if (is==='gonder'){ b.disabled = true; await fuDene(); }
+    if (is==='duzenle') fuGit('duzenle/'+b.dataset.id);
+    if (is==='sil' && confirm('Bu görüşme kalıcı olarak silinsin mi?')){ const r = await SB.from('fuar_gorusme').delete().eq('id', b.dataset.id); if (r.error) return showToast('Silinemedi: '+trErr(r.error), true); const f = FU.liste.find(x=>x.id===b.dataset.id), yol = f ? [f.kart,f.kagit].filter(Boolean) : []; if (yol.length) await SB.storage.from('fuar').remove(yol); FU.liste = FU.liste.filter(x=>x.id!==b.dataset.id); showToast('Görüşme silindi.'); fuGit(''); }
+    if (is==='fotosil'){ URL.revokeObjectURL(FU.foto[b.dataset.k].url); delete FU.foto[b.dataset.k]; fuFotoCiz(b.dataset.k); }
+    if (is==='bosalt' && confirm('Yazdıklarınız silinsin mi?')){ const f = FU.form.d.fuar; localStorage.removeItem(FU_TASLAK()); if (f && f!=='__yeni') localStorage.setItem('fuar:secili', f); fuTemizFoto(); fuForm(null); }
+  });
+  I.addEventListener('input', e=>{ const t = e.target;
+    if (t.id==='fuAra'){ FU.ara = t.value; FU.n = 40; FU.y = 0; fuKartlar(); return; }
+    if (t.dataset.fuA){ FU.form.d[t.dataset.fuA] = t.value; if (t.dataset.fuA==='firma') fuVar(); if (t.dataset.fuA==='fuar'){ const y = $a('fuYeniFuar'); y.hidden = t.value!=='__yeni'; if (!y.hidden) y.focus(); } if (t.value!=='__yeni') fuTaslakYaz(); } });
+  I.addEventListener('change', async e=>{ const t = e.target;
+    if (t.id==='fuAktarDosya'){ if (t.files[0]) await fuAktarOku(t.files[0]); return; }
+    if (t.dataset.fuS){ FU[t.dataset.fuS] = t.value; FU.n = 40; FU.y = 0; fuListe(); return; }
+    if (t.dataset.fuFoto && t.files[0]){ const k = t.dataset.fuFoto; try{ const blob = await fuKucult(t.files[0]); if (FU.foto[k]) URL.revokeObjectURL(FU.foto[k].url); FU.foto[k] = {blob, url:URL.createObjectURL(blob)}; fuFotoCiz(k); }catch(x){ showToast('Fotoğraf açılamadı, yeniden çekin.', true); } t.value = ''; } });
+  I.addEventListener('submit', e=>{ e.preventDefault(); (e.target.id==='fuFuarForm' ? fuFuarKaydet : fuKaydet)(e.target.querySelector('[type=submit]')); });
 })();
 
 </script>
