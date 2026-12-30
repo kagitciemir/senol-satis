@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, req.mode === 'navigate' ? {cache:'no-cache'} : undefined).then(res => { // sayfa açılırken tarayıcının 10 dakikalık eski kopyası kullanılmaz
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy)).catch(()=>{});
       return res;

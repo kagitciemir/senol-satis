@@ -7021,7 +7021,7 @@ async function kulCiz(){
 }
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-kul]'); if (b){ kulGun = +b.dataset.kul; kulCiz(); } });
 // Yeni sürüm: açık sekme de güncellenir. Kaydedilmemiş oda bilgisi varsa veya yazı yazılıyorsa sayfa kendiliğinden yenilenmez; o zaman sadece düğme çıkar.
-const APP_SURUM = '12d66c01f34ac73f';
+const APP_SURUM = 'cb0cb107668552f0';
 const SURUM_ARALIK = 5*60*1000;
 let yeniSurum = '', surumKirli = false;
 document.addEventListener('input', e=>{ if (e.target.closest && e.target.closest('[data-view="soguk-oda"],#authOverlay')) surumKirli = true; }, true);
@@ -7067,6 +7067,7 @@ document.addEventListener('visibilitychange', surumDon);
 window.addEventListener('focus', surumDon);
 window.addEventListener('hashchange', surumUygula);                 // ekran değiştirirken
 setInterval(()=>{ if (!document.hidden) surumKontrol(false); }, SURUM_ARALIK);
+surumKontrol(true);                                                // her açılışta (patron 2026-12-30)
 // Hızlı açılışta arka plan kontrolü: onay kalktıysa kilitle; rol ya da fiyat listesi değiştiyse haber ver.
 async function arkaKontrol(user, eskiDamga){
   try{
